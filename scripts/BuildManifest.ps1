@@ -14,7 +14,7 @@ function Get-SourceRevision([string]$Root, [string]$Git) {
         }
     }
     foreach ($candidate in $candidates) {
-        $command = Get-Command $candidate -CommandType Application -ErrorAction SilentlyContinue
+        $command = Get-Command $candidate -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
         if (!$command) { continue }
         $revision = & $command.Source -C $Root rev-parse --verify HEAD
         if ($LASTEXITCODE -ne 0 -or $revision -notmatch '^(?:[a-f0-9]{40}|[a-f0-9]{64})$') { continue }

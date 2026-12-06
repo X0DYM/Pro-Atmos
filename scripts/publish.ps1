@@ -46,7 +46,7 @@ try {
         $assets = Get-Content -LiteralPath 'ProAtmos/obj/project.assets.json' -Raw | ConvertFrom-Json
         $runtime = Get-Content -LiteralPath (Join-Path $package 'ProAtmos.runtimeconfig.json') -Raw | ConvertFrom-Json
         if (!$runtime.runtimeOptions.includedFrameworks) { throw 'The packaged Windows audio helper is not self-contained.' }
-        $sdkRoot = Split-Path -Parent (Get-Command $DotNet -CommandType Application).Source
+        $sdkRoot = Split-Path -Parent (Get-Command $DotNet -CommandType Application | Select-Object -First 1).Source
         $sdkReference = $assets.project.frameworks.PSObject.Properties | ForEach-Object { $_.Value.downloadDependencies } |
             Where-Object name -eq 'Microsoft.Windows.SDK.NET.Ref' | Select-Object -First 1
         $windowsSdk = if ($sdkReference) { $sdkReference.version.Trim('[]').Split(',')[0].Trim() } else {

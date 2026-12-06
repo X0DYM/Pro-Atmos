@@ -43,7 +43,7 @@ if ! sha256sum --strict -c SHA256SUMS >/dev/null; then
         '离线安装包未通过完整性检查。'
 fi
 find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum >"$stage/observed"
-if ! cmp -s SHA256SUMS "$stage/observed"; then
+if [[ $(sha256sum < SHA256SUMS) != "$(sha256sum < "$stage/observed")" ]]; then
     fail 1 'The offline bundle does not match its catalog.' \
         'Содержимое автономного комплекта не совпадает с перечнем файлов.' \
         '离线安装包的内容与文件清单不符。'

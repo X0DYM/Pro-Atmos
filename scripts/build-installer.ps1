@@ -12,7 +12,7 @@ $destination = Join-Path $artifacts 'ProAtmos-Setup-x64.exe'
 $stage = Join-Path $artifacts ('.setup-' + [Guid]::NewGuid().ToString('N'))
 $backup = Join-Path $stage 'previous.exe'
 
-$compiler = Get-Command -Name $Iscc -CommandType Application
+$compiler = Get-Command -Name $Iscc -CommandType Application | Select-Object -First 1
 $signature = Get-AuthenticodeSignature -LiteralPath $compiler.Source
 if ($signature.Status -ne 'Valid' -or
     $signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName, $false) -ne 'Pyrsys B.V.') {
