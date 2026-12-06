@@ -1,6 +1,6 @@
 # Pro-Atmos
 
-[English](README.en.md)
+[English](README.en.md) · [Как помочь проекту](CONTRIBUTING.md)
 
 Бесплатный параметрический эквалайзер и пространственная обработка для наушников и колонок. Pro-Atmos работает с системным звуком в Windows 11 и Linux с PipeWire. Плагин VST3 применяет сохранённый профиль внутри DAW.
 
@@ -65,8 +65,8 @@ Start-Process $app -ArgumentList '--render', 'input.wav', 'binaural.wav' -Wait
 
 ## Лицензия
 
-Код Pro-Atmos распространяется под GPL-3.0-or-later. [Текст GPL](LICENSE)
+Основной код Pro-Atmos распространяется под GPL-3.0-or-later. Вы можете изучать и менять код, развивать свой форк, выпускать изменённые сборки и предлагать улучшения в основной проект. При распространении изменённой сборки отметьте изменения и предоставьте получателям соответствующий исходный код на условиях GPL. [Текст GPL, разделы 2, 5 и 6](LICENSE) · [Как предложить правку](CONTRIBUTING.md)
 
 Бинауральные фильтры системного тракта основаны на измерениях **KEMAR HRTF © 1994 MIT Media Laboratory, Bill Gardner и Keith Martin**. Исходные импульсы записаны с частотой 44,1 кГц. [Источник и условия использования](https://sound.media.mit.edu/resources/KEMAR.html)
 
-NAudio поставляется под лицензией MIT. Equalizer APO, mpv-omniphony, Harletty и их зависимости распространяются на собственных условиях. [NAudio](https://github.com/naudio/NAudio) · [Harletty](https://github.com/harletty/harletty-bridge/blob/v0.9.0/LICENSE) · [Происхождение компонентов плеера](ProAtmos.Core/Media/SOURCE.md)
+NAudio поставляется под лицензией MIT. Для компонентов Windows на базе Equalizer APO, каталога OPRA и компонентов плеера действуют отдельные условия. Сохраняйте их лицензии и уведомления об авторстве при выпуске своего форка. [Компоненты Windows](installers/windows/NOTICE.txt) · [Каталог OPRA](docs/HEADPHONE-PRESETS.md) · [NAudio](scripts/licenses/NAudio.txt) · [Компоненты плеера](ProAtmos.Core/Media/SOURCE.md)

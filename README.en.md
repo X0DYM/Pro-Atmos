@@ -1,6 +1,6 @@
 # Pro-Atmos
 
-[Русский](README.md)
+[Русский](README.md) · [Contributing](docs/CONTRIBUTING.en.md)
 
 Pro-Atmos is a free parametric equalizer and spatial audio processor for headphones and speakers. It processes system audio on Windows 11 and PipeWire-based Linux desktops. A VST3 plug-in applies saved profiles inside your DAW.
 
@@ -37,8 +37,10 @@ The first time you open a local media file, confirm the player setup. Pro-Atmos 
 
 ## Build and verify
 
-Use .NET SDK 10.0.404 as pinned in `global.json`. On Windows, run `scripts/publish.ps1` to build and verify the portable package, then `scripts/build-installer.ps1 -Iscc path-to-ISCC.exe` with Inno Setup 7.1.1. On a matching Linux distribution, run `bash installers/linux/publish.sh ubuntu-26.04 artifacts/release-ubuntu` or `bash installers/linux/publish.sh fedora-45 artifacts/release-fedora`. Builds use upstream dependencies or a prepared cache. Each application package includes `BUILD.txt` with its source revision and build inputs. [Windows and Linux build details](README.md#сборка-и-проверка) · [Verification results](docs/VERIFICATION.md)
+Use .NET SDK 10.0.404 as pinned in `global.json`. On Windows, run `scripts/publish.ps1` to build and verify the portable package, then `scripts/build-installer.ps1 -Iscc path-to-ISCC.exe` with Inno Setup 7.1.1. On a matching Linux distribution, run `bash installers/linux/publish.sh ubuntu-26.04 artifacts/release-ubuntu` or `bash installers/linux/publish.sh fedora-45 artifacts/release-fedora`. Builds use upstream dependencies or a prepared cache. Build manifests list the source revision and build inputs. [Windows and Linux build details](README.md#сборка-и-проверка) · [Verification results](docs/VERIFICATION.md)
 
 ## Licence
 
-Pro-Atmos source is available under GPL-3.0-or-later. The binaural filters use **KEMAR HRTF measurements © 1994 MIT Media Laboratory, Bill Gardner and Keith Martin**. The OPRA data, NAudio, audio components and other dependencies carry their own terms and credits. [GPL](LICENSE) · [KEMAR measurements](https://sound.media.mit.edu/resources/KEMAR.html) · [OPRA data and credits](docs/HEADPHONE-PRESETS.md) · [Upstream player licences](ProAtmos.Core/Media/SOURCE.md)
+The main Pro-Atmos code is available under GPL-3.0-or-later. You can study and change the code, develop a fork, distribute modified builds and propose improvements to this project. When distributing a modified build, identify the changes and provide recipients with the corresponding source under the GPL. [GPL, sections 2, 5 and 6](LICENSE) · [Contributing](docs/CONTRIBUTING.en.md)
+
+The binaural filters use **KEMAR HRTF measurements © 1994 MIT Media Laboratory, Bill Gardner and Keith Martin**. Keep the licences and credits for the Windows audio components, OPRA data, NAudio and player dependencies when releasing a fork. [KEMAR measurements](https://sound.media.mit.edu/resources/KEMAR.html) · [Windows components](installers/windows/NOTICE.txt) · [OPRA data and credits](docs/HEADPHONE-PRESETS.md) · [NAudio](scripts/licenses/NAudio.txt) · [Player dependencies](ProAtmos.Core/Media/SOURCE.md)
