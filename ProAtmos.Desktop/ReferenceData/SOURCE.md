@@ -1,0 +1,7 @@
+# CUSTOM ONE PRO · InnerFidelity
+
+These are relative response measurements of the original beyerdynamic CUSTOM ONE PRO with its original pads and matching bass slider positions. InnerFidelity measured the headphones. AutoEq published the numerical measurements and a matching target at revision `7ae0f56d53074872b028649617a22bbb4232feb7`. The figures describe that test setup, including the normalization used by AutoEq. [InnerFidelity measurement archive](https://www.stereophile.com/content/innerfidelity-headphone-measurements) · [AutoEq license at the pinned revision](https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/LICENSE)
+
+`CustomOnePro.json` retains all 695 rows of the `frequency`, `raw` and `target` columns from each of the four AutoEq result CSVs. Frequency is in Hz and both responses are in dB. The file records the exact CSV and ParametricEQ source URLs and the SHA-256 digest of each. For every position, all ten filter types, frequencies, gains and Q values, their order, and the preamp gain matched the bundled OPRA revision `0b88ecd4e2bef7cf69fd5d50f1d06fb586c10865`. The app uses that filter signature to avoid showing an unrelated source curve if the catalog changes. [OPRA entries for this model](https://github.com/opra-project/OPRA/tree/0b88ecd4e2bef7cf69fd5d50f1d06fb586c10865/database/vendors/beyerdynamic/products/custom_one_pro/eq)
+
+The original AutoEq license notice is included in `AutoEq-LICENSE.txt` and embedded in the application alongside the numerical data.

@@ -1,0 +1,41 @@
+WinEffects.SpatialUnknown	Windows spatial sound · no data.	Пространственный звук Windows — нет данных.	Windows 空间音效 · 无数据。
+WinEffects.SpatialFormats	Windows spatial sound · {0}. Selected in Settings · {1}.	Пространственный звук Windows — {0}. Выбор в настройках — {1}.	Windows 空间音效 · {0}。设置中的选项 · {1}。
+WinEffects.SpatialUnsupported	Windows spatial sound · the device reports that this mode is unavailable.	Пространственный звук Windows — устройство сообщило, что этот режим недоступен.	Windows 空间音效 · 设备报告此模式不可用。
+WinEffects.SpatialQueryFailed	Windows spatial sound · the query failed (0x{0:X8}).	Пространственный звук Windows — запрос недоступен (0x{0:X8}).	Windows 空间音效 · 查询失败（0x{0:X8}）。
+WinEffects.MediaUnknown	Windows media effects · no data.	Эффекты Windows для мультимедиа — нет данных.	Windows 媒体音效 · 无数据。
+WinEffects.MediaEmpty	Windows returned an empty list of media effects for standard playback.	Для обычного воспроизведения Windows вернула пустой список эффектов мультимедиа.	Windows 返回的常规播放媒体音效列表为空。
+WinEffects.MediaList	Windows media effects for standard playback · {0}.	Эффекты Windows для мультимедиа в обычном режиме — {0}.	常规播放的 Windows 媒体音效 · {0}。
+WinEffects.MediaQueryFailed	Windows media effects · the query failed (0x{0:X8}).	Эффекты Windows для мультимедиа — запрос недоступен (0x{0:X8}).	Windows 媒体音效 · 查询失败（0x{0:X8}）。
+WinEffects.ListSeparator	, 	, 	、
+WinEffects.FormatUnknown	format unknown	формат неизвестен	格式未知
+WinEffects.FormatOff	off	выключен	关闭
+WinEffects.TypeOther	other effect	другой эффект	其他音效
+WinEffects.TypeEchoCancellation	acoustic echo cancellation	подавление акустического эха	声学回声消除
+WinEffects.TypeNoiseSuppression	noise suppression	шумоподавление	噪声抑制
+WinEffects.TypeAutomaticGain	automatic gain control	автоматическая регулировка усиления	自动增益控制
+WinEffects.TypeBeamForming	beamforming	формирование направленного луча	波束成形
+WinEffects.TypeConstantToneRemoval	steady tone removal	подавление постоянного тона	稳态音调消除
+WinEffects.TypeEqualizer	equalizer	эквалайзер	均衡器
+WinEffects.TypeLoudness	loudness equalization	выравнивание громкости	响度均衡
+WinEffects.TypeBassBoost	bass boost	усиление баса	低音增强
+WinEffects.TypeVirtualSurround	virtual surround	виртуальный объёмный звук	虚拟环绕声
+WinEffects.TypeVirtualHeadphones	headphone virtualization	виртуализация для наушников	耳机虚拟化
+WinEffects.TypeSpeakerFill	speaker fill	заполнение каналов	扬声器声道填充
+WinEffects.TypeRoomCorrection	room correction	коррекция помещения	房间校正
+WinEffects.TypeBassManagement	bass management	управление басом	低音管理
+WinEffects.TypeEnvironment	environmental effects	эффекты окружения	环境音效
+WinEffects.TypeSpeakerProtection	speaker protection	защита динамиков	扬声器保护
+WinEffects.TypeSpeakerCompensation	speaker compensation	коррекция динамиков	扬声器补偿
+WinEffects.TypeDynamicRange	dynamic range compression	компрессия динамического диапазона	动态范围压缩
+WinEffects.TypeUnknown	unknown effect (type {0})	неизвестный эффект (тип {0})	未知音效（类型 {0}）
+WinBluetooth.MinimumVersion	Codec observation requires Windows 11 22H2 or later.	Наблюдение доступно с Windows 11 22H2.	检测编解码器需要 Windows 11 22H2 或更新版本。
+WinBluetooth.AlreadyObserving	A codec check is already running.	Проверка кодека уже запущена.	正在检测编解码器。
+WinBluetooth.ObservationUnavailable	The Windows interface for Bluetooth observation is unavailable.	Системный интерфейс наблюдения за Bluetooth недоступен.	Windows 蓝牙检测接口不可用。
+WinBluetooth.NoObservedEvent	No A2DP event arrived for the selected headphones. To check stereo playback, start and stop some music. HFP calls and LE Audio use other transports.	Событие A2DP для выбранных наушников не получено. Для стереопроверки запустите и остановите музыку. Разговорный профиль HFP и LE Audio используют другие транспорты.	未收到所选耳机的 A2DP 事件。要检测立体声播放，请播放一段音乐后停止。HFP 通话和 LE Audio 使用其他传输方式。
+WinBluetooth.AccessDenied	Windows does not allow this account to monitor Bluetooth.	Текущая учётная запись не имеет разрешения Windows на наблюдение за Bluetooth.	Windows 未授予当前账户监测蓝牙的权限。
+WinBluetooth.ObservationFailed	Bluetooth observation is unavailable (Windows error {0}).	Наблюдение за Bluetooth недоступно (код Windows {0}).	无法检测蓝牙（Windows 错误代码 {0}）。
+WinBluetooth.UnknownVendorCodec	unknown codec (vendor 0x{0:X8}, codec 0x{1:X4})	неизвестный кодек (производитель 0x{0:X8}, кодек 0x{1:X4})	未知编解码器（厂商 0x{0:X8}，编解码器 0x{1:X4}）
+WinBluetooth.UnknownStandardCodec	unknown codec (type 0x{0:X2})	неизвестный кодек (тип 0x{0:X2})	未知编解码器（类型 0x{0:X2}）
+WinPlayback.FormatUnknown	Windows did not report the format	Формат Windows не сообщён	Windows 未报告音频格式
+WinSpectrum.BinCount	Expected {0} spectrum bins.	Ожидалось {0} отсчётов спектра.	频谱应包含 {0} 个频点。
+WinSpectrum.EmptyPacket	WASAPI returned an empty audio packet.	WASAPI вернул пустой аудиопакет.	WASAPI 返回了空音频包。

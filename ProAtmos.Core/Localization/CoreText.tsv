@@ -1,0 +1,198 @@
+Pcm.Header	The WAVEFORMATEXTENSIBLE header is incomplete.	Неполное описание WAVEFORMATEXTENSIBLE.	WAVEFORMATEXTENSIBLE 头不完整。
+Pcm.Unsupported	Uncompressed PCM or IEEE float is required. Found {0}, {1}-bit.	Требуется несжатый PCM или IEEE float. Формат: {0}, {1} бит.	需要未压缩的 PCM 或 IEEE 浮点格式。实际格式为 {0}，{1} 位。
+Pcm.Invalid	Invalid PCM bit depth, frame size or sample rate.	Некорректная разрядность, размер кадра или частота PCM.	PCM 位深、帧大小或采样率无效。
+Pcm.Precision	{0} in {1}	{0} в {1}	{0}（容器 {1}）
+Pcm.Description	{0} Hz · {1} ch · {2}-bit {3}	{0} Гц · {1} кан. · {2} бит {3}	{0} Hz · {1} 声道 · {2} 位 {3}
+Pcm.IncompleteFrame	Incomplete PCM frame.	Неполный кадр PCM.	PCM 帧不完整。
+Pcm.Buffer	The PCM buffer is too small.	Недостаточный размер буфера PCM.	PCM 缓冲区过小。
+Render.Existing	The output file already exists. Choose a new name.	Выходной файл уже существует. Выберите новое имя.	输出文件已存在。请选择新名称。
+Render.IncompleteFrame	The final WAV audio frame is incomplete.	Последний аудиокадр WAV неполный.	WAV 的最后一个音频帧不完整。
+Render.SizeLimit	The stereo file would exceed the RIFF/WAV size limit.	Стереофайл превысит предел размера RIFF/WAV.	立体声文件将超过 RIFF/WAV 大小限制。
+Render.Truncated	The WAV data ended before the declared block length.	Данные WAV оборвались до конца указанного блока.	WAV 数据提前结束，短于块中声明的长度。
+Core.EmptyProfile	The saved profile is empty.	Сохранённый профиль пуст.	已保存的配置为空。
+Renderer.Rate	Supported sample rates range from 1,000 to 1,536,000 Hz.	Поддерживается частота от 1000 до 1536000 Гц.	支持的采样率范围为 1,000 至 1,536,000 Hz。
+Renderer.Settings	Invalid processing mode or gain.	Недопустимый режим или усиление.	处理模式或增益无效。
+Renderer.Buffer	Invalid audio buffer size.	Неверный размер звукового буфера.	音频缓冲区大小无效。
+Renderer.Overlap	Input and output buffers must be separate.	Входной и выходной буферы должны быть раздельными.	输入和输出必须使用不同的缓冲区。
+Renderer.MaskRequired	Specify a speaker mask for this channel count.	Для этого числа каналов требуется явная маска динамиков.	请为此声道数量指定扬声器掩码。
+Renderer.MaskMismatch	The speaker mask does not match the channel count.	Маска динамиков не соответствует числу каналов.	扬声器掩码与声道数量不匹配。
+Catalog.RowLength	An OPRA catalog entry is too long.	Слишком длинная запись в каталоге OPRA.	OPRA 目录中的一条记录过长。
+Catalog.DuplicateId	Duplicate OPRA ID “{0}”.	Повторяющийся идентификатор OPRA: {0}	OPRA 标识符“{0}”重复。
+Catalog.UnknownDevice	The OPRA catalog contains an unknown device type.	Неизвестный тип устройства в OPRA.	OPRA 目录包含未知的设备类型。
+Catalog.UnknownRow	Unknown OPRA entry type.	Неизвестный тип записи OPRA.	OPRA 记录类型未知。
+Catalog.Incomplete	The OPRA catalog is incomplete or a preset lacks an associated model.	Неполный каталог OPRA или пресет без модели.	OPRA 目录不完整，或某个预设缺少对应型号。
+Catalog.WrongVendor	OPRA model “{0}” does not match its manufacturer.	Модель OPRA не соответствует производителю: {0}	OPRA 型号“{0}”与制造商不匹配。
+Catalog.Read	Could not read the OPRA catalog parameters.	Не удалось прочитать параметры каталога OPRA.	无法读取 OPRA 目录参数。
+Catalog.MissingManufacturerIndex	The manufacturer index is missing from the installation.	В установке отсутствует справочник производителей.	安装中缺少制造商索引。
+Catalog.InvalidModelNumber	Invalid model number.	Некорректный номер модели.	型号编号无效。
+Catalog.UnknownDriver	The manufacturer entry has an unknown driver type.	Неизвестный тип излучателя в карточке производителя.	制造商记录中的驱动单元类型未知。
+Catalog.VendorMismatch	The manufacturer does not match the OPRA entry.	Производитель не совпадает с карточкой OPRA.	制造商与 OPRA 记录不匹配。
+Catalog.WrongPreset	OPRA preset “{0}” does not match the model or equalizer type.	Пресет OPRA не соответствует модели или типу эквалайзера: {0}	OPRA 预设“{0}”与型号或均衡器类型不匹配。
+Catalog.InvalidBandCount	Invalid band count in OPRA entry “{0}”.	Некорректное число полос в записи OPRA: {0}	OPRA 记录“{0}”的频段数量无效。
+Catalog.UnknownFilterQ	The low-pass filter Q is unknown in preset “{0}”.	Неизвестна добротность фильтра низких частот в пресете {0}	预设“{0}”的低通滤波器 Q 值未知。
+Catalog.UnsupportedBand	Unsupported OPRA band “{0}”.	Неподдерживаемая полоса OPRA: {0}	不支持 OPRA 频段“{0}”。
+Catalog.InvalidField	Invalid catalog field “{0}”.	Недопустимое поле каталога: {0}	目录字段“{0}”无效。
+Catalog.InvalidValue	Invalid value for “{0}”.	Недопустимое значение {0}	“{0}”的值无效。
+Catalog.InvalidLink	The headphone catalog contains an invalid link.	Некорректная ссылка в каталоге наушников.	耳机目录包含无效链接。
+Catalog.BundledMissing	The OPRA catalog is missing from the installation.	В установке отсутствует каталог OPRA.	安装中缺少 OPRA 目录。
+Catalog.BundledHash	The bundled OPRA catalog checksum does not match.	Контрольная сумма встроенного каталога OPRA не совпадает.	内置 OPRA 目录的校验和不匹配。
+Catalog.RemoteRevision	GitHub returned an unrecognized OPRA revision.	GitHub вернул неизвестную ревизию OPRA.	GitHub 返回了无法识别的 OPRA 修订版本。
+Catalog.RemoteSize	The OPRA catalog size is outside the allowed range.	Размер каталога OPRA выходит за допустимые пределы.	OPRA 目录的大小超出允许范围。
+Catalog.RevisionVerification	Could not verify the saved OPRA revision.	Не удалось проверить сохранённую ревизию OPRA.	无法验证已保存的 OPRA 修订版本。
+Catalog.RemoteFormat	GitHub returned an unknown OPRA description format.	GitHub вернул неизвестный формат описания OPRA.	GitHub 返回了未知的 OPRA 描述格式。
+Catalog.ReadDescription	Could not read the OPRA catalog description.	Не удалось прочитать описание каталога OPRA.	无法读取 OPRA 目录说明。
+Catalog.RemoteId	GitHub did not provide the OPRA revision ID.	GitHub не сообщил идентификатор версии OPRA.	GitHub 未提供 OPRA 修订版本标识符。
+Catalog.RemoteMismatch	The downloaded data differs from the published OPRA version.	Полученные данные отличаются от опубликованной версии OPRA.	下载的数据与发布的 OPRA 版本不同。
+Catalog.CacheSize	The saved OPRA catalog is too large.	Сохранённый каталог OPRA слишком велик.	已保存的 OPRA 目录过大。
+Catalog.CacheBad	The OPRA catalog file is damaged.	Файл каталога OPRA повреждён.	OPRA 目录文件已损坏。
+Catalog.CacheVersion	The saved OPRA catalog has invalid version information.	В сохранённом каталоге OPRA неверные сведения о версии.	已保存的 OPRA 目录包含无效的版本信息。
+Catalog.CacheHash	The saved OPRA catalog checksum does not match.	Контрольная сумма сохранённого каталога OPRA не совпадает.	已保存的 OPRA 目录的校验和不匹配。
+Catalog.CacheLength	The OPRA catalog size differs from the declared size.	Размер каталога OPRA отличается от указанного.	OPRA 目录大小与声明的大小不一致。
+Media.LaunchFailed	Could not start the player.	Не удалось запустить плеер.	无法启动播放器。
+Media.ScanFailed	The player could not list devices (exit code {0}). {1}	Плеер не смог перечислить устройства (код {0}). {1}	播放器无法列出设备（退出代码 {0}）。{1}
+Media.DefaultOutput	System default output	Системный выход по умолчанию	系统默认输出
+Media.ExistingFile	Choose an existing local audio or video file.	Выберите существующий локальный аудио- или видеофайл.	请选择现有的本地音频或视频文件。
+Media.SelectOutput	Choose a supported output from the player’s list.	Выберите поддерживаемый выход из списка плеера.	请从播放器列表中选择支持的输出。
+Media.WasapiExclusive	Exclusive mode is available with WASAPI.	Монопольный режим доступен для WASAPI.	WASAPI 支持独占模式。
+Media.SpeakerRenderer	Speakers · {0} · Omniphony renders object tracks and the player decodes channel tracks.	Колонки · {0} · объектные дорожки обрабатывает Omniphony, каналовые — плеер.	扬声器 · {0} · Omniphony 渲染对象音轨，播放器解码声道音轨。
+Media.SpeakerLayoutUnavailable	Speakers · The player uses standard channel decoding because the layout file is unavailable. {0}	Колонки · плеер использует обычное каналовое декодирование. Файл раскладки недоступен. {0}	扬声器 · 布局文件不可用，播放器使用标准声道解码。{0}
+Media.SpeakerFallback	Speakers · The player uses standard channel decoding for this output layout ({0} channels, mask 0x{1:X}).	Колонки · для раскладки выхода (каналов: {0}, маска 0x{1:X}) используется обычное каналовое декодирование.	扬声器 · 播放器对当前输出布局使用标准声道解码（{0} 个声道，掩码 0x{1:X}）。
+Media.SpeakerDirect	Speakers · The player uses the source channels and the output’s configured layout.	Колонки · исходные каналы через плеер, раскладка по конфигурации выхода.	扬声器 · 播放器使用源声道和已配置的输出布局。
+Media.TrackProfile	Track profile · {0}	Профиль дорожки · {0}	音轨配置 · {0}
+Media.Decoder	Decoder · {0}	Декодер · {0}	解码器 · {0}
+Media.PlayerOutput	Player output · {0}	Выход плеера · {0}	播放器输出 · {0}
+Media.PlayerMessage	Player message · {0}	Сообщение плеера · {0}	播放器消息 · {0}
+Media.FilterRanges	EQ bands allow −12 to +12 dB, gain −60 to +24 dB and crossfeed 0 to 1.	Полосы эквалайзера принимают от −12 до +12 дБ, усиление — от −60 до +24 дБ, перекрёстная подача — от 0 до 1.	均衡器频段范围为 −12 至 +12 dB，增益范围为 −60 至 +24 dB，交叉馈送范围为 0 至 1。
+Media.Speaker50Rear	5.0 (rear)	5.0 (тыловые)	5.0（后置）
+Media.Speaker50Side	5.0 (side)	5.0 (боковые)	5.0（侧置）
+Media.Speaker51Rear	5.1 (rear)	5.1 (тыловые)	5.1（后置）
+Media.Speaker51Side	5.1 (side)	5.1 (боковые)	5.1（侧置）
+Media.MissingPlayer	Open a file in the player and confirm the component download.	Откройте файл в плеере и подтвердите загрузку компонентов.	请在播放器中打开文件并确认下载组件。
+Media.RestorePlayer	The local player is available on x64 Windows and Linux.	Локальный плеер доступен на Windows и Linux x64.	本地播放器适用于 x64 Windows 和 Linux。
+Media.LoadOmniphony	Downloading Omniphony player 0.7.0…	Загрузка плеера Omniphony 0.7.0…	正在下载 Omniphony 播放器 0.7.0…
+Media.LoadHarletty	Downloading Harletty decoders 0.9.0…	Загрузка декодеров Harletty 0.9.0…	正在下载 Harletty 解码器 0.9.0…
+Media.BadArchive	The verified archive is missing expected player components.	Проверенный архив не содержит ожидаемых компонентов плеера.	已验证的归档缺少必需的播放器组件。
+Media.PlayerReady	The player and decoders are ready.	Плеер и декодеры готовы.	播放器和解码器已就绪。
+Media.MissingSettings	The build is missing the player settings file “{0}”.	Файл настроек плеера отсутствует в сборке. {0}	此版本缺少播放器配置文件“{0}”。
+Media.DownloadLarge	The downloaded archive exceeds the published release size.	Размер загружаемого архива превышает размер релиза.	下载的归档超过发布时标明的大小。
+Media.DownloadIncomplete	The player archive download was incomplete.	Архив плеера загрузился не полностью.	播放器归档下载不完整。
+Media.DownloadHash	The archive’s SHA-256 does not match the published release.	SHA-256 архива не совпадает с опубликованным релизом.	归档的 SHA-256 与发布版本不匹配。
+Rew.TextFile	use a REW text export of the filters.	нужен текстовый экспорт фильтров REW.	请使用 REW 导出的文本滤波器文件。
+Rew.Bands	the profile supports up to {0} bands.	в профиле помещается до {0} полос.	配置最多支持 {0} 个频段。
+Rew.Generic	select the Generic equalizer in REW.	выберите в REW эквалайзер Generic.	请在 REW 中选择 Generic 均衡器。
+Rew.InvalidLine	unknown command or filter line.	неизвестная команда или строка фильтра.	无法识别的命令或滤波器行。
+Rew.NoBands	the file contains no configured bands. In REW, choose “Export filter settings as text”.	файл не содержит настроенных полос. В REW выберите «Export filter settings as text».	文件不含已配置的频段。请在 REW 中选择“Export filter settings as text”。
+Rew.UnsupportedType	filter type {0} is unsupported.	тип фильтра {0} не поддерживается.	不支持滤波器类型 {0}。
+Rew.Parameters	check the {0} parameters, Hz and dB units, and Q value.	проверьте параметры {0}, единицы Гц и дБ и запись добротности Q.	请检查 {0} 的参数、Hz 和 dB 单位以及 Q 值。
+Rew.Combination	invalid combination of {0} filter parameters.	неверное сочетание параметров фильтра {0}.	滤波器 {0} 的参数组合无效。
+Rew.Slope	the shelf slope must be positive.	крутизна полки должна быть положительной.	搁架滤波器的斜率必须为正。
+Rew.FrequencyGrouping	invalid digit grouping in frequency “{0}”.	неверная группировка цифр в частоте «{0}».	频率“{0}”的数字分组无效。
+Rew.FrequencyAmbiguous	frequency “{0}” is ambiguous. Enter {0}0 for a decimal value or {1} for an integer number of hertz.	частота «{0}» неоднозначна. Укажите {0}0 для дробного значения или {1} для целого числа герц.	频率“{0}”有歧义。小数请写成 {0}0，整数赫兹请写成 {1}。
+Rew.Finite	expected a finite number.	ожидалось конечное число.	应输入有限数值。
+Rew.Line	Line {0} — {1}	Строка {0} — {1}	第 {0} 行 · {1}
+Linux.Disconnected	Output disconnected	Выход отключён	输出已断开
+Linux.Unavailable	The output is unavailable.	Выход недоступен.	输出不可用。
+Linux.DisconnectedSaved	The output is disconnected. Your settings are saved.	Выход отключён. Настройки сохранены.	输出已断开，设置已保存。
+Linux.WirePlumberInactive	No active WirePlumber session. Check your user audio services.	Нет активного сеанса WirePlumber. Проверьте службы звука пользователя.	没有活动的 WirePlumber 会话。请检查用户音频服务。
+Linux.LayoutChanged	The channel layout changed. Choose a matching profile and apply it again.	Раскладка каналов изменилась. Выберите подходящий профиль и примените его повторно.	声道布局已更改。请选择匹配的配置并重新应用。
+Linux.Comparison	Temporary comparison · the saved profile is unchanged.	Временное сравнение · основной профиль сохранён.	临时对比 · 已保存的配置保持不变。
+Linux.ProcessingRate	Processing at {0} Hz	Обработка {0} Гц	处理采样率 {0} Hz
+Linux.ProcessingOutputRates	Processing at {0} Hz, output at {1} Hz	Обработка {0} Гц, выход {1} Гц	处理采样率 {0} Hz，输出采样率 {1} Hz
+Linux.FilterConnected	The filter is connected to the output. {0}.	Фильтр подключён к выходу. {0}.	滤波器已连接至输出。{0}。
+Linux.FilterPending	The filter is loaded. {0}. The connection to the output has yet to be confirmed.	Фильтр загружен. {0}. Соединение с выходом пока не подтверждено.	滤波器已加载。{0}。尚未确认与输出的连接。
+Linux.ServiceUnavailable	The filter service is unavailable. Install the Pro-Atmos system package.	Служба фильтра недоступна. Установите системный пакет Pro-Atmos.	滤波服务不可用。请安装 Pro-Atmos 系统软件包。
+Linux.Off	Processing is off.	Обработка выключена.	处理已关闭。
+Linux.FilterMissing	The profile is saved. Apply it again to load the filter.	Профиль сохранён, но фильтр не загружен. Примените профиль повторно.	配置已保存。请重新应用以加载滤波器。
+Linux.ServicesRequired	Applying a profile requires WirePlumber and the Pro-Atmos user service.	Для применения требуются WirePlumber и пользовательская служба Pro-Atmos.	应用配置需要 WirePlumber 和 Pro-Atmos 用户服务。
+Linux.SelectedUnavailable	The selected output is unavailable. Connect it and try again.	Выбранный выход сейчас недоступен. Подключите его и повторите.	所选输出当前不可用。请连接后重试。
+Linux.Rollback	Could not confirm that the PipeWire filter was restored.	Не удалось подтвердить восстановление фильтра PipeWire.	无法确认 PipeWire 滤波器是否已恢复。
+Linux.Verify	PipeWire did not confirm the filter change. Check the pro-atmos-filter service log.	PipeWire не подтвердил изменение фильтра. Проверьте журнал службы pro-atmos-filter.	PipeWire 未确认滤波器更改。请检查 pro-atmos-filter 服务日志。
+Linux.ReadProfiles	Could not read the PipeWire profiles.	Не удалось прочитать профили PipeWire.	无法读取 PipeWire 配置。
+Linux.CorruptProfile	The PipeWire profile is damaged.	Повреждён профиль PipeWire.	PipeWire 配置已损坏。
+Linux.EmptyConfiguration	The PipeWire configuration is empty.	Пустая конфигурация PipeWire.	PipeWire 配置为空。
+Linux.LaunchFailed	Could not start {0}. Check the Linux audio components.	Не удалось запустить {0}. Проверьте установку звуковых компонентов Linux.	无法启动 {0}。请检查 Linux 音频组件是否已安装。
+Linux.ProcessError	{0} exited with code {2}. {1}	{0}: {1} (код {2}).	{0} 已退出，代码为 {2}。{1}
+Linux.ProcessTimeout	{0} timed out.	{0} не ответил за отведённое время.	等待 {0} 响应超时。
+Linux.UnknownCodec	unknown codec	кодек неизвестен	编解码器未知
+Linux.UnknownRate	Device sample rate unknown	Частота устройства неизвестна	设备采样率未知
+Linux.NodeError	PipeWire node error	Ошибка узла PipeWire	PipeWire 节点错误
+Linux.DuplicateNodeNames	Multiple nodes share a node.name. Assign each output a unique name in PipeWire.	Несколько узлов используют один node.name. Назначьте выходам разные имена в PipeWire.	多个节点使用同一 node.name。请在 PipeWire 中为每个输出指定唯一名称。
+Linux.MonitorSize	PipeWire monitor frame exceeds the configured size limit.	Кадр монитора PipeWire превышает допустимый размер.	PipeWire 监视器帧超过设定的大小限制。
+Linux.MonitorInvalid	PipeWire monitor returned an invalid object array.	Монитор PipeWire вернул недопустимый массив объектов.	PipeWire 监视器返回了无效的对象数组。
+Effects.RoomCrossfeed	Choose either virtual room or crossfeed.	Выберите либо виртуальную комнату, либо crossfeed.	请选择虚拟房间或交叉馈送。
+Effects.GainRange	The allowed range is −12 to +12 dB.	Допустимый диапазон от −12 до +12 дБ.	允许范围为 −12 至 +12 dB。
+Effects.BassRange	The deep bass range is −6 to +6 dB.	Для глубокого баса допустим диапазон от −6 до +6 дБ.	深低音的允许范围为 −6 至 +6 dB。
+Effects.DepthRange	Room depth must be between 0 and 100%.	Глубина должна быть от 0 до 100%.	空间深度必须介于 0% 和 100% 之间。
+Effects.RoomUnknown	Unknown virtual room mode.	Неизвестный режим виртуальной комнаты.	虚拟房间模式未知。
+Effects.QuickBands	Quick EQ requires three bands applied to all channels.	Для быстрой настройки нужны три полосы общих каналов.	快速均衡器需要三个应用于所有声道的频段。
+Effects.EmptyBand	The filter list contains an empty band.	В списке есть пустая полоса.	滤波器列表中存在空频段。
+Effects.MaxBands	Each channel group supports up to {0} additional bands.	Для одной группы каналов допустимо до {0} дополнительных полос.	每个声道组最多支持 {0} 个附加频段。
+Effects.UnknownFilter	Unknown filter type or channel.	Неизвестный тип фильтра или канал.	滤波器类型或声道未知。
+Effects.BandRange	A band supports 1–384,000 Hz, Q from 0.1 to 30 and gain from −24 to +24 dB.	Для полосы допустимы 1–384000 Гц, Q от 0,1 до 30 и усиление от −24 до +24 дБ.	频段支持 1 至 384,000 Hz，Q 值为 0.1 至 30，增益为 −24 至 +24 dB。
+Effects.CutGain	Low-pass and high-pass filter gain must be 0 dB.	Для фильтров низких и высоких частот усиление должно быть 0 дБ.	低通和高通滤波器的增益必须为 0 dB。
+Model.InvalidPreset	Invalid headphone preset.	Некорректный пресет наушников.	耳机预设无效。
+Model.InvalidSource	Invalid correction source information.	Некорректные сведения об источнике коррекции.	校正来源信息无效。
+Model.CommonBands	Headphone correction bands must apply to both earcups.	Коррекция наушников должна содержать общие полосы для обеих чашек.	耳机校正频段必须同时应用于两侧耳罩。
+Model.NameRequired	Enter a headphone model name of up to 120 characters.	Укажите модель наушников, до 120 символов.	请输入耳机型号，最多 120 个字符。
+Model.Impedance	Impedance in ohms must be positive.	Сопротивление в Ом должно быть положительным числом.	阻抗必须为正数，单位为欧姆。
+Model.Diameter	Driver diameter in millimeters must be positive.	Диаметр в мм должен быть положительным числом.	驱动单元直径必须为正数，单位为毫米。
+Model.DriverFit	Check the driver type, ear pads and slider positions.	Проверьте тип излучателя, амбушюры и положения ползунков.	请检查驱动单元类型、耳垫和滑块位置。
+Model.InvalidId	Invalid catalog model ID.	Некорректный идентификатор модели каталога.	目录型号标识符无效。
+Model.DuplicateCorrection	The profile contains two saved corrections.	Профиль содержит две сохранённые коррекции.	配置包含两个已保存的校正。
+Model.PresetMismatch	The preset must match the selected headphone model and physical settings.	Пресет должен соответствовать выбранной модели и физическим настройкам наушников.	预设必须与所选耳机型号及实际设置匹配。
+Profile.Size	Check the profile file size. The limit is 512 KB.	Проверьте размер файла профиля. Допустимо до 512 КБ.	请检查配置文件的大小。上限为 512 KB。
+Profile.Empty	The profile file is empty.	Файл профиля пуст.	配置文件为空。
+Profile.Properties	The file is missing required processing settings.	В файле отсутствуют обязательные настройки обработки.	文件缺少必需的处理设置。
+Profile.Invalid	The file is not a valid Pro-Atmos profile.	Файл не является корректным профилем Pro-Atmos.	文件不是有效的 Pro-Atmos 配置。
+Profile.Version	This profile file version is unsupported.	Эта версия файла профиля не поддерживается.	不支持此版本的配置文件。
+Profile.CorrectionLocation	A portable file must store correction in the headphone profile.	Коррекция в переносимом файле должна входить в профиль наушников.	便携文件必须将校正存储在耳机配置中。
+Profile.VersionRequired	Adjustable correction requires profile file version 2.	Настраиваемая коррекция требует второй версии файла профиля.	可调节的校正需要第 2 版配置文件。
+Profile.DuplicateProperties	The profile file contains duplicate fields.	В файле профиля есть повторяющиеся поля.	配置文件包含重复字段。
+Effects.SpatialStereo	Virtual room and crossfeed require stereo output.	Виртуальная комната и crossfeed требуют стереовыход.	虚拟房间和交叉馈送需要立体声输出。
+Linux.ChannelRange	PipeWire filtering requires an output with a known channel count between 1 and 64.	Для фильтра PipeWire нужен выход с известным числом каналов от 1 до 64.	PipeWire 滤波需要声道数已知的输出，范围为 1 至 64。
+Linux.FilterStereo	Virtual room, crossfeed and headphone correction require FL/FR stereo output.	Для комнаты, crossfeed и коррекции наушников нужен стереовыход FL/FR.	虚拟房间、交叉馈送和耳机校正需要 FL/FR 立体声输出。
+Linux.ChannelOrder	Per-channel EQ requires a known PipeWire channel order.	Для поканального эквалайзера нужен известный порядок каналов PipeWire.	声道独立均衡需要已知的 PipeWire 声道顺序。
+Linux.ChannelMissing	The selected EQ channel is missing from the output layout.	Выбранный канал эквалайзера отсутствует в раскладке выхода.	输出布局中没有所选均衡器声道。
+Linux.ChannelCount	The number of PipeWire positions does not match the channel count.	Число позиций PipeWire не соответствует числу каналов.	PipeWire 位置数量与声道数不匹配。
+Linux.ApplyFirst	Apply the profile to the selected output first.	Сначала примените профиль к выбранному выходу.	请先将配置应用于所选输出。
+Linux.RoomOff	Virtual room is off for this output.	На этом выходе виртуальная комната выключена.	此输出的虚拟房间已关闭。
+Linux.ApplyCorrectionFirst	Apply headphone correction first.	Сначала примените коррекцию наушников.	请先应用耳机校正。
+Linux.FilterUnavailable	The output or its PipeWire filter is unavailable.	Выход или применённый фильтр PipeWire сейчас недоступен.	输出或其 PipeWire 滤波器不可用。
+Linux.StartFilter	Start the main filter before comparing.	Запустите основной фильтр перед сравнением.	请先启动主滤波器，然后进行对比。
+Linux.RuntimeDir	The user session directory XDG_RUNTIME_DIR is unavailable.	Недоступен пользовательский каталог сеанса XDG_RUNTIME_DIR.	用户会话目录 XDG_RUNTIME_DIR 不可用。
+Linux.PreviewLaunch	Could not start the temporary filter.	Не удалось запустить временный фильтр.	无法启动临时滤波器。
+Setup.MonitorUser	Could not identify the current Windows user.	Не удалось определить текущего пользователя Windows.	无法识别当前 Windows 用户。
+Apo.InstallFirst	Install Equalizer APO first.	Сначала установите Equalizer APO.	请先安装 Equalizer APO。
+Apo.OneEffect	Select one effect to bypass for the comparison.	Для сравнения выберите обход одного эффекта.	请选择一个效果进行旁路对比。
+Apo.OutputUnavailable	The Windows output device is unavailable.	Устройство вывода Windows недоступно.	Windows 输出设备不可用。
+Apo.SelectOutput	Choose a playback device.	Выберите устройство воспроизведения.	请选择播放设备。
+Effects.PreviewStereo	Trying a headphone profile requires stereo output.	Для примерки профиля наушников нужен стереовыход.	试听耳机配置需要立体声输出。
+Apo.StereoOnly	Virtual room and crossfeed require stereo output. The equalizer remains available separately.	Виртуальная комната и crossfeed работают на стереовыходе. Эквалайзер доступен отдельно.	虚拟房间和交叉馈送需要立体声输出。均衡器可单独使用。
+Apo.AttachFirst	First attach Equalizer APO to this output using post-mix processing.	Сначала подключите Equalizer APO к этому выходу с обработкой после микширования.	请先将 Equalizer APO 以混音后处理模式连接到此输出。
+Apo.EnhancementsOff	Audio enhancements are disabled in Windows for this output.	В свойствах этого выхода Windows выключены улучшения звука.	Windows 中此输出的音频增强已关闭。
+Apo.DisableUnavailable	The output is unavailable. Connect the device and try disabling processing again.	Выход недоступен. Подключите устройство и повторите отключение обработки.	输出不可用。请连接设备，然后重试关闭处理。
+Apo.ComponentUnavailable	The Equalizer APO component is unavailable.	Компонент Equalizer APO недоступен.	Equalizer APO 组件不可用。
+Apo.MixerRate	The Windows mixer sample rate is outside the supported range.	Частота микшера Windows выходит за поддерживаемый диапазон.	Windows 混音器采样率超出支持范围。
+Apo.ConcurrentConfig	The Equalizer APO configuration changed during setup. Try again.	Конфигурация Equalizer APO изменилась во время настройки. Повторите действие.	设置期间 Equalizer APO 配置发生变化。请重试。
+Apo.IncompleteProfile	The Pro-Atmos profile is incomplete.	Профиль Pro-Atmos неполный.	Pro-Atmos 配置不完整。
+Apo.ConfigExists	pro-atmos-effect.txt is already in use. Its contents were preserved.	Файл pro-atmos-effect.txt уже используется. Его содержимое сохранено.	pro-atmos-effect.txt 已在使用，文件内容已保留。
+Apo.BadProfile	Could not read the saved Pro-Atmos profiles. The file was preserved.	Сохранённые профили Pro-Atmos не читаются. Файл не изменён.	无法读取已保存的 Pro-Atmos 配置，原文件已保留。
+Apo.UnknownProfile	The saved Pro-Atmos profile has an unknown format. The file was preserved.	Сохранённый профиль Pro-Atmos имеет неизвестный формат. Файл не изменён.	已保存的 Pro-Atmos 配置格式未知，原文件已保留。
+Setup.AlreadyInstalled	Equalizer APO is already installed.	Equalizer APO уже установлен.	Equalizer APO 已安装。
+Setup.Damaged	The Equalizer APO installation is damaged. Repair it with the original Equalizer APO installer.	Установка Equalizer APO повреждена. Восстановите её штатным установщиком Equalizer APO.	Equalizer APO 安装已损坏。请使用其官方安装程序修复。
+Setup.OfflineInstall	Installing Equalizer APO from the offline package…	Установка Equalizer APO из локального комплекта…	正在通过离线包安装 Equalizer APO…
+Setup.InstallVerify	Could not confirm Equalizer APO 1.4.2 installation (code {0}).	Не удалось подтвердить установку Equalizer APO 1.4.2 (код {0}).	无法确认 Equalizer APO 1.4.2 已安装（代码 {0}）。
+Setup.Installed	Equalizer APO is installed.	Equalizer APO установлен.	Equalizer APO 安装完成。
+Setup.OutputMissing	The selected output is no longer available. Refresh the device list.	Выбранный выход больше не доступен. Обновите список устройств.	所选输出已不可用。请刷新设备列表。
+Setup.OutputDisconnected	The selected output is unavailable. Connect the device and try again.	Выбранный выход сейчас недоступен. Подключите устройство и повторите.	所选输出当前不可用。请连接设备后重试。
+Setup.DeviceSelectorVersion	For this Equalizer APO version, attach the output in its Device Selector.	Для этой версии Equalizer APO подключите выход в её Device Selector.	此版本的 Equalizer APO 需要通过 Device Selector 连接输出。
+Setup.Attaching	Attaching processing to the selected output…	Подключение обработки к выбранному выходу…	正在将处理连接至所选输出…
+Setup.AttachError	Could not confirm the connection (code {0}). Check the output and audio enhancements in Windows or open Device Selector.	Подключение не подтверждено (код {0}). Проверьте выход и улучшения в Windows или откройте Device Selector.	无法确认连接（代码 {0}）。请检查 Windows 中的输出和音频增强设置，或打开 Device Selector。
+Setup.AttachReadback	Output registration could not be confirmed after attachment (code {0}).	Регистрация выхода не подтверждена после подключения (код {0}).	连接后无法确认输出已注册（代码 {0}）。
+Setup.RequiresRestart	Processing is registered. Restart Windows to apply it.	Обработка зарегистрирована. Перезагрузите Windows для применения.	处理已注册。请重启 Windows 以应用。
+Setup.Attached	Processing is registered for the selected output.	Регистрация обработки выбранного выхода подтверждена.	已确认所选输出的处理已注册。
+Setup.SharedPreserved	Registration is incomplete. The shared Equalizer APO component was preserved because its configuration is in use or has changed.	Регистрация не завершена. Обнаружены используемые или изменённые настройки Equalizer APO. Общий компонент сохранён.	注册未完成。Equalizer APO 配置正在使用或已修改，共用组件已保留。
+Setup.RollbackError	Could not confirm rollback of the audio component (code {0}). Check Equalizer APO under Installed apps.	Откат установки звукового компонента не подтверждён (код {0}). Проверьте Equalizer APO в установленных приложениях.	无法确认音频组件是否已回滚（代码 {0}）。请在“已安装的应用”中检查 Equalizer APO。
+Setup.CallerIdentity	Windows did not provide the user ID.	Windows не сообщила идентификатор пользователя.	Windows 未提供用户标识符。
+Setup.PayloadChecksum	Could not verify the checksum of “{0}”. Restore Pro-Atmos from its installer.	Контрольная сумма {0} не подтверждена. Восстановите Pro-Atmos из установщика.	无法验证“{0}”的校验和。请通过安装程序恢复 Pro-Atmos。
+Setup.HelperLaunch	Windows could not start the setup component.	Windows не запустила компонент настройки.	Windows 无法启动设置组件。

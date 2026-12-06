@@ -1,0 +1,491 @@
+{"brand":"Apple","model":"AirPods (1st generation)","url":"https://support.apple.com/en-us/109525","modelNumbers":["A1523","A1722"],"opraProductId":"apple::airpods_1st_generation"}
+{"brand":"Apple","model":"AirPods 2","url":"https://support.apple.com/en-us/109525","modelNumbers":["A2032","A2031"],"opraProductId":"apple::airpods_2"}
+{"brand":"Apple","model":"AirPods 3","url":"https://support.apple.com/en-us/109525","modelNumbers":["A2565","A2564"],"opraProductId":"apple::airpods_3"}
+{"brand":"Apple","model":"AirPods 4","url":"https://support.apple.com/en-us/109525","modelNumbers":["A3053","A3050","A3054"]}
+{"brand":"Apple","model":"AirPods 4 (ANC)","url":"https://support.apple.com/en-us/109525","modelNumbers":["A3056","A3055","A3057"]}
+{"brand":"Apple","model":"AirPods 5","url":"https://support.apple.com/en-us/109525","modelNumbers":["A3531","A3532","A3533"]}
+{"brand":"Apple","model":"AirPods 5 with Wireless Charging Case","url":"https://support.apple.com/en-us/109525","modelNumbers":["A3439","A3440","A3441"]}
+{"brand":"Apple","model":"AirPods Max 1 (Lightning)","url":"https://support.apple.com/en-us/109525","modelNumbers":["A2096"]}
+{"brand":"Apple","model":"AirPods Max 1 (USB-C)","url":"https://support.apple.com/en-us/109525","modelNumbers":["A3184"]}
+{"brand":"Apple","model":"AirPods Max 2","url":"https://support.apple.com/en-us/109525","modelNumbers":["A3454"]}
+{"brand":"Apple","model":"AirPods Pro (1st gen)","url":"https://support.apple.com/en-us/109525","modelNumbers":["A2084","A2083"],"opraProductId":"apple::airpods_pro_1st_gen"}
+{"brand":"Apple","model":"AirPods Pro 2 with MagSafe Charging Case (Lightning)","url":"https://support.apple.com/en-us/109525","modelNumbers":["A2931","A2699","A2698"]}
+{"brand":"Apple","model":"AirPods Pro 2 with MagSafe Charging Case (USB-C)","url":"https://support.apple.com/en-us/109525","modelNumbers":["A3047","A3048","A3049"]}
+{"brand":"Apple","model":"AirPods Pro 3","url":"https://support.apple.com/en-us/109525","modelNumbers":["A3063","A3064","A3065"]}
+{"brand":"ASTRO","model":"A10 (Gen 2)","url":"https://www.logitechg.com/en-us/shop/p/a10-gen-2"}
+{"brand":"ASTRO","model":"A20 (Gen 2) - Playstation/PC","url":"https://www.logitechg.com/en-us/shop/p/a20-gen-2"}
+{"brand":"ASTRO","model":"A20 (Gen 2) - XBOX/PC","url":"https://www.logitechg.com/en-us/shop/p/a20-gen-2"}
+{"brand":"ASTRO","model":"A20 X","url":"https://www.logitechg.com/en-us/shop/p/astro-a20-x"}
+{"brand":"ASTRO","model":"A50 (Gen 5)","url":"https://www.logitechg.com/en-us/shop/p/a50-gen-5"}
+{"brand":"ASTRO","model":"A50 X LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/a50-x-astro-wireless-headset"}
+{"brand":"beyerdynamic","model":"AMIRON 100","url":"https://global.beyerdynamic.com/p/amiron-100","opraProductId":"beyerdynamic::amiron_100"}
+{"brand":"beyerdynamic","model":"AMIRON 200","url":"https://global.beyerdynamic.com/p/amiron-200"}
+{"brand":"beyerdynamic","model":"AMIRON 300","url":"https://global.beyerdynamic.com/p/amiron-300","opraProductId":"beyerdynamic::amiron_300"}
+{"brand":"beyerdynamic","model":"Amiron wireless","url":"https://global.beyerdynamic.com/p/amiron-wireless","opraProductId":"beyerdynamic::amiron_wireless","impedanceOhms":32}
+{"brand":"beyerdynamic","model":"AMIRON ZERO","url":"https://global.beyerdynamic.com/p/amiron-zero"}
+{"brand":"beyerdynamic","model":"AVENTHO 100","url":"https://global.beyerdynamic.com/p/aventho-100","impedanceOhms":48}
+{"brand":"beyerdynamic","model":"AVENTHO 200","url":"https://global.beyerdynamic.com/p/aventho-200"}
+{"brand":"beyerdynamic","model":"AVENTHO 300","url":"https://global.beyerdynamic.com/p/aventho-300"}
+{"brand":"beyerdynamic","model":"AVENTHO Y","url":"https://global.beyerdynamic.com/p/aventho-y"}
+{"brand":"beyerdynamic","model":"DJ 300 PRO X","url":"https://global.beyerdynamic.com/p/dj-300-pro-x","impedanceOhms":48,"driverDiameterMm":45,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"DJ 300 PRO X CLUB","url":"https://global.beyerdynamic.com/p/dj-300-pro-x-club","impedanceOhms":48,"driverDiameterMm":45}
+{"brand":"beyerdynamic","model":"DT 100 (16 ohm)","url":"https://global.beyerdynamic.com/p/dt-100","impedanceOhms":16}
+{"brand":"beyerdynamic","model":"DT 100 (400 ohm)","url":"https://global.beyerdynamic.com/p/dt-100","impedanceOhms":400}
+{"brand":"beyerdynamic","model":"DT 108 (400 ohm)","url":"https://global.beyerdynamic.com/p/dt-108-select-option","impedanceOhms":400}
+{"brand":"beyerdynamic","model":"DT 108 (50 ohm)","url":"https://global.beyerdynamic.com/p/dt-108-select-option","impedanceOhms":50}
+{"brand":"beyerdynamic","model":"DT 109 Series (400 ohm)","url":"https://global.beyerdynamic.com/p/dt-109-series","impedanceOhms":400}
+{"brand":"beyerdynamic","model":"DT 109 Series (50 ohm)","url":"https://global.beyerdynamic.com/p/dt-109-series","impedanceOhms":50}
+{"brand":"beyerdynamic","model":"DT 150","url":"https://global.beyerdynamic.com/p/dt-150","opraProductId":"beyerdynamic::dt_150","impedanceOhms":250}
+{"brand":"beyerdynamic","model":"DT 1770 PRO MKII","url":"https://global.beyerdynamic.com/p/dt-1770-pro-mk-2","impedanceOhms":30,"driverDiameterMm":45}
+{"brand":"beyerdynamic","model":"DT 1990 PRO MKII","url":"https://global.beyerdynamic.com/p/dt-1990-pro-mk-2","opraProductId":"beyerdynamic::dt_1990_pro_mkii","impedanceOhms":30,"driverDiameterMm":45}
+{"brand":"beyerdynamic","model":"DT 252","url":"https://global.beyerdynamic.com/p/dt-252-80-ohms","impedanceOhms":80}
+{"brand":"beyerdynamic","model":"DT 270 PRO","url":"https://global.beyerdynamic.com/p/dt-270-pro","impedanceOhms":45,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"DT 275 PRO","url":"https://global.beyerdynamic.com/p/dt-275-pro","impedanceOhms":45}
+{"brand":"beyerdynamic","model":"DT 30 IE","url":"https://global.beyerdynamic.com/p/dt-30-ie","impedanceOhms":18,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"DT 70 IE","url":"https://global.beyerdynamic.com/p/dt-70-ie","impedanceOhms":16}
+{"brand":"beyerdynamic","model":"DT 700 PRO X","url":"https://global.beyerdynamic.com/p/dt-700-pro-x","opraProductId":"beyerdynamic::dt_700_pro_x","impedanceOhms":48}
+{"brand":"beyerdynamic","model":"DT 700 PRO X LIMITED BLACK EDITION","url":"https://global.beyerdynamic.com/p/dt-700-pro-x-limited-black-edition","impedanceOhms":48,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"DT 71 IE","url":"https://global.beyerdynamic.com/p/dt-71-ie","impedanceOhms":16}
+{"brand":"beyerdynamic","model":"DT 72 IE","url":"https://global.beyerdynamic.com/p/dt-72-ie","impedanceOhms":16}
+{"brand":"beyerdynamic","model":"DT 73 IE","url":"https://global.beyerdynamic.com/p/dt-73-ie","impedanceOhms":16}
+{"brand":"beyerdynamic","model":"DT 770 M","url":"https://global.beyerdynamic.com/p/dt-770-m","opraProductId":"beyerdynamic::dt_770_m","impedanceOhms":80}
+{"brand":"beyerdynamic","model":"DT 770 PRO (250 ohm)","url":"https://global.beyerdynamic.com/p/dt-770-pro","opraProductId":"beyerdynamic::dt_770_pro_250_ohm","impedanceOhms":250}
+{"brand":"beyerdynamic","model":"DT 770 PRO (32 ohm)","url":"https://global.beyerdynamic.com/p/dt-770-pro","opraProductId":"beyerdynamic::dt_770_pro_32_ohm","impedanceOhms":32}
+{"brand":"beyerdynamic","model":"DT 770 PRO (80 ohm)","url":"https://global.beyerdynamic.com/p/dt-770-pro","opraProductId":"beyerdynamic::dt_770_pro_80_ohm","impedanceOhms":80}
+{"brand":"beyerdynamic","model":"DT 770 PRO X","url":"https://global.beyerdynamic.com/p/dt-770-pro-x","impedanceOhms":48}
+{"brand":"beyerdynamic","model":"DT 770 PRO X LIMITED BLACK EDITION","url":"https://global.beyerdynamic.com/p/dt-770-pro-x-limited-black-edition","impedanceOhms":48,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"DT 770 PRO X Limited Edition","url":"https://europe.beyerdynamic.com/p/dt-770-pro-x-limited-edition-b-stock","impedanceOhms":48,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"DT 797 PV","url":"https://global.beyerdynamic.com/p/dt-797","impedanceOhms":250}
+{"brand":"beyerdynamic","model":"DT 880 Edition (250 ohm)","url":"https://global.beyerdynamic.com/p/dt-880-edition","impedanceOhms":250}
+{"brand":"beyerdynamic","model":"DT 880 Edition (32 ohm)","url":"https://global.beyerdynamic.com/p/dt-880-edition","impedanceOhms":32}
+{"brand":"beyerdynamic","model":"DT 880 Edition (600 ohm)","url":"https://global.beyerdynamic.com/p/dt-880-edition","opraProductId":"beyerdynamic::dt_880_edition_600_ohm","impedanceOhms":600}
+{"brand":"beyerdynamic","model":"DT 880 PRO","url":"https://global.beyerdynamic.com/p/dt-880-pro","impedanceOhms":250}
+{"brand":"beyerdynamic","model":"DT 900 PRO X","url":"https://global.beyerdynamic.com/p/dt-900-pro-x","opraProductId":"beyerdynamic::dt_900_pro_x","impedanceOhms":48}
+{"brand":"beyerdynamic","model":"DT 900 PRO X LIMITED BLACK EDITION","url":"https://global.beyerdynamic.com/p/dt-900-pro-x-limited-black-edition","impedanceOhms":48,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"DT 990 Edition (250 ohm)","url":"https://global.beyerdynamic.com/p/dt-990-edition","impedanceOhms":250}
+{"brand":"beyerdynamic","model":"DT 990 Edition (32 ohm)","url":"https://global.beyerdynamic.com/p/dt-990-edition","impedanceOhms":32}
+{"brand":"beyerdynamic","model":"DT 990 Edition (600 ohm)","url":"https://global.beyerdynamic.com/p/dt-990-edition","impedanceOhms":600}
+{"brand":"beyerdynamic","model":"DT 990 PRO (250 ohm)","url":"https://global.beyerdynamic.com/p/dt-990-pro","opraProductId":"beyerdynamic::dt_990_pro_250_ohm","impedanceOhms":250}
+{"brand":"beyerdynamic","model":"DT 990 PRO (80 ohm)","url":"https://global.beyerdynamic.com/p/dt-990-pro","impedanceOhms":80}
+{"brand":"beyerdynamic","model":"DT 990 PRO X","url":"https://global.beyerdynamic.com/p/dt-990-pro-x","impedanceOhms":48}
+{"brand":"beyerdynamic","model":"DT 990 PRO X LIMITED BLACK EDITION","url":"https://global.beyerdynamic.com/p/dt-990-pro-x-limited-black-edition","impedanceOhms":48,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"MMX 100 wireless","url":"https://global.beyerdynamic.com/p/mmx-100-wireless"}
+{"brand":"beyerdynamic","model":"MMX 130 wireless","url":"https://global.beyerdynamic.com/p/mmx-130-wireless","driverDiameterMm":40}
+{"brand":"beyerdynamic","model":"MMX 150 wireless","url":"https://global.beyerdynamic.com/p/mmx-150-wireless","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"MMX 230 wireless","url":"https://global.beyerdynamic.com/p/mmx-230-wireless","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"beyerdynamic","model":"MMX 300 PRO","url":"https://global.beyerdynamic.com/p/mmx-300-pro","impedanceOhms":48}
+{"brand":"beyerdynamic","model":"MMX 330 PRO","url":"https://global.beyerdynamic.com/p/mmx-330-pro","impedanceOhms":48}
+{"brand":"beyerdynamic","model":"T1 (3rd generation)","url":"https://global.beyerdynamic.com/p/t1","impedanceOhms":32}
+{"brand":"beyerdynamic","model":"T5 (3rd generation)","url":"https://global.beyerdynamic.com/p/t5","impedanceOhms":32}
+{"brand":"beyerdynamic","model":"TYGR 300 R","url":"https://global.beyerdynamic.com/p/tygr-300-r","opraProductId":"beyerdynamic::tygr_300_r","impedanceOhms":32}
+{"brand":"HyperX","model":"Cloud Alpha","url":"https://hyperx.com/products/hyperx-cloud-alpha","opraProductId":"hyperx::cloud_alpha","driverDiameterMm":50,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Alpha 2 Wireless","url":"https://hyperx.com/products/hyperx-cloud-alpha-2-wireless-gaming-headset","driverDiameterMm":53,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Alpha Air","url":"https://hyperx.com/products/hyperx-cloud-alpha-air-open-back-gaming-headset","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Alpha S","url":"https://hyperx.com/products/hyperx-cloud-alpha-s","opraProductId":"hyperx::cloud_alpha_s","driverDiameterMm":50,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Alpha Wireless","url":"https://hyperx.com/products/hyperx-cloud-alpha-wireless","opraProductId":"hyperx::cloud_alpha_wireless","driverDiameterMm":50,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Earbuds II","url":"https://hyperx.com/products/hyperx-cloud-gaming-earbuds-ii"}
+{"brand":"HyperX","model":"Cloud Earbuds III","url":"https://hyperx.com/products/hyperx-cloud-iii-gaming-earbuds"}
+{"brand":"HyperX","model":"Cloud Earbuds III S","url":"https://hyperx.com/products/hyperx-cloud-iii-s-gaming-earbuds"}
+{"brand":"HyperX","model":"Cloud Flight 2 Wireless","url":"https://hyperx.com/products/hyperx-cloud-flight-2-wireless-gaming-headset"}
+{"brand":"HyperX","model":"Cloud Gaming Headset","url":"https://hyperx.com/products/hyperx-cloud-gaming-headset","driverDiameterMm":53,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud II","url":"https://hyperx.com/products/hyperx-cloud-ii","opraProductId":"hyperx::cloud_ii","driverDiameterMm":53,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud II Core Wireless","url":"https://hyperx.com/products/hyperx-cloud-ii-core-wireless-gaming-headset","driverDiameterMm":53,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud II Wireless","url":"https://hyperx.com/products/hyperx-cloud-ii-wireless","opraProductId":"hyperx::cloud_ii_wireless","driverDiameterMm":53,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud III","url":"https://hyperx.com/products/hyperx-cloud-iii-wired-gaming-headset","opraProductId":"hyperx::cloud_iii","driverDiameterMm":53,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud III S Wireless","url":"https://hyperx.com/products/hyperx-cloud-iii-s-wireless-gaming-headset","driverDiameterMm":53,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud III Wireless","url":"https://hyperx.com/products/hyperx-cloud-iii-wireless-gaming-headset","opraProductId":"hyperx::cloud_iii_wireless","driverDiameterMm":53,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Jet Wireless","url":"https://hyperx.com/products/hyperx-cloud-jet-wireless-gaming-headset","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Mini","url":"https://hyperx.com/products/hyperx-cloud-mini-wired-headset","driverDiameterMm":30,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Mini Wireless","url":"https://hyperx.com/products/hyperx-cloud-mini-wireless-headset","driverDiameterMm":30,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud MIX 2","url":"https://hyperx.com/products/hyperx-cloud-mix-2-gaming-headset","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud MIX Buds 2","url":"https://hyperx.com/products/hyperx-cloud-mix-buds-2"}
+{"brand":"HyperX","model":"Cloud Stinger 2","url":"https://hyperx.com/products/hyperx-cloud-stinger-2-wired-gaming-headset","opraProductId":"hyperx::cloud_stinger_2","driverDiameterMm":50,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Stinger 2 (PlayStation)","url":"https://hyperx.com/products/hyperx-cloud-stinger-2-wired-gaming-headset-playstation","driverDiameterMm":50,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Stinger 2 Core","url":"https://hyperx.com/products/hyperx-cloud-stinger-2-core-wired-gaming-headset","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Stinger 2 Core (PS5/PS4)","url":"https://hyperx.com/products/hyperx-cloud-stinger-2-core-wired-gaming-headset-ps5","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Stinger 2 Wireless","url":"https://hyperx.com/products/hyperx-cloud-stinger-2-wireless-gaming-headset","driverDiameterMm":50,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"Cloud Stinger 3","url":"https://hyperx.com/products/hyperx-cloud-stinger-3-wired-gaming-headset"}
+{"brand":"HyperX","model":"Cloud Stinger 3 Wireless","url":"https://hyperx.com/products/hyperx-cloud-stinger-3-wireless-gaming-headset"}
+{"brand":"HyperX","model":"Cloud Stinger Core Wireless (PS5/PS4)","url":"https://hyperx.com/products/hyperx-cloud-stinger-core-wireless-ps5","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"CloudX (Xbox)","url":"https://hyperx.com/products/hyperx-cloud-xbox","driverDiameterMm":53,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"CloudX Flight 2 Wireless","url":"https://hyperx.com/products/hyperx-cloudx-flight-2-wireless-gaming-headset"}
+{"brand":"HyperX","model":"CloudX Stinger 2 (Xbox)","url":"https://hyperx.com/products/hyperx-cloudx-stinger-2-wired-xbox-headset","driverDiameterMm":50,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"CloudX Stinger 2 Core (Xbox)","url":"https://hyperx.com/products/hyperx-cloudx-stinger-2-core-wired-gaming-headset-xbox","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"HyperX","model":"CloudX Stinger 3 (Xbox)","url":"https://hyperx.com/products/hyperx-cloudx-stinger-3-wired-gaming-headset"}
+{"brand":"HyperX","model":"CloudX Stinger 3 Wireless (Xbox)","url":"https://hyperx.com/products/hyperx-cloudx-stinger-3-wireless-gaming-headset"}
+{"brand":"HyperX","model":"CloudX Stinger Core Wireless (Xbox)","url":"https://hyperx.com/products/hyperx-cloudx-stinger-core-wireless-xbox","driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"KZ","model":"ACE10","url":"https://www.kztws.com/products/kz-ace10","driverType":"Hybrid"}
+{"brand":"KZ","model":"AM16 (Balanced)","url":"https://www.kztws.com/products/kz-am16?variant=47127205216507"}
+{"brand":"KZ","model":"AM16 (Bass)","url":"https://www.kztws.com/products/kz-am16?variant=47127205347579"}
+{"brand":"KZ","model":"AS06","url":"https://www.kzhifi.com/product/kz-as06-iem-earphone-3ba-balanced-armature-headphone-hd-sound-in-ear-monitor-hifi-stereo.html","opraProductId":"kz::as06","driverType":"BalancedArmature"}
+{"brand":"KZ","model":"AS10","url":"https://www.kztws.com/products/as10","opraProductId":"kz::as10","driverType":"BalancedArmature"}
+{"brand":"KZ","model":"AS10 PRO","url":"https://www.kztws.com/products/kz-as10-pro-with-innovative-10-balanced-armature-drivers-iem-earphone","driverType":"BalancedArmature"}
+{"brand":"KZ","model":"AS12","url":"https://www.kzhifi.com/product/kz-as12-in-ear-monitoring-hifi-earphone.html","impedanceOhms":16,"driverType":"BalancedArmature"}
+{"brand":"KZ","model":"AS16","url":"https://www.kztws.com/products/as16","opraProductId":"kz::as16","driverType":"BalancedArmature"}
+{"brand":"KZ","model":"AS16 Pro (18 Ω)","url":"https://www.kztws.com/products/kz-as16-pro?variant=43306716266747","impedanceOhms":18,"driverType":"BalancedArmature"}
+{"brand":"KZ","model":"AS16 Pro (30 Ω)","url":"https://www.kztws.com/products/kz-as16-pro?variant=45413823316219","impedanceOhms":30,"driverType":"BalancedArmature"}
+{"brand":"KZ","model":"AS16 PRO X","url":"https://www.kztws.com/products/kz-as16-pro-x"}
+{"brand":"KZ","model":"AS24 (Standard)","url":"https://www.kztws.com/products/kz-as24?variant=44615961772283"}
+{"brand":"KZ","model":"AS24 (Tunable)","url":"https://www.kztws.com/products/kz-as24?variant=44617284092155"}
+{"brand":"KZ","model":"AS24 PRO (Standard)","url":"https://www.kztws.com/products/kz-as24-pro?variant=46371495477499","driverType":"BalancedArmature"}
+{"brand":"KZ","model":"AS24 PRO (Tunable)","url":"https://www.kztws.com/products/kz-as24-pro?variant=46371495543035","driverType":"BalancedArmature"}
+{"brand":"KZ","model":"ASF","url":"https://www.kzhifi.com/product/kz-asf-in-ear-monitor-hifi-earphones.html","opraProductId":"kz::asf"}
+{"brand":"KZ","model":"AST","url":"https://www.kztws.com/products/ast","opraProductId":"kz::ast","driverType":"BalancedArmature"}
+{"brand":"KZ","model":"ASX","url":"https://www.kztws.com/products/desk-book","opraProductId":"kz::asx","driverType":"BalancedArmature"}
+{"brand":"KZ","model":"ATE","url":"https://www.kzhifi.com/product/kz-ate-dynamic-balanced-armature-iem-in-ear-hifi-monitors-dj-studio-stereo-music-earphones.html","opraProductId":"kz::ate"}
+{"brand":"KZ","model":"Axas Gaming Earbuds","url":"https://www.kztws.com/products/kz-axas-gaming-earbuds"}
+{"brand":"KZ","model":"BA10","url":"https://www.kzhifi.com/product/kz-ba10-headset-balanced-armature-driver-5ba-hifi-bass-earbuds-in-ear-monitor-earphones.html","opraProductId":"kz::ba10","impedanceOhms":14,"driverType":"BalancedArmature"}
+{"brand":"KZ","model":"Carol","url":"https://www.kztws.com/products/kz-carol","opraProductId":"kz::carol"}
+{"brand":"KZ","model":"Carol Pro","url":"https://www.kztws.com/products/kz-carol-pro","opraProductId":"kz::carol_pro"}
+{"brand":"KZ","model":"Castor (Harman Target Edition)","url":"https://www.kztws.com/products/kz-castor?variant=44771819651323"}
+{"brand":"KZ","model":"Castor (Harman Target with Improved Bass)","url":"https://www.kztws.com/products/kz-castor?variant=44767753142523"}
+{"brand":"KZ","model":"D-Fi (Standard)","url":"https://www.kztws.com/products/kz-d-fi?variant=44493358727419"}
+{"brand":"KZ","model":"D-Fi (Switch)","url":"https://www.kztws.com/products/kz-d-fi?variant=44493358661883"}
+{"brand":"KZ","model":"Dawn","url":"https://www.kztws.com/products/kz-dawn"}
+{"brand":"KZ","model":"Decet (No Tuning)","url":"https://www.kztws.com/products/kz-decet?variant=47636446478587"}
+{"brand":"KZ","model":"Decet (Tuning)","url":"https://www.kztws.com/products/kz-decet?variant=47636446380283"}
+{"brand":"KZ","model":"DQ6","url":"https://www.kztws.com/products/delia-arm-chair","opraProductId":"kz::dq6","driverType":"Dynamic"}
+{"brand":"KZ","model":"DQS","url":"https://www.kztws.com/products/dqs"}
+{"brand":"KZ","model":"Duet (3.5 mm)","url":"https://www.kztws.com/products/kz-duet?variant=47468914802939"}
+{"brand":"KZ","model":"Duet (Type-C DSP)","url":"https://www.kztws.com/products/kz-duet?variant=47468914868475"}
+{"brand":"KZ","model":"Duonic (Bass Improved, with Switches)","url":"https://www.kztws.com/products/kz-duonic?variant=47649882931451"}
+{"brand":"KZ","model":"Duonic (No Switches)","url":"https://www.kztws.com/products/kz-duonic?variant=47649882734843"}
+{"brand":"KZ","model":"ED16","url":"https://www.kztws.com/products/kz-ed16","opraProductId":"kz::ed16"}
+{"brand":"KZ","model":"EDA (Balanced version)","url":"https://www.kztws.com/products/kz-edabalanced"}
+{"brand":"KZ","model":"EDC PRO","url":"https://www.kztws.com/products/kz-edc-pro","opraProductId":"kz::edc_pro","impedanceOhms":23.5}
+{"brand":"KZ","model":"EDCX","url":"https://www.kztws.com/products/kz-edcx"}
+{"brand":"KZ","model":"EDX","url":"https://www.kztws.com/products/edx","driverDiameterMm":10,"driverType":"Dynamic"}
+{"brand":"KZ","model":"EDX Lite","url":"https://www.kztws.com/products/kz-edx-lite","driverType":"Dynamic"}
+{"brand":"KZ","model":"EDX PRO","url":"https://www.kztws.com/products/edx-pro","opraProductId":"kz::edx_pro"}
+{"brand":"KZ","model":"EDX PRO X","url":"https://www.kztws.com/products/kz-edx-pro-x-1","driverType":"Dynamic"}
+{"brand":"KZ","model":"EDX Ultra","url":"https://www.kztws.com/products/kz-edx-ultra","opraProductId":"kz::edx_ultra"}
+{"brand":"KZ","model":"EDZ","url":"https://www.kztws.com/products/kz-edz"}
+{"brand":"KZ","model":"Eldar","url":"https://www.kztws.com/products/kz-eldar-earbuds","driverType":"Dynamic"}
+{"brand":"KZ","model":"Gale (3.5 mm)","url":"https://www.kztws.com/products/kz-gale?variant=47299513942267"}
+{"brand":"KZ","model":"Gale (Type-C DSP 4EQ)","url":"https://www.kztws.com/products/kz-gale?variant=47360795377915"}
+{"brand":"KZ","model":"Krila","url":"https://www.kztws.com/products/kz-krila","opraProductId":"kz::krila","driverType":"Hybrid"}
+{"brand":"KZ","model":"Libra (Balanced)","url":"https://www.kztws.com/products/kz-libra?variant=46657764229371"}
+{"brand":"KZ","model":"Libra (High-resolution)","url":"https://www.kztws.com/products/kz-libra?variant=46657764360443"}
+{"brand":"KZ","model":"Libra (X Version)","url":"https://www.kztws.com/products/kz-libra?variant=46657764491515"}
+{"brand":"KZ","model":"Merga","url":"https://www.kztws.com/products/kz-merga","driverType":"Dynamic"}
+{"brand":"KZ","model":"PEX","url":"https://www.kztws.com/products/kz-pex"}
+{"brand":"KZ","model":"Phantom Gaming Earbuds","url":"https://www.kztws.com/products/kz-phantom-gaming-earbuds"}
+{"brand":"KZ","model":"Pisces (No Tuning)","url":"https://www.kztws.com/products/kz-pisces?variant=47636452540667"}
+{"brand":"KZ","model":"Pisces (Tuning)","url":"https://www.kztws.com/products/kz-pisces?variant=47636452442363"}
+{"brand":"KZ","model":"PR3","url":"https://www.kztws.com/products/kz-pr3","opraProductId":"kz::pr3","driverDiameterMm":13.2,"driverType":"PlanarMagnetic"}
+{"brand":"KZ","model":"PRX","url":"https://www.kztws.com/products/kz-prx","opraProductId":"kz::prx","impedanceOhms":15}
+{"brand":"KZ","model":"S2","url":"https://www.kzhifi.com/product/kz-s2-ba-1ba-1dd-tws-earbuds-wireless-hybrid-hifi-in-ear-monitor-bluetooth-earphones.html","opraProductId":"kz::s2","impedanceOhms":25,"driverType":"Hybrid"}
+{"brand":"KZ","model":"SA08","url":"https://www.kzhifi.com/product/kz-sa08-10-balanced-armatures-hifi-tws-true-wireless-stereo-bluetooth-kz-earphones.html"}
+{"brand":"KZ","model":"Saga (Bass)","url":"https://www.kztws.com/products/kz-saga?variant=46511457239291","impedanceOhms":23}
+{"brand":"KZ","model":"Saga (Standard)","url":"https://www.kztws.com/products/kz-saga?variant=46511457108219","impedanceOhms":23}
+{"brand":"KZ","model":"Shadow Wing","url":"https://www.kztws.com/products/kz-shadow-wing"}
+{"brand":"KZ","model":"Sheen (Balanced)","url":"https://www.kztws.com/products/kz-sheen?variant=49215609405691"}
+{"brand":"KZ","model":"Sheen (Bass Improved)","url":"https://www.kztws.com/products/kz-sheen?variant=49215609503995"}
+{"brand":"KZ","model":"SK10","url":"https://www.kzhifi.com/product/kz-sk10-bluetooth-5-2-earbuds-true-wireless-stereo-tws-earphones-with-2ba-2dd-hybrid-hifi-in-ear-mon.html","opraProductId":"kz::sk10"}
+{"brand":"KZ","model":"SK10 PRO","url":"https://www.kzhifi.com/product/kz-sk10-pro-upgrade-hybrid-wireless-bluetooth-in-ear-monitor-tws-earphone.html"}
+{"brand":"KZ","model":"Sonata (Standard, No Switch)","url":"https://www.kztws.com/products/kz-sonata?variant=46742432284923","impedanceOhms":22}
+{"brand":"KZ","model":"Sonata (Tuning, with Switch)","url":"https://www.kztws.com/products/kz-sonata?variant=46742432317691"}
+{"brand":"KZ","model":"Sonata X","url":"https://www.kztws.com/products/kz-sonata-x"}
+{"brand":"KZ","model":"Sora","url":"https://www.kztws.com/products/kz-sora"}
+{"brand":"KZ","model":"Starbit","url":"https://www.kztws.com/products/kz-starbit","impedanceOhms":24}
+{"brand":"KZ","model":"Symphony","url":"https://www.kztws.com/products/kz-symphony","opraProductId":"kz::symphony","driverType":"Hybrid"}
+{"brand":"KZ","model":"T10","url":"https://www.kzhifi.com/product/kz-t10-hifi-bluetooth-5-0-wireless-wired-anc-over-ear-active-noise-cancellation-anc-headphone.html","impedanceOhms":32}
+{"brand":"KZ","model":"Vader (Balanced)","url":"https://www.kztws.com/products/kz-vader?variant=45897237856507","driverType":"Dynamic"}
+{"brand":"KZ","model":"Vader (High-resolution)","url":"https://www.kztws.com/products/kz-vader?variant=45897237758203","driverType":"Dynamic"}
+{"brand":"KZ","model":"Vader Pro (Standard)","url":"https://www.kztws.com/products/kz-vader-pro-3dd-earbuds?variant=47246510653691","driverType":"Dynamic"}
+{"brand":"KZ","model":"Vader Pro (Tuning)","url":"https://www.kztws.com/products/kz-vader-pro-3dd-earbuds?variant=47246510719227","driverType":"Dynamic"}
+{"brand":"KZ","model":"Vibe X (3.5 mm)","url":"https://www.kztws.com/products/kz-vibe-x?variant=48752627646715","impedanceOhms":20}
+{"brand":"KZ","model":"Vibe X (DSP Type-C)","url":"https://www.kztws.com/products/kz-vibe-x?variant=48752627712251"}
+{"brand":"KZ","model":"VX10 PRO","url":"https://www.kzhifi.com/product/kz-vx10-pro-tws-earphone-bluetooth-compatible-wireless-touch-control-1dd-4ba-hybrid-driver-hifi-gami.html"}
+{"brand":"KZ","model":"x HBB DQ6S","url":"https://www.kzhifi.com/product/kz-x-hbb-dq6s-dynamic-drivers-hifi-earphone.html"}
+{"brand":"KZ","model":"xHBB PR2","url":"https://www.kztws.com/products/kzxhbb-pr2","impedanceOhms":15,"driverDiameterMm":13.2,"driverType":"PlanarMagnetic"}
+{"brand":"KZ","model":"Z1","url":"https://www.kzhifi.com/product/kz-z1-tws-true-wireless-stereo-earphones-dynamic-hifi-tws-earphones.html"}
+{"brand":"KZ","model":"ZA12 (No Tuning)","url":"https://www.kztws.com/products/kz-za12?variant=47681265991931"}
+{"brand":"KZ","model":"ZA12 (Tuning)","url":"https://www.kztws.com/products/kz-za12?variant=47681266090235"}
+{"brand":"KZ","model":"ZAR","url":"https://www.kztws.com/products/kz-zar","impedanceOhms":16.5,"driverType":"Hybrid"}
+{"brand":"KZ","model":"ZAS","url":"https://www.kztws.com/products/zas","opraProductId":"kz::zas","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZAS PRO","url":"https://www.kztws.com/products/kz-zas-pro"}
+{"brand":"KZ","model":"ZAT","url":"https://www.kztws.com/products/kz-zat","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZAX","url":"https://www.kztws.com/products/zax","opraProductId":"kz::zax"}
+{"brand":"KZ","model":"Zenith","url":"https://www.kztws.com/products/kz-zenith","opraProductId":"kz::zenith","impedanceOhms":41}
+{"brand":"KZ","model":"ZES","url":"https://www.kztws.com/products/kz-zes","opraProductId":"kz::zes","impedanceOhms":32}
+{"brand":"KZ","model":"ZEX Pro","url":"https://www.kztws.com/products/kz-zex-pro","opraProductId":"kz::zex_pro"}
+{"brand":"KZ","model":"ZNA","url":"https://www.kztws.com/products/zna","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZS10 Pro","url":"https://www.kztws.com/products/zs10-pro","opraProductId":"kz::zs10_pro","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZS10 PRO 2 (3.5 mm)","url":"https://www.kztws.com/products/kz-zs10-pro-2?variant=45657069519099","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZS10 PRO 2 (Type-C Game Version)","url":"https://www.kztws.com/products/kz-zs10-pro-2?variant=46609117774075","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZS10 PRO 2 (Type-C)","url":"https://www.kztws.com/products/kz-zs10-pro-2?variant=46609117806843","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZS10 PRO X","url":"https://www.kztws.com/products/kz-zs10-pro-x","opraProductId":"kz::zs10_pro_x","impedanceOhms":29,"driverType":"Hybrid"}
+{"brand":"KZ","model":"ZS3","url":"https://www.kzhifi.com/product/kz-zs3-noise-cancelling-dynamic-in-ear-monitor-kz-zs3-hifi-earphones.html","opraProductId":"kz::zs3","impedanceOhms":16,"driverType":"Dynamic"}
+{"brand":"KZ","model":"ZS6","url":"https://www.kzhifi.com/product/kz-zs6-quad-driver-high-fidelity-extra-bass-hifi-in-ear-monitor-earphone-detachable-cable.html","opraProductId":"kz::zs6"}
+{"brand":"KZ","model":"ZSN PRO","url":"https://www.kztws.com/products/zsn-pro","opraProductId":"kz::zsn_pro","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZSN PRO 2","url":"https://www.kztws.com/products/kz-zsn-pro-2","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZSN PRO X","url":"https://www.kztws.com/products/zsn-pro-x","opraProductId":"kz::zsn_pro_x","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZSR","url":"https://www.kzhifi.com/product/kz-zsr-in-ear-monitor-earphone-hifi-earphones-stereo-deep-bass-earbuds-with-detachable-cable.html","opraProductId":"kz::zsr"}
+{"brand":"KZ","model":"ZST","url":"https://www.kztws.com/products/zst","opraProductId":"kz::zst","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZST X","url":"https://www.kztws.com/products/zst-x-1","driverType":"Hybrid"}
+{"brand":"KZ","model":"ZSX","url":"https://www.kztws.com/products/zsx-1","opraProductId":"kz::zsx"}
+{"brand":"KZ","model":"ZSX PRO","url":"https://www.kztws.com/products/kz-zsx-pro"}
+{"brand":"KZ","model":"ZVX","url":"https://www.kztws.com/products/kz-zvx","opraProductId":"kz::zvx","impedanceOhms":25}
+{"brand":"KZ","model":"ZVX PRO","url":"https://www.kztws.com/products/kz-zvx-pro"}
+{"brand":"Logitech","model":"960 USB Headset","url":"https://www.logitech.com/en-us/shop/p/960-usb-pc-mac-headset"}
+{"brand":"Logitech","model":"G321 LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/g321"}
+{"brand":"Logitech","model":"G325 LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/g325-lightspeed-headset"}
+{"brand":"Logitech","model":"G335","url":"https://www.logitechg.com/en-us/shop/p/g335-gaming-headset","opraProductId":"logitech::g335"}
+{"brand":"Logitech","model":"G432","url":"https://www.logitechg.com/en-us/shop/p/g432-7-1-surround-sound-gaming-headset","opraProductId":"logitech::g432"}
+{"brand":"Logitech","model":"G435 LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/g435-wireless-bluetooth-gaming-headset","opraProductId":"logitech::g435_lightspeed"}
+{"brand":"Logitech","model":"G522 LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/g522-lightspeed","driverDiameterMm":40}
+{"brand":"Logitech","model":"G535 LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/g535-wireless-headset","opraProductId":"logitech::g535_lightspeed"}
+{"brand":"Logitech","model":"G733 LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/g733-rgb-wireless-headset","opraProductId":"logitech::g733_lightspeed"}
+{"brand":"Logitech","model":"G735 LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/g735-wireless-bluetooth-headset"}
+{"brand":"Logitech","model":"G935","url":"https://www.logitechg.com/en-us/shop/p/g935","opraProductId":"logitech::g935"}
+{"brand":"Logitech","model":"H111 Stereo Headset","url":"https://www.logitech.com/en-us/shop/p/h111-stereo-headset"}
+{"brand":"Logitech","model":"H151 Stereo Headset","url":"https://www.logitech.com/en-us/shop/p/h151-stereo-headset"}
+{"brand":"Logitech","model":"H340 USB Computer Headset","url":"https://www.logitech.com/en-us/shop/p/h340-usb-pc-noise-cancelling-mic"}
+{"brand":"Logitech","model":"H390 USB Computer Headset - USB-A","url":"https://www.logitech.com/en-us/shop/p/h390-usb-headset"}
+{"brand":"Logitech","model":"H390 USB Computer Headset - USB-C","url":"https://www.logitech.com/en-us/shop/p/h390-usb-headset"}
+{"brand":"Logitech","model":"H540 USB Computer Headset","url":"https://www.logitech.com/en-us/shop/p/h540-usb-computer-noise-cancelling"}
+{"brand":"Logitech","model":"H570e Headset - Teams version (Mono, USB-A)","url":"https://www.logitech.com/en-us/business/shop/p/h570e-usb-noise-cancelling"}
+{"brand":"Logitech","model":"H570e Headset - Teams version (Mono, USB-C)","url":"https://www.logitech.com/en-us/business/shop/p/h570e-usb-noise-cancelling"}
+{"brand":"Logitech","model":"H570e Headset - Teams version (Stereo, USB-A)","url":"https://www.logitech.com/en-us/business/shop/p/h570e-usb-noise-cancelling"}
+{"brand":"Logitech","model":"H570e Headset - Teams version (Stereo, USB-C)","url":"https://www.logitech.com/en-us/business/shop/p/h570e-usb-noise-cancelling"}
+{"brand":"Logitech","model":"H570e Headset - UC version (Mono, USB-A)","url":"https://www.logitech.com/en-us/business/shop/p/h570e-usb-noise-cancelling"}
+{"brand":"Logitech","model":"H570e Headset - UC version (Stereo, USB-A)","url":"https://www.logitech.com/en-us/business/shop/p/h570e-usb-noise-cancelling"}
+{"brand":"Logitech","model":"H650e - Mono","url":"https://www.logitech.com/en-us/business/shop/p/h650e-business-noise-cancelling"}
+{"brand":"Logitech","model":"H650e - Stereo","url":"https://www.logitech.com/en-us/business/shop/p/h650e-business-noise-cancelling"}
+{"brand":"Logitech","model":"PRO X 2 LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/pro-x-2-wireless-headset","opraProductId":"logitech::g_pro_x_2_lightspeed","impedanceOhms":38,"driverDiameterMm":50}
+{"brand":"Logitech","model":"PRO X SE Wired","url":"https://www.logitechg.com/en-us/shop/p/pro-x-se-wired-gaming-headset"}
+{"brand":"Logitech","model":"PRO X Wired","url":"https://www.logitechg.com/en-us/shop/p/pro-x-gaming-headset-blue-voice-mic-tech"}
+{"brand":"Logitech","model":"PRO X WIRELESS","url":"https://www.logitechg.com/en-us/shop/p/pro-x-wireless-headset"}
+{"brand":"Logitech","model":"PRO X3 LIGHTSPEED","url":"https://www.logitechg.com/en-us/shop/p/pro-x3-lightspeed"}
+{"brand":"Logitech","model":"Zone 300","url":"https://www.logitech.com/en-us/shop/p/zone-300-wireless-headset"}
+{"brand":"Logitech","model":"Zone 305 - Teams version, native Bluetooth","url":"https://www.logitech.com/en-us/business/shop/p/zone-305-business-headset"}
+{"brand":"Logitech","model":"Zone 305 - Teams version, with receiver","url":"https://www.logitech.com/en-us/business/shop/p/zone-305-business-headset"}
+{"brand":"Logitech","model":"Zone 305 - UC version, with receiver","url":"https://www.logitech.com/en-us/business/shop/p/zone-305-business-headset"}
+{"brand":"Logitech","model":"Zone 950","url":"https://www.logitech.com/en-us/shop/p/zone-950-wireless-headset"}
+{"brand":"Logitech","model":"Zone Learn","url":"https://www.logitech.com/en-us/shop/p/zone-learn-wired-headset"}
+{"brand":"Logitech","model":"Zone Vibe 100","url":"https://www.logitech.com/en-us/shop/p/zone-vibe-100-wireless","opraProductId":"logitech::zone_vibe_100"}
+{"brand":"Logitech","model":"Zone Vibe Pro","url":"https://www.logitech.com/en-us/shop/p/zone-vibe-pro-headphones"}
+{"brand":"Logitech","model":"Zone Vibe Pro for Business - Native Bluetooth version","url":"https://www.logitech.com/en-us/shop/p/zone-vibe-pro-business"}
+{"brand":"Logitech","model":"Zone Vibe Pro for Business - Receiver version (UC, Teams)","url":"https://www.logitech.com/en-us/shop/p/zone-vibe-pro-business"}
+{"brand":"Logitech","model":"Zone Vibe Wireless - Teams version, native Bluetooth","url":"https://www.logitech.com/en-us/business/shop/p/zone-vibe-wireless"}
+{"brand":"Logitech","model":"Zone Vibe Wireless - Teams version, with receiver","url":"https://www.logitech.com/en-us/business/shop/p/zone-vibe-wireless"}
+{"brand":"Logitech","model":"Zone Vibe Wireless - UC version, with receiver","url":"https://www.logitech.com/en-us/business/shop/p/zone-vibe-wireless"}
+{"brand":"Logitech","model":"Zone Wired - Teams version","url":"https://www.logitech.com/en-us/business/shop/p/zone-wired-noise-canceling"}
+{"brand":"Logitech","model":"Zone Wired - UC version","url":"https://www.logitech.com/en-us/business/shop/p/zone-wired-noise-canceling"}
+{"brand":"Logitech","model":"Zone Wired 2","url":"https://www.logitech.com/en-us/shop/p/zone-wired-2"}
+{"brand":"Logitech","model":"Zone Wired 2 for Business - Teams version","url":"https://www.logitech.com/en-us/business/shop/p/zone-wired-2-business"}
+{"brand":"Logitech","model":"Zone Wired 2 for Business - UC version","url":"https://www.logitech.com/en-us/business/shop/p/zone-wired-2-business"}
+{"brand":"Logitech","model":"Zone Wireless","url":"https://www.logitech.com/en-us/products/headsets/zone-wireless-bluetooth.html"}
+{"brand":"Logitech","model":"Zone Wireless 2 - Teams version, native Bluetooth","url":"https://www.logitech.com/en-us/business/shop/p/zone-wireless-2"}
+{"brand":"Logitech","model":"Zone Wireless 2 - Teams version, with receiver","url":"https://www.logitech.com/en-us/business/shop/p/zone-wireless-2"}
+{"brand":"Logitech","model":"Zone Wireless 2 - UC version, with receiver","url":"https://www.logitech.com/en-us/business/shop/p/zone-wireless-2"}
+{"brand":"Logitech","model":"Zone Wireless 2 ES","url":"https://www.logitech.com/en-us/shop/p/zone-wireless-2-es"}
+{"brand":"Logitech","model":"Zone Wireless 2 ES for Business - Teams version, native Bluetooth","url":"https://www.logitech.com/en-us/business/shop/p/zone-wireless-2-es-business"}
+{"brand":"Logitech","model":"Zone Wireless 2 ES for Business - Teams version, with receiver","url":"https://www.logitech.com/en-us/business/shop/p/zone-wireless-2-es-business"}
+{"brand":"Logitech","model":"Zone Wireless 2 ES for Business - UC version, with receiver","url":"https://www.logitech.com/en-us/business/shop/p/zone-wireless-2-es-business"}
+{"brand":"Razer","model":"Barracuda","url":"https://www.razer.com/gaming-headsets/razer-barracuda","opraProductId":"razer::barracuda"}
+{"brand":"Razer","model":"Barracuda Pro","url":"https://www.razer.com/gaming-headsets/razer-barracuda-pro","opraProductId":"razer::barracuda_pro"}
+{"brand":"Razer","model":"Barracuda V2 Pro","url":"https://www.razer.com/gaming-headsets/razer-barracuda-v2-pro"}
+{"brand":"Razer","model":"Barracuda X (2022)","url":"https://www.razer.com/gaming-headsets/razer-barracuda-x","opraProductId":"razer::barracuda_x_2022"}
+{"brand":"Razer","model":"Barracuda X Chroma","url":"https://www.razer.com/gaming-headsets/razer-barracuda-x-chroma"}
+{"brand":"Razer","model":"BlackShark V2 HyperSpeed","url":"https://www.razer.com/gaming-headsets/razer-blackshark-v2-hyperspeed","opraProductId":"razer::blackshark_v2_hyperspeed"}
+{"brand":"Razer","model":"BlackShark V2 Pro (2023)","url":"https://www.razer.com/gaming-headsets/razer-blackshark-v2-pro"}
+{"brand":"Razer","model":"BlackShark V2 Pro for PlayStation","url":"https://www.razer.com/console-headsets/razer-blackshark-v2-pro-for-playstation-xbox/RZ04-04530600-R3UA"}
+{"brand":"Razer","model":"BlackShark V2 Pro for Xbox","url":"https://www.razer.com/gaming-headsets/razer-blackshark-v2-pro/RZ04-04530400-R3U1"}
+{"brand":"Razer","model":"BlackShark V2 X","url":"https://www.razer.com/gaming-headsets/razer-blackshark-v2-x","opraProductId":"razer::blackshark_v2_x"}
+{"brand":"Razer","model":"BlackShark V2 X USB","url":"https://www.razer.com/gaming-headsets/razer-blackshark-v2-x-usb"}
+{"brand":"Razer","model":"BlackShark V3","url":"https://www.razer.com/gaming-headsets/razer-blackshark-v3"}
+{"brand":"Razer","model":"BlackShark V3 for PlayStation","url":"https://www.razer.com/console-headsets/razer-blackshark-v3-for-playstation"}
+{"brand":"Razer","model":"BlackShark V3 for Xbox","url":"https://www.razer.com/console-headsets/razer-blackshark-v3-for-xbox"}
+{"brand":"Razer","model":"BlackShark V3 Pro","url":"https://www.razer.com/gaming-headsets/razer-blackshark-v3-pro"}
+{"brand":"Razer","model":"BlackShark V3 Pro for PlayStation","url":"https://www.razer.com/console-headsets/razer-blackshark-v3-pro-for-playstation"}
+{"brand":"Razer","model":"BlackShark V3 Pro for Xbox","url":"https://www.razer.com/console-headsets/razer-blackshark-v3-pro-for-xbox"}
+{"brand":"Razer","model":"BlackShark V3 Pro NiKo Edition","url":"https://www.razer.com/gaming-headsets/razer-blackshark-v3-pro-niko-edition"}
+{"brand":"Razer","model":"BlackShark V3 X HyperSpeed","url":"https://www.razer.com/gaming-headsets/razer-blackshark-v3-x-hyperspeed"}
+{"brand":"Razer","model":"BlackShark V3 X HyperSpeed for PlayStation","url":"https://www.razer.com/console-headsets/razer-blackshark-v3-x-hyperspeed-for-playstation"}
+{"brand":"Razer","model":"BlackShark V3 X HyperSpeed for Xbox","url":"https://www.razer.com/console-headsets/razer-blackshark-v3-x-hyperspeed-for-xbox"}
+{"brand":"Razer","model":"Hammerhead BT","url":"https://www.razer.com/gaming-earphones/razer-hammerhead-bt/RZ04-01930100-R3U1"}
+{"brand":"Razer","model":"Hammerhead HyperSpeed for Meta Quest 2 & 3","url":"https://www.razer.com/console-earphones/razer-hammerhead-hyperspeed-for-meta-quest-3/RZ12-03820400-R3U1"}
+{"brand":"Razer","model":"Hammerhead HyperSpeed for PlayStation","url":"https://www.razer.com/console-earphones/razer-hammerhead-hyperspeed-for-playstation"}
+{"brand":"Razer","model":"Hammerhead HyperSpeed for Xbox","url":"https://www.razer.com/console-earphones/razer-hammerhead-hyperspeed-for-xbox"}
+{"brand":"Razer","model":"Hammerhead True Wireless Pro","url":"https://www.razer.com/mobile-earphones/razer-hammerhead-true-wireless-pro","opraProductId":"razer::hammerhead_true_wireless_pro"}
+{"brand":"Razer","model":"Hammerhead V3 Chroma","url":"https://www.razer.com/mobile-earphones/razer-hammerhead-v3-chroma"}
+{"brand":"Razer","model":"Hammerhead V3 HyperSpeed","url":"https://www.razer.com/mobile-earphones/razer-hammerhead-v3-hyperspeed"}
+{"brand":"Razer","model":"Hammerhead V3 X HyperSpeed","url":"https://www.razer.com/mobile-earphones/razer-hammerhead-v3-x-hyperspeed"}
+{"brand":"Razer","model":"Hammerhead V3 X HyperSpeed for PlayStation","url":"https://www.razer.com/console-earphones/razer-hammerhead-v3-x-hyperspeed-for-playstation"}
+{"brand":"Razer","model":"Hammerhead V3 X HyperSpeed for Xbox","url":"https://www.razer.com/console-earphones/razer-hammerhead-v3-x-hyperspeed-for-xbox"}
+{"brand":"Razer","model":"Kaira for PlayStation","url":"https://www.razer.com/console-headsets/razer-kaira-for-playstation-5"}
+{"brand":"Razer","model":"Kaira HyperSpeed for PlayStation","url":"https://www.razer.com/console-headsets/razer-kaira-hyperspeed-for-playstation"}
+{"brand":"Razer","model":"Kaira HyperSpeed for Xbox","url":"https://www.razer.com/console-headsets/razer-kaira-hyperspeed-for-xbox"}
+{"brand":"Razer","model":"Kaira Pro for PlayStation","url":"https://www.razer.com/console-headsets/razer-kaira-pro-for-playstation-5"}
+{"brand":"Razer","model":"Kaira Pro for Xbox","url":"https://www.razer.com/console-headsets/razer-kaira-pro-for-xbox"}
+{"brand":"Razer","model":"Kaira Pro HyperSpeed for PlayStation","url":"https://www.razer.com/console-headsets/razer-kaira-pro-hyperspeed-for-playstation"}
+{"brand":"Razer","model":"Kaira X for Xbox","url":"https://www.razer.com/console-headsets/razer-kaira-x-for-xbox"}
+{"brand":"Razer","model":"Kraken Kitty V2","url":"https://www.razer.com/gaming-headsets/razer-kraken-kitty-v2"}
+{"brand":"Razer","model":"Kraken Kitty V2 BT","url":"https://www.razer.com/mobile-headsets/razer-kraken-kitty-v2-bt"}
+{"brand":"Razer","model":"Kraken Kitty V2 Pro","url":"https://www.razer.com/gaming-headsets/razer-kraken-kitty-v2-pro"}
+{"brand":"Razer","model":"Kraken Kitty V3","url":"https://www.razer.com/gaming-headsets/razer-kraken-kitty-v3"}
+{"brand":"Razer","model":"Kraken Kitty V3 Pro","url":"https://www.razer.com/gaming-headsets/razer-kraken-kitty-v3-pro"}
+{"brand":"Razer","model":"Kraken Kitty V3 X","url":"https://www.razer.com/gaming-headsets/razer-kraken-kitty-v3-x"}
+{"brand":"Razer","model":"Kraken V3","url":"https://www.razer.com/gaming-headsets/razer-kraken-v3","opraProductId":"razer::kraken_v3","driverDiameterMm":50}
+{"brand":"Razer","model":"Kraken V3 HyperSense","url":"https://www.razer.com/gaming-headsets/razer-kraken-v3/RZ04-03770100-R3U1","opraProductId":"razer::kraken_v3_hypersense"}
+{"brand":"Razer","model":"Kraken V3 X","url":"https://www.razer.com/gaming-headsets/razer-kraken-v3-x","opraProductId":"razer::kraken_v3_x"}
+{"brand":"Razer","model":"Kraken V4","url":"https://www.razer.com/gaming-headsets/razer-kraken-v4"}
+{"brand":"Razer","model":"Kraken V4 Pro","url":"https://www.razer.com/gaming-headsets/razer-kraken-v4-pro"}
+{"brand":"Razer","model":"Kraken V4 X","url":"https://www.razer.com/gaming-headsets/razer-kraken-v4-x"}
+{"brand":"Razer","model":"Kraken V4 X Sensa HD Haptics","url":"https://www.razer.com/gaming-headsets/razer-kraken-v4-x-sensa-hd-haptics"}
+{"brand":"Razer","model":"Opus X","url":"https://www.razer.com/mobile-headsets/razer-opus-x","opraProductId":"razer::opus_x"}
+{"brand":"Sennheiser","model":"ACCENTUM Open","url":"https://us.sennheiser-hearing.com/products/accentum-open","driverDiameterMm":11,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"ACCENTUM Plus Wireless","url":"https://us.sennheiser-hearing.com/products/accentum-plus","driverDiameterMm":37,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"ACCENTUM True Wireless","url":"https://us.sennheiser-hearing.com/products/accentum-true-wireless","driverDiameterMm":7,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"ACCENTUM Wireless","url":"https://us.sennheiser-hearing.com/products/accentum-wireless","driverDiameterMm":37,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"ACCENTUM Wireless SE","url":"https://us.sennheiser-hearing.com/products/accentum-wireless-se","driverDiameterMm":37,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"CX 80S","url":"https://us.sennheiser-hearing.com/products/cx-80s?variant=62451978043763","impedanceOhms":28,"driverDiameterMm":9.7,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"CX 80U","url":"https://us.sennheiser-hearing.com/products/cx-80s?variant=62451978076531","driverDiameterMm":9.7,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 200 PRO","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hd-200-pro/hd-200-pro-700546","impedanceOhms":32.0,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 25","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hd-25/hd-25-506909","opraProductId":"sennheiser::hd_25","impedanceOhms":70,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 25 Light","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hd-25-light/hd-25-light-508664","impedanceOhms":70.0,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 280 PRO","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hd-280-pro/hd-280-pro-506845","opraProductId":"sennheiser::hd_280_pro","impedanceOhms":64,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 300 PRO","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hd-300-pro/hd-300-pro-508288","impedanceOhms":64.0,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 300 PROtect","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hd-300-protect/hd-300-protect-506898","impedanceOhms":64.0,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 400 PRO","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hd-400-pro/hd-400-pro-700047","opraProductId":"sennheiser::hd_400_pro","impedanceOhms":120,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 400S","url":"https://us.sennheiser-hearing.com/products/hd-400s?variant=62377087369587","impedanceOhms":18,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 400U","url":"https://us.sennheiser-hearing.com/products/hd-400s?variant=62377087402355","driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 480 PRO","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hd-480-pro/hd-480-pro-700499","impedanceOhms":130.0,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 490 PRO","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hd-490-pro/hd-490-pro-700286","opraProductId":"sennheiser::hd_490_pro","impedanceOhms":130.0,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 505","url":"https://us.sennheiser-hearing.com/products/hd-505","opraProductId":"sennheiser::hd_505","impedanceOhms":120,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 550","url":"https://us.sennheiser-hearing.com/products/hd-550","opraProductId":"sennheiser::hd_550","impedanceOhms":150,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 560S","url":"https://us.sennheiser-hearing.com/products/hd-560s","opraProductId":"sennheiser::hd_560s","driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 569","url":"https://us.sennheiser-hearing.com/products/hd-569","opraProductId":"sennheiser::hd_569","impedanceOhms":23,"driverDiameterMm":38}
+{"brand":"Sennheiser","model":"HD 599","url":"https://us.sennheiser-hearing.com/products/hd-599","opraProductId":"sennheiser::hd_599","impedanceOhms":50,"driverDiameterMm":38}
+{"brand":"Sennheiser","model":"HD 599 SE","url":"https://us.sennheiser-hearing.com/products/hd-599-se-1","impedanceOhms":50,"driverDiameterMm":38}
+{"brand":"Sennheiser","model":"HD 600","url":"https://us.sennheiser-hearing.com/products/hd-600","opraProductId":"sennheiser::hd_600","impedanceOhms":300,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 620 S","url":"https://us.sennheiser-hearing.com/products/hd-620-s","impedanceOhms":150,"driverDiameterMm":42,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 650","url":"https://us.sennheiser-hearing.com/products/hd-650","opraProductId":"sennheiser::hd_650","impedanceOhms":300,"driverDiameterMm":42,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 660 S 2","url":"https://us.sennheiser-hearing.com/products/hd-660s2","impedanceOhms":300,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 800 S","url":"https://us.sennheiser-hearing.com/products/hd-800-s","opraProductId":"sennheiser::hd_800_s","impedanceOhms":300,"driverDiameterMm":56,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HD 820","url":"https://us.sennheiser-hearing.com/products/hd-820","opraProductId":"sennheiser::hd_820","impedanceOhms":300,"driverDiameterMm":56,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"HDB 630","url":"https://us.sennheiser-hearing.com/products/hdb-630","driverDiameterMm":42}
+{"brand":"Sennheiser","model":"HE 1","url":"https://us.sennheiser-hearing.com/pages/sennheiser-he-1","driverType":"Electrostatic"}
+{"brand":"Sennheiser","model":"HMD 26","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hmd-26-s-a4e1cd2a/hmd-26-700318"}
+{"brand":"Sennheiser","model":"HMD 26 S","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hmd-26-s-a4e1cd2a/hmd-26-s-700319"}
+{"brand":"Sennheiser","model":"HMD 27","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hme-27/hmd-27-700322"}
+{"brand":"Sennheiser","model":"HMD 300","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hmd-300/hmd-300-700315"}
+{"brand":"Sennheiser","model":"HMD 300 S","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hmd-300/hmd-300-s-700316"}
+{"brand":"Sennheiser","model":"HMD 300 X3K1","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hmd-300/hmd-300-x3k1-700317"}
+{"brand":"Sennheiser","model":"HMD 46","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hmd-46/hmd-46-700313"}
+{"brand":"Sennheiser","model":"HMDC 27","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hme-27/hmdc-27-700324"}
+{"brand":"Sennheiser","model":"HME 26","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hmd-26-s-a4e1cd2a/hme-26-700320"}
+{"brand":"Sennheiser","model":"HME 26 S","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hmd-26-s-a4e1cd2a/hme-26-s-700321"}
+{"brand":"Sennheiser","model":"HME 27","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hme-27/hme-27-700323"}
+{"brand":"Sennheiser","model":"HME 46","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/hmd-46/hme-46-700314"}
+{"brand":"Sennheiser","model":"IE 100 PRO","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/ie-100-pro/ie-100-pro-black-508940","impedanceOhms":20.0,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"IE 100 PRO Wireless","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/ie-100-pro-wireless/ie-100-pro-wireless-black-509171","impedanceOhms":20,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"IE 200","url":"https://us.sennheiser-hearing.com/products/ie-200","opraProductId":"sennheiser::ie_200","driverDiameterMm":7,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"IE 300","url":"https://us.sennheiser-hearing.com/products/ie-300","opraProductId":"sennheiser::ie_300","impedanceOhms":16,"driverDiameterMm":7,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"IE 4","url":"https://www.sennheiser.com/en-us/catalog/products/headphones/ie-4/ie-4-500432","opraProductId":"sennheiser::ie_4","impedanceOhms":16,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"IE 600","url":"https://us.sennheiser-hearing.com/products/ie-600","opraProductId":"sennheiser::ie_600","impedanceOhms":18,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"IE 900","url":"https://us.sennheiser-hearing.com/products/ie-900","opraProductId":"sennheiser::ie_900","impedanceOhms":16,"driverDiameterMm":7,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"Massdrop HD 6XX","url":"https://us.sennheiser-hearing.com/products/hd-6xx","impedanceOhms":300,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"MOMENTUM 4 Wireless","url":"https://us.sennheiser-hearing.com/products/momentum-4-wireless","opraProductId":"sennheiser::momentum_4_wireless","driverDiameterMm":42,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"MOMENTUM 5 Wireless","url":"https://us.sennheiser-hearing.com/products/momentum-5-wireless","driverDiameterMm":42,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"MOMENTUM True Wireless 5","url":"https://us.sennheiser-hearing.com/products/momentum-true-wireless-5","driverDiameterMm":7,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"RS 120-W TV Headphones","url":"https://us.sennheiser-hearing.com/products/rs-120-w","driverDiameterMm":30,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"RS 2000","url":"https://us.sennheiser-hearing.com/products/rs-2000","driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"RS 255 TV Headphones","url":"https://us.sennheiser-hearing.com/products/rs-255","driverDiameterMm":37,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"RS 275 TV Headphones","url":"https://us.sennheiser-hearing.com/products/rs-275","driverDiameterMm":37,"driverType":"Dynamic"}
+{"brand":"Sennheiser","model":"RS 5200","url":"https://us.sennheiser-hearing.com/products/rs-5200","driverType":"Dynamic"}
+{"brand":"Sony","model":"1000X THE COLLEXION","url":"https://electronics.sony.com/audio/headphones/headband/p/wh1000xx-w"}
+{"brand":"Sony","model":"Float Run","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/wioe610-b","opraProductId":"sony::float_run"}
+{"brand":"Sony","model":"IER-EX15C","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/ierex15c-l"}
+{"brand":"Sony","model":"IER-M500","url":"https://electronics.sony.com/audio/professional-audio/professional-headphones/p/ierm500-b"}
+{"brand":"Sony","model":"INZONE Buds","url":"https://electronics.sony.com/audio/gaming-audio/all-inzone-headsets/p/wfg700n-b","opraProductId":"sony::inzone_buds"}
+{"brand":"Sony","model":"INZONE E9","url":"https://electronics.sony.com/audio/gaming-audio/all-inzone-headsets/p/ierg900-v"}
+{"brand":"Sony","model":"INZONE H3","url":"https://electronics.sony.com/audio/gaming-audio/inzone-headsets/p/mdrg300-w","opraProductId":"sony::inzone_h3"}
+{"brand":"Sony","model":"INZONE H5","url":"https://electronics.sony.com/audio/gaming-audio/all-inzone-headsets/p/whg500-w"}
+{"brand":"Sony","model":"INZONE H6 Air","url":"https://electronics.sony.com/audio/gaming-audio/inzone-headsets/p/mdrg600-b"}
+{"brand":"Sony","model":"INZONE H9","url":"https://electronics.sony.com/audio/gaming-audio/inzone-headsets/p/whg900n-w","opraProductId":"sony::inzone_h9"}
+{"brand":"Sony","model":"INZONE H9 II","url":"https://electronics.sony.com/audio/gaming-audio/all-inzone-headsets/p/whg910nb"}
+{"brand":"Sony","model":"LinkBuds Clip","url":"https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wflc900-c"}
+{"brand":"Sony","model":"LinkBuds Fit","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/wfls910n-p","opraProductId":"sony::linkbuds_fit"}
+{"brand":"Sony","model":"LinkBuds Open","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/wfl910-b"}
+{"brand":"Sony","model":"MDR-1AM2","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/mdr1am2-b","opraProductId":"sony::mdr_1am2"}
+{"brand":"Sony","model":"MDR-3R","url":"https://electronics.sony.com/audio/headphones/headband/p/mdr3r-s"}
+{"brand":"Sony","model":"MDR-7506","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/mdr7506","opraProductId":"sony::mdr_7506","impedanceOhms":63,"driverDiameterMm":40,"driverType":"Dynamic"}
+{"brand":"Sony","model":"MDR-E9LP","url":"https://electronics.sony.com/audio/headphones/in-ear/p/mdre9lp-blk"}
+{"brand":"Sony","model":"MDR-EX110AP","url":"https://electronics.sony.com/audio/headphones/in-ear/p/mdrex110ap-b"}
+{"brand":"Sony","model":"MDR-EX14AP","url":"https://electronics.sony.com/audio/headphones/in-ear/p/mdrex14ap-b"}
+{"brand":"Sony","model":"MDR-EX155AP","url":"https://electronics.sony.com/audio/headphones/in-ear/p/mdrex155ap-b"}
+{"brand":"Sony","model":"MDR-EX15AP","url":"https://electronics.sony.com/audio/headphones/in-ear/p/mdrex15ap-b"}
+{"brand":"Sony","model":"MDR-EX15LP","url":"https://electronics.sony.com/audio/headphones/in-ear/p/mdrex15lp-b","opraProductId":"sony::mdr_ex15lp"}
+{"brand":"Sony","model":"MDR-M1","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/mdrm1","opraProductId":"sony::mdr_m1"}
+{"brand":"Sony","model":"MDR-MV1","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/mdrmv1","opraProductId":"sony::mdr_mv1"}
+{"brand":"Sony","model":"MDR-XB55AP","url":"https://electronics.sony.com/audio/headphones/in-ear/p/mdrxb55ap-l","opraProductId":"sony::mdr_xb55ap"}
+{"brand":"Sony","model":"MDR-Z1R","url":"https://electronics.sony.com/audio/headphones/headband/p/mdrz1r","opraProductId":"sony::mdr_z1r"}
+{"brand":"Sony","model":"MDR-Z7M2","url":"https://electronics.sony.com/audio/headphones/headband/p/mdrz7m2","opraProductId":"sony::mdr_z7m2"}
+{"brand":"Sony","model":"MDR-ZX110","url":"https://electronics.sony.com/audio/headphones/headband/p/mdrzx110-blk","opraProductId":"sony::mdr_zx110"}
+{"brand":"Sony","model":"MDR-ZX110AP","url":"https://electronics.sony.com/audio/headphones/headband/p/mdrzx110ap-b"}
+{"brand":"Sony","model":"MDR-ZX110NC","url":"https://electronics.sony.com/audio/headphones/headband/p/mdrzx110nc","opraProductId":"sony::mdr_zx110nc"}
+{"brand":"Sony","model":"MDR-ZX310AP","url":"https://electronics.sony.com/audio/headphones/headband/p/mdrzx310ap-b"}
+{"brand":"Sony","model":"ULT WEAR","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/whult900n-b","opraProductId":"sony::ult_wear"}
+{"brand":"Sony","model":"WF-1000XM5","url":"https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wf1000xm5-b","opraProductId":"sony::wf_1000xm5"}
+{"brand":"Sony","model":"WF-1000XM6","url":"https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wf1000xm6-b"}
+{"brand":"Sony","model":"WF-C510","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/wfc510-b"}
+{"brand":"Sony","model":"WF-C710N","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/wfc710n-l"}
+{"brand":"Sony","model":"WH-1000XM4","url":"https://electronics.sony.com/audio/headphones/headband/p/wh1000xm4-b","opraProductId":"sony::wh_1000xm4"}
+{"brand":"Sony","model":"WH-1000XM4C","url":"https://electronics.sony.com/audio/headphones/headband/p/wh1000xm4c-b"}
+{"brand":"Sony","model":"WH-1000XM5","url":"https://electronics.sony.com/audio/headphones/headband/p/wh1000xm5-p","opraProductId":"sony::wh_1000xm5"}
+{"brand":"Sony","model":"WH-1000XM6","url":"https://electronics.sony.com/audio/headphones/headband/p/wh1000xm6-l"}
+{"brand":"Sony","model":"WH-CH510","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/whch510-b","opraProductId":"sony::wh_ch510"}
+{"brand":"Sony","model":"WH-CH520","url":"https://electronics.sony.com/audio/headphones/headband/p/whch520-l","opraProductId":"sony::wh_ch520"}
+{"brand":"Sony","model":"WH-CH530","url":"https://electronics.sony.com/audio/headphones/headband/p/whch530-r"}
+{"brand":"Sony","model":"WH-CH720N","url":"https://electronics.sony.com/audio/headphones/headband/p/whch720n-b","opraProductId":"sony::wh_ch720n"}
+{"brand":"Sony","model":"WH-CH730N","url":"https://electronics.sony.com/audio/headphones/headband/p/whch730n-w"}
+{"brand":"Sony","model":"WH-RF400","url":"https://electronics.sony.com/audio/headphones/headband/p/whrf400"}
+{"brand":"Sony","model":"WI-C100","url":"https://electronics.sony.com/audio/headphones/all-headphones/p/wic100-b","opraProductId":"sony::wi_c100"}
+{"brand":"SteelSeries","model":"Arctis 1 for PlayStation","url":"https://steelseries.com/gaming-headsets/arctis-1?connectivityType=wired&primaryPlatform=ps5"}
+{"brand":"SteelSeries","model":"Arctis 1 for Xbox","url":"https://steelseries.com/gaming-headsets/arctis-1?connectivityType=wired&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis 1 Wireless","url":"https://steelseries.com/gaming-headsets/arctis-1?connectivityType=wireless&primaryPlatform=pc","opraProductId":"steelseries::arctis_1_wireless"}
+{"brand":"SteelSeries","model":"Arctis 1 Wireless for PlayStation","url":"https://steelseries.com/gaming-headsets/arctis-1?connectivityType=wireless&primaryPlatform=ps5"}
+{"brand":"SteelSeries","model":"Arctis 1 Wireless for Switch","url":"https://steelseries.com/gaming-headsets/arctis-1?connectivityType=wireless&primaryPlatform=switch"}
+{"brand":"SteelSeries","model":"Arctis 1 Wireless for Xbox","url":"https://steelseries.com/gaming-headsets/arctis-1?connectivityType=wireless&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis 7+","url":"https://steelseries.com/gaming-headsets/arctis-7?color=black&model=Plus&primaryPlatform=pc"}
+{"brand":"SteelSeries","model":"Arctis 7P+","url":"https://steelseries.com/gaming-headsets/arctis-7?color=black&model=Plus&primaryPlatform=ps5","opraProductId":"steelseries::arctis_7p"}
+{"brand":"SteelSeries","model":"Arctis 7X+","url":"https://steelseries.com/gaming-headsets/arctis-7?color=black&model=Plus&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis 9","url":"https://steelseries.com/gaming-headsets/arctis-9?primaryPlatform=pc","opraProductId":"steelseries::arctis_9"}
+{"brand":"SteelSeries","model":"Arctis 9X","url":"https://steelseries.com/gaming-headsets/arctis-9?primaryPlatform=xbox","opraProductId":"steelseries::arctis_9x"}
+{"brand":"SteelSeries","model":"Arctis GameBuds for PlayStation","url":"https://steelseries.com/gaming-in-ear-headsets/arctis-gamebuds?color=black&primaryPlatform=ps5"}
+{"brand":"SteelSeries","model":"Arctis GameBuds for XBOX","url":"https://steelseries.com/gaming-in-ear-headsets/arctis-gamebuds?color=black&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis Nova 1","url":"https://steelseries.com/gaming-headsets/arctis-nova-1?color=black&primaryPlatform=pc","opraProductId":"steelseries::arctis_nova_1"}
+{"brand":"SteelSeries","model":"Arctis Nova 1P","url":"https://steelseries.com/gaming-headsets/arctis-nova-1?color=black&primaryPlatform=ps5"}
+{"brand":"SteelSeries","model":"Arctis Nova 1X","url":"https://steelseries.com/gaming-headsets/arctis-nova-1?color=black&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis Nova 3","url":"https://steelseries.com/gaming-headsets/arctis-nova-3?color=black&connectivityType=wired","opraProductId":"steelseries::arctis_nova_3"}
+{"brand":"SteelSeries","model":"Arctis Nova 3 Wireless for PC","url":"https://steelseries.com/gaming-headsets/arctis-nova-3?color=black&connectivityType=wireless&primaryPlatform=pc"}
+{"brand":"SteelSeries","model":"Arctis Nova 3P Wireless for PlayStation","url":"https://steelseries.com/gaming-headsets/arctis-nova-3?color=black&connectivityType=wireless&primaryPlatform=ps5"}
+{"brand":"SteelSeries","model":"Arctis Nova 3X Wireless for Xbox","url":"https://steelseries.com/gaming-headsets/arctis-nova-3?color=black&connectivityType=wireless&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis Nova 4 Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-4?primaryPlatform=pc"}
+{"brand":"SteelSeries","model":"Arctis Nova 4P Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-4?primaryPlatform=ps5"}
+{"brand":"SteelSeries","model":"Arctis Nova 4X Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-4?primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis Nova 5 Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-5?color=black&primaryPlatform=pc"}
+{"brand":"SteelSeries","model":"Arctis Nova 5P Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-5?color=black&primaryPlatform=ps5"}
+{"brand":"SteelSeries","model":"Arctis Nova 5X Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-5?color=black&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis Nova 7 Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-7?color=black&primaryPlatform=pc"}
+{"brand":"SteelSeries","model":"Arctis Nova 7 Wireless Gen 2","url":"https://steelseries.com/gaming-headsets/arctis-nova-7-gen-2?color=black&primaryPlatform=pc"}
+{"brand":"SteelSeries","model":"Arctis Nova 7P Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-7?color=black&primaryPlatform=ps5"}
+{"brand":"SteelSeries","model":"Arctis Nova 7P Wireless Gen 2","url":"https://steelseries.com/gaming-headsets/arctis-nova-7-gen-2?color=black&primaryPlatform=ps5"}
+{"brand":"SteelSeries","model":"Arctis Nova 7X Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-7?color=black&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis Nova 7X Wireless Gen 2","url":"https://steelseries.com/gaming-headsets/arctis-nova-7-gen-2?color=black&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis Nova Elite","url":"https://steelseries.com/gaming-headsets/arctis-nova-elite"}
+{"brand":"SteelSeries","model":"Arctis Nova Pro","url":"https://steelseries.com/gaming-headsets/arctis-nova-pro?color=black&connectivityType=wired&primaryPlatform=pc","opraProductId":"steelseries::arctis_nova_pro"}
+{"brand":"SteelSeries","model":"Arctis Nova Pro for Xbox","url":"https://steelseries.com/gaming-headsets/arctis-nova-pro?color=black&connectivityType=wired&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis Nova Pro Omni","url":"https://steelseries.com/gaming-headsets/arctis-nova-pro-omni"}
+{"brand":"SteelSeries","model":"Arctis Nova Pro Wireless","url":"https://steelseries.com/gaming-headsets/arctis-nova-pro?color=black&connectivityType=wireless&primaryPlatform=pc%2Fps","opraProductId":"steelseries::arctis_nova_pro_wireless"}
+{"brand":"SteelSeries","model":"Arctis Nova Pro Wireless for Xbox","url":"https://steelseries.com/gaming-headsets/arctis-nova-pro?color=black&connectivityType=wireless&primaryPlatform=xbox"}
+{"brand":"SteelSeries","model":"Arctis Pro","url":"https://steelseries.com/gaming-headsets/arctis-pro?color=black&connectivityType=wired&hasGameDAC=false","opraProductId":"steelseries::arctis_pro"}
+{"brand":"SteelSeries","model":"Arctis Pro + GameDAC","url":"https://steelseries.com/gaming-headsets/arctis-pro?color=black&connectivityType=wired&hasGameDAC=true"}
+{"brand":"SteelSeries","model":"Arctis Pro Wireless","url":"https://steelseries.com/gaming-headsets/arctis-pro?color=black&connectivityType=wireless&hasGameDAC=false","opraProductId":"steelseries::arctis_pro_wireless"}
+{"brand":"SteelSeries","model":"Tusq","url":"https://steelseries.com/gaming-in-ear-headsets/tusq","opraProductId":"steelseries::tusq"}
+{"brand":"Ultimate Ears","model":"UE 150","url":"https://www.logitechg.com/en-us/shop/p/ue-150-in-ear-monitors"}
+{"brand":"Ultimate Ears","model":"UE 250","url":"https://www.logitechg.com/en-us/shop/p/ue-250-in-ear-monitors"}
+{"brand":"Ultimate Ears","model":"UE 350","url":"https://www.logitechg.com/en-us/shop/p/ue-350-in-ear-monitors"}

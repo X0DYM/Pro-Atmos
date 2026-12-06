@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Localization/*.tsv" LogicalName="ProAtmos.Localization.%(Filename)%(Extension)" />
+    <PackageReference Include="NAudio.Core" Version="2.2.1" />
+    <EmbeddedResource Include="Media/Assets/pro_atmos.lua" LogicalName="ProAtmos.Media.pro_atmos.lua" />
+    <EmbeddedResource Include="Media/Assets/binaural.yaml" LogicalName="ProAtmos.Media.binaural.yaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ProAtmos" />
+    <InternalsVisibleTo Include="ProAtmos.Desktop" />
+    <InternalsVisibleTo Include="ProAtmos.Platform.Linux" />
+    <InternalsVisibleTo Include="EffectsChecks" />
+    <InternalsVisibleTo Include="WindowsEffects" />
+    <InternalsVisibleTo Include="Release09" />
+    <InternalsVisibleTo Include="LinuxAudio" />
+    <EmbeddedResource Include="../ProAtmos/Direct/EqPresets/opra-v1.jsonl.gz" LogicalName="ProAtmos.OpraCatalog.gz" />
+    <EmbeddedResource Include="../ProAtmos/Direct/EqPresets/manufacturers.jsonl" LogicalName="ProAtmos.ManufacturerCatalog.jsonl" />
+  </ItemGroup>
+</Project>

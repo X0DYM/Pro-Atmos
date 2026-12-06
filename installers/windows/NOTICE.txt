@@ -1,0 +1,20 @@
+Equalizer APO 1.4.2
+Copyright Jonas Thedering and its respective contributors.
+Upstream release, source and binaries: https://sourceforge.net/projects/equalizerapo/files/1.4.2/
+Original source package SHA-256: BACD5C78BE71F3AAAB010684AB39F0E5C1BBB45FCD75CBB92C103A145A731DC4
+Original Windows x64 setup SHA-256: 7403BE7427BBE1936A40DDED082829B6E217FC4F5990FEE5CBA501F0AE055AFA
+
+The endpoint helper uses the GPL-2.0-or-later Equalizer APO format. The build downloads and verifies the original release files. The packaged EqualizerAPO-source-only-1.4.2.zip preserves the upstream sources and omits the prebuilt Setup/lib directories. The component-setup and endpoint-helper directories contain the Pro-Atmos additions and their build instructions.
+
+Third-party libraries in the x64 payload
+
+The component uses stock Qt 6.7.2 shared libraries by The Qt Company Ltd. and contributors. The installer uses the upstream Windows x64 MSVC 2019 Qt Base and Qt SVG runtime assemblies from the official Qt downloads. Their GNU LGPL 3 and GPL 3 are provided in third-party/. Download the source at https://download.qt.io/archive/qt/6.7/6.7.2/single/ .
+
+The payload includes FFTW 3.3.10 (GPL 2 or later) and libsndfile 1.2.2 (LGPL 2.1 or later). Copies of their licenses are in third-party/. Versioned sources:
+https://www.fftw.org/fftw-3.3.10.tar.gz
+https://github.com/libsndfile/libsndfile/releases/tag/1.2.2
+
+Microsoft Visual C++ Runtime files (14.40.33810.0) retain Microsoft's terms. The component uses unmodified runtime binaries from the original release.
+https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution
+
+Removing Pro-Atmos releases its recorded device claims, profiles and startup entry. A pristine, unused component created by this installation can be removed with its previous system audio policy restored. A pre-existing or changed shared installation remains available in Equalizer APO Device Selector and Windows installed apps.

@@ -1,0 +1,52 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ProAtmos.Desktop" x:Class="ProAtmos.Desktop.PresentationDialog"
+        Icon="/Assets/ProAtmos.ico" Width="642" MinWidth="460" MaxWidth="800" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False">
+  <Grid RowDefinitions="Auto,Auto,Auto" Margin="24,22,24,20">
+    <StackPanel Spacing="6">
+      <TextBlock x:Name="Heading" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap" />
+      <TextBlock x:Name="Intro" Classes="label" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Spacing="16" Margin="0,20,0,20">
+      <StackPanel x:Name="LanguageSection" Spacing="6">
+        <TextBlock Text="{local:Localize Presentation.Language}" FontWeight="SemiBold" />
+        <ComboBox x:Name="LanguageBox" HorizontalAlignment="Left" MinWidth="175"
+                  AutomationProperties.Name="{local:Localize Presentation.Language}" />
+      </StackPanel>
+
+      <StackPanel x:Name="LayoutSection" Spacing="7">
+        <TextBlock x:Name="LayoutHeading" Text="{local:Localize Presentation.Layout}" FontWeight="SemiBold" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+          <RadioButton x:Name="ClassicChoice" GroupName="StudioLayout" HorizontalAlignment="Stretch"
+                       HorizontalContentAlignment="Stretch" VerticalContentAlignment="Top"
+                       AutomationProperties.Name="{local:Localize Presentation.Classic}">
+            <StackPanel Spacing="6">
+              <TextBlock Text="{local:Localize Presentation.Classic}" FontWeight="SemiBold" />
+              <local:LayoutPreview Height="119" MaxWidth="260" Layout="Classic" />
+              <TextBlock Classes="label" Text="{local:Localize Presentation.ClassicDescription}" TextWrapping="Wrap" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="NewChoice" Grid.Column="1" GroupName="StudioLayout" HorizontalAlignment="Stretch"
+                       HorizontalContentAlignment="Stretch" VerticalContentAlignment="Top"
+                       AutomationProperties.Name="{local:Localize Presentation.New}">
+            <StackPanel Spacing="6">
+              <TextBlock Text="{local:Localize Presentation.New}" FontWeight="SemiBold" />
+              <local:LayoutPreview Height="119" MaxWidth="260" Layout="New" />
+              <TextBlock Classes="label" Text="{local:Localize Presentation.NewDescription}" TextWrapping="Wrap" />
+            </StackPanel>
+          </RadioButton>
+        </Grid>
+      </StackPanel>
+      <TextBlock x:Name="SaveError" TextWrapping="Wrap" Foreground="#FFB1A8" AutomationProperties.LiveSetting="Assertive"
+                 IsVisible="False" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="2" Spacing="8" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button x:Name="BackButton" Content="{local:Localize Presentation.Back}" />
+      <Button x:Name="CancelButton" Content="{local:Localize Presentation.Cancel}" IsCancel="True" />
+      <Button x:Name="ConfirmButton" Classes="apply" IsDefault="True" />
+    </StackPanel>
+  </Grid>
+</Window>

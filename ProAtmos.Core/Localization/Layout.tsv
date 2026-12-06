@@ -1,0 +1,19 @@
+Presentation.Title	Language and appearance	Язык и внешний вид	语言和外观
+Presentation.Settings	Settings · Language and appearance…	Настройки · Язык и внешний вид…	设置 · 语言和外观…
+Presentation.ChooseLanguage	Choose a language	Выберите язык	选择语言
+Presentation.ChooseLayout	Choose a layout	Выберите интерфейс	选择界面布局
+Presentation.Language	Language	Язык	语言
+Presentation.LanguageIntro	You can change the language later in Settings.	Язык можно изменить в настройках.	之后可在设置中更改语言。
+Presentation.Layout	Layout	Интерфейс	界面布局
+Presentation.LayoutIntro	Both layouts use the same audio settings.	У обоих интерфейсов общие настройки звука.	两种布局共用同一套音频设置。
+Presentation.Classic	Classic	Классический	经典
+Presentation.ClassicDescription	Equalizer on the left, controls on the right.	График слева, настройки справа.	左侧是均衡器，右侧是控制区。
+Presentation.New	New	Новый	新版
+Presentation.NewDescription	Full-width graph, band controls below it.	График во всю ширину, параметры полосы под ним.	通栏曲线图，频段控制位于下方。
+Presentation.Back	Back	Назад	返回
+Presentation.Cancel	Cancel	Отмена	取消
+Presentation.Next	Continue	Продолжить	继续
+Presentation.Start	Open Pro-Atmos	Открыть Pro-Atmos	打开 Pro-Atmos
+Presentation.Save	Save	Сохранить	保存
+Presentation.SaveError	Could not save your interface settings. Check the permissions for the settings folder and try again.	Не удалось сохранить настройки интерфейса. Проверьте права на папку настроек и попробуйте ещё раз.	无法保存界面设置。请检查设置文件夹的权限后重试。
+Presentation.Arguments	Accepted arguments are --version, --render input.wav output.wav or --output-guid {GUID}.	Допустимые аргументы — --version, --render вход.wav выход.wav или --output-guid {GUID}.	可用参数为 --version、--render input.wav output.wav 或 --output-guid {GUID}。

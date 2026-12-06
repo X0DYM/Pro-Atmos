@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.proatmos.ProAtmos</id>
+  <name>Pro-Atmos</name>
+  <summary>System equalizer and spatial sound for headphones</summary>
+  <summary xml:lang="ru">Системный эквалайзер и пространственный звук для наушников</summary>
+  <summary xml:lang="zh-CN">系统均衡器和耳机空间音频</summary>
+  <summary xml:lang="zh-SG">系统均衡器和耳机空间音频</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.proatmos">
+    <name>Pro-Atmos contributors</name>
+  </developer>
+  <description>
+    <p>Choose an audio output, adjust its parametric equalizer and use measured headphone correction. Virtual rooms and crossfeed provide stereo listening options for headphones. Pro-Atmos applies the active profile in the background through PipeWire.</p>
+    <p xml:lang="ru">Выберите аудиовыход, настройте параметрический эквалайзер и примените измеренную коррекцию наушников. Для наушников доступны виртуальная комната и crossfeed. Pro-Atmos применяет выбранный профиль в фоне через PipeWire.</p>
+    <p xml:lang="zh-CN">选择音频输出设备，调整参数均衡器，并根据测量数据校正耳机频响。耳机监听可使用虚拟房间和左右声道串馈。Pro-Atmos 通过 PipeWire 在后台应用所选配置。</p>
+    <p xml:lang="zh-SG">选择音频输出设备，调整参数均衡器，并根据测量数据校正耳机频响。耳机监听可使用虚拟房间和左右声道串馈。Pro-Atmos 通过 PipeWire 在后台应用所选配置。</p>
+  </description>
+  <launchable type="desktop-id">io.github.proatmos.ProAtmos.desktop</launchable>
+  <provides>
+    <binary>pro-atmos</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@RELEASE_DATE@"/>
+  </releases>
+</component>

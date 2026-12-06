@@ -1,0 +1,68 @@
+name: Windows build and audio checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install SDK from global.json
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          global-json-file: global.json
+      - name: Start Windows audio services on the test VM
+        run: |
+          foreach ($service in 'AudioEndpointBuilder','Audiosrv') {
+            if ((Get-Service $service).StartType -eq 'Disabled') { Set-Service $service -StartupType Manual }
+            Start-Service $service
+          }
+      - name: Build, test and verify the portable package
+        run: ./scripts/publish.ps1
+      - name: Exercise studio controls and portable package
+        run: |
+          dotnet restore tests/Release09/Release09.csproj --locked-mode
+          dotnet run --project tests/Release09/Release09.csproj -c Release --no-restore
+          ./tests/Release09/Test-Package.ps1 -PackageDirectory artifacts/publish/win-x64
+      - name: Install pinned Inno Setup in the test VM
+        run: |
+          $setup = Join-Path $env:RUNNER_TEMP 'innosetup-7.1.1-x64.exe'
+          $uri = 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe'
+          Invoke-WebRequest -Uri $uri -OutFile $setup
+          if ((Get-FileHash $setup).Hash -ne '8A5A6711C3766A6E5FB74F280BA0E3551E719CE94538D901FDBD1F8F9920B3F0') {
+            throw 'Unexpected Inno Setup download digest.'
+          }
+          $signature = Get-AuthenticodeSignature $setup
+          if ($signature.Status -ne 'Valid' -or
+              $signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName, $false) -ne 'Pyrsys B.V.') {
+            throw 'Unexpected Inno Setup signer.'
+          }
+          $directory = Join-Path $env:RUNNER_TEMP 'ProAtmosCompiler'
+          $options = @('/CURRENTUSER','/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/DIR="{0}"' -f $directory))
+          $process = Start-Process $setup -ArgumentList $options -Wait -PassThru -WindowStyle Hidden
+          if ($process.ExitCode -ne 0) { throw "Inno Setup installation failed with exit code $($process.ExitCode)." }
+      - name: Verify the shipped installer
+        run: |
+          ./scripts/build-installer.ps1 -Iscc (Join-Path $env:RUNNER_TEMP 'ProAtmosCompiler/ISCC.exe')
+          ./scripts/setup/Test-Installer.ps1
+      - name: Store verified packages
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ProAtmos-Windows-x64
+          path: |
+            artifacts/ProAtmos-Setup-x64.exe
+            artifacts/ProAtmos-win-x64.zip
+          if-no-files-found: error

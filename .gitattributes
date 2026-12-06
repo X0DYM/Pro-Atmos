@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.ico binary !eol
+*.otf binary !eol
+**/packages.lock.json text eol=crlf
+scripts/licenses/* -text !eol

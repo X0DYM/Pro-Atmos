@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <DesktopHost Condition="'$(DesktopHost)'=='' and '$(Platform)'=='Linux'">Linux</DesktopHost>
+    <DesktopHost Condition="'$(DesktopHost)'=='' and '$(Platform)'=='Windows'">Windows</DesktopHost>
+    <DesktopHost Condition="'$(DesktopHost)'=='' and $([MSBuild]::IsOSPlatform('Windows'))">Windows</DesktopHost>
+    <DesktopHost Condition="'$(DesktopHost)'==''">Linux</DesktopHost>
+    <BaseIntermediateOutputPath>obj/$(DesktopHost)/</BaseIntermediateOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

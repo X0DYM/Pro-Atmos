@@ -1,0 +1,11 @@
+Package: pro-atmos
+Version: @VERSION@
+Architecture: amd64
+Maintainer: Pro-Atmos contributors
+Section: sound
+Priority: optional
+Installed-Size: @SIZE@
+Depends: pipewire, pipewire-audio, pipewire-bin, wireplumber (>= 0.5.13), libspa-0.2-bluetooth, bluez, libx11-6, libice6, libsm6, libxi6, libxrandr2, libxcursor1, xwayland, zenity, libfontconfig1, libfreetype6, libpango-1.0-0, libpangocairo-1.0-0, libpangoft2-1.0-0, libcairo2, libgl1, libva-wayland2, libva-x11-2, libgcc-s1, libstdc++6, libc6, libicu78, libssl3t64, libgssapi-krb5-2, libbrotli1, libopus0, zlib1g, ca-certificates, tzdata, systemd, util-linux
+Description: System equalizer and spatial sound for headphones
+ Select an audio output and apply parametric EQ, headphone correction
+ or virtual rooms to media played through PipeWire.

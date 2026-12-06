@@ -1,0 +1,156 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ProAtmos.Desktop"
+        x:Class="ProAtmos.Desktop.HeadphoneDialog"
+        x:ClassModifier="internal" Title="{local:Localize Phones.Title}"
+        Width="880" Height="620" MinWidth="620" MinHeight="410"
+        WindowStartupLocation="CenterOwner" Background="#181B1E">
+  <Window.Styles>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="#AFBBB8"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="19"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.link">
+      <Setter Property="Padding" Value="3,3"/>
+      <Setter Property="Foreground" Value="#A7E5CB"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="*,Auto" Margin="18" RowSpacing="12">
+    <Grid ColumnDefinitions="4*,5*" ColumnSpacing="18">
+      <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="7">
+        <TextBlock Classes="title" Text="{local:Localize Phones.Catalog}"/>
+        <TextBox Grid.Row="1" x:Name="SearchBox" PlaceholderText="{local:Localize Phones.SearchPlaceholder}"
+                 AutomationProperties.Name="{local:Localize Phones.Search}"/>
+        <StackPanel Grid.Row="2" Spacing="3">
+          <ComboBox x:Name="BrandBox" AutomationProperties.Name="{local:Localize Phones.Brand}"/>
+          <CheckBox x:Name="OnlyWithPreset" Content="{local:Localize Phones.HasPreset}"/>
+        </StackPanel>
+        <ListBox Grid.Row="3" x:Name="Products" AutomationProperties.Name="{local:Localize Phones.Results}"/>
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="3">
+          <TextBlock x:Name="MatchCount" Classes="caption" VerticalAlignment="Center"/>
+          <Button Grid.Column="1" x:Name="Previous" Content="{local:Localize Phones.Previous}" AutomationProperties.Name="{local:Localize Phones.PreviousModels}"/>
+          <Button Grid.Column="2" x:Name="Next" Content="{local:Localize Phones.Next}" AutomationProperties.Name="{local:Localize Phones.NextModels}"/>
+        </Grid>
+        <Grid Grid.Row="5" ColumnDefinitions="*,Auto" ColumnSpacing="4">
+          <Button Classes="link" x:Name="OpraLink" HorizontalAlignment="Left"
+                  AutomationProperties.Name="{local:Localize Phones.OpraLink}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Border Padding="3,2" Background="#EFEFEF" CornerRadius="2" VerticalAlignment="Center">
+                <Image Width="35" Height="12" Source="/Assets/opra_logo.png"/>
+              </Border>
+              <TextBlock Text="CC BY-SA 4.0" FontSize="11" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="1" x:Name="Refresh" Classes="link" Content="{local:Localize Phones.Refresh}"
+                  AutomationProperties.Name="{local:Localize Phones.RefreshOpra}"/>
+        </Grid>
+      </Grid>
+      <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="8">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="8">
+          <TextBlock Classes="title" Text="{local:Localize Phones.ModelCorrection}"/>
+          <TextBlock x:Name="EmptyHint" Classes="caption" Text="{local:Localize Phones.Choose}"/>
+          <Button x:Name="Manual" Content="{local:Localize Phones.Manual}"/>
+          <StackPanel x:Name="Details" Spacing="8">
+            <StackPanel Spacing="3">
+              <TextBlock Classes="caption" Text="{local:Localize Phones.Model}"/>
+              <TextBox x:Name="Model" MaxLength="120" AutomationProperties.Name="{local:Localize Phones.ModelName}"/>
+              <Button x:Name="Manufacturer" Classes="link" Content="{local:Localize Phones.Manufacturer}"/>
+            </StackPanel>
+            <StackPanel x:Name="Physical" Spacing="5">
+              <TextBlock Classes="caption" Text="{local:Localize Phones.Pads}"/>
+              <ComboBox x:Name="Pads" AutomationProperties.Name="{local:Localize Phones.Pads}"/>
+              <Grid x:Name="SliderPositions" ColumnDefinitions="*,*" ColumnSpacing="8">
+                <StackPanel Spacing="3">
+                  <TextBlock Classes="caption" Text="{local:Localize Phones.LeftCup}"/>
+                  <ComboBox x:Name="LeftPosition" AutomationProperties.Name="{local:Localize Phones.LeftPosition}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="3">
+                  <TextBlock Classes="caption" Text="{local:Localize Phones.RightCup}"/>
+                  <ComboBox x:Name="RightPosition" AutomationProperties.Name="{local:Localize Phones.RightPosition}"/>
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+            <TextBlock Classes="caption" Text="{local:Localize Phones.Correction}"/>
+            <CheckBox x:Name="TrySimilar" AutomationProperties.Name="{local:Localize Phones.TryApproximate}">
+              <TextBlock x:Name="SimilarLabel" TextWrapping="Wrap"/>
+            </CheckBox>
+            <ComboBox x:Name="Presets" PlaceholderText="{local:Localize Phones.PickPreset}"
+                      AutomationProperties.Name="{local:Localize Phones.PresetVariant}"/>
+            <CheckBox x:Name="UsePreset">
+              <TextBlock Text="{local:Localize Phones.UsePreset}" TextWrapping="Wrap"/>
+            </CheckBox>
+            <Grid x:Name="StrengthControls" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+              <TextBlock Text="{local:Localize Phones.Strength}"/>
+              <TextBlock x:Name="StrengthValue" Grid.Column="1"/>
+              <Slider x:Name="Strength" Grid.Row="1" Grid.ColumnSpan="2" Minimum="0" Maximum="100"
+                      TickFrequency="1" SmallChange="1" LargeChange="10" IsSnapToTickEnabled="True"
+                      AutomationProperties.Name="{local:Localize Phones.Strength}"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+              <TextBlock Text="{local:Localize Phones.Bass}"/>
+              <TextBlock x:Name="BassValue" Grid.Column="1"/>
+              <Slider x:Name="Bass" Grid.Row="1" Grid.ColumnSpan="2" Minimum="-6" Maximum="6"
+                      TickFrequency="0.5" SmallChange="0.5" LargeChange="1" IsSnapToTickEnabled="True"
+                      AutomationProperties.Name="{local:Localize Phones.Bass}"
+                      ToolTip.Tip="{local:Localize Phones.BassTip}"/>
+            </Grid>
+            <TextBlock x:Name="PresetDescription" Classes="caption"/>
+            <TextBlock x:Name="PreviewLegend" Classes="caption"/>
+            <Canvas x:Name="Preview" Height="112" ClipToBounds="True" Background="#121518"
+                    AutomationProperties.Name="{local:Localize Phones.CalculatedCurve}"/>
+            <WrapPanel Orientation="Horizontal">
+              <Button x:Name="Source" Classes="link" Content="{local:Localize Phones.Source}" Margin="0,0,8,0"/>
+              <Button x:Name="MeasurementSource" Classes="link" Content="{local:Localize Phones.MeasurementSource}"/>
+            </WrapPanel>
+            <Expander x:Name="Specifications" Header="{local:Localize Phones.Specifications}" HorizontalAlignment="Stretch">
+              <StackPanel Spacing="7">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                  <StackPanel Spacing="2">
+                    <TextBlock Classes="caption" Text="{local:Localize Phones.Impedance}"/>
+                    <TextBox x:Name="Impedance" AutomationProperties.Name="{local:Localize Phones.Impedance}"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Classes="caption" Text="{local:Localize Phones.Diameter}"/>
+                    <TextBox x:Name="Diameter" AutomationProperties.Name="{local:Localize Phones.Diameter}"/>
+                  </StackPanel>
+                </Grid>
+                <TextBlock Classes="caption" Text="{local:Localize Phones.Driver}"/>
+                <ComboBox x:Name="Driver" AutomationProperties.Name="{local:Localize Phones.Driver}"/>
+                <TextBlock Classes="caption" Text="{local:Localize Phones.SpecificationHint}"/>
+              </StackPanel>
+            </Expander>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" x:Name="ListenControls" Spacing="1">
+          <WrapPanel Orientation="Horizontal">
+            <Button x:Name="ListenBefore" Content="{local:Localize Phones.Before}" Margin="0,0,6,5"/>
+            <Button x:Name="ListenAfter" Content="{local:Localize Phones.After}" Margin="0,0,6,5"/>
+            <Button x:Name="RestoreAudio" Content="{local:Localize Phones.Restore}" Margin="0,0,0,5"/>
+          </WrapPanel>
+          <TextBlock x:Name="ListenStatus" Classes="caption"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+    <StackPanel Grid.Row="1" Spacing="7">
+      <TextBlock x:Name="Message" Classes="caption" Foreground="#EEC89D" IsVisible="False"
+                 AutomationProperties.LiveSetting="Polite"/>
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <Button x:Name="Unlink" Content="{local:Localize Phones.Unlink}" HorizontalAlignment="Left"/>
+        <Button x:Name="Cancel" Grid.Column="1" Content="{local:Localize Phones.Cancel}"/>
+        <Button x:Name="Save" Grid.Column="2" Classes="apply" Content="{local:Localize Phones.Save}"/>
+      </Grid>
+    </StackPanel>
+  </Grid>
+</Window>

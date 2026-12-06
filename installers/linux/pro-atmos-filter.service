@@ -1,0 +1,15 @@
+[Unit]
+Description=Pro-Atmos audio filter for the selected output
+ConditionPathExists=%E/pro-atmos/filter-chain.conf
+After=pipewire.service wireplumber.service
+Wants=pipewire.service wireplumber.service
+StartLimitIntervalSec=60s
+StartLimitBurst=5
+
+[Service]
+ExecStart=/usr/bin/pipewire -c %E/pro-atmos/filter-chain.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

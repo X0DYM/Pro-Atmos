@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework Condition="'$(DesktopHost)'=='Windows'">net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="'$(DesktopHost)'=='Linux'">net10.0</TargetFramework>
+    <EnableWindowsTargeting Condition="'$(DesktopHost)'=='Windows'">true</EnableWindowsTargeting>
+    <WindowsSdkPackageVersion Condition="'$(DesktopHost)'=='Windows'">10.0.19041.57</WindowsSdkPackageVersion>
+    <AssemblyName>ProAtmos.Desktop</AssemblyName>
+    <RootNamespace>ProAtmos.Desktop</RootNamespace>
+    <Version>0.10.0</Version>
+    <Product>Pro-Atmos</Product>
+    <ApplicationIcon>../scripts/setup/ProAtmos.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetLockFilePath>packages.$(DesktopHost).lock.json</NuGetLockFilePath>
+    <RuntimeIdentifiers Condition="'$(DesktopHost)'=='Windows'">win-x64</RuntimeIdentifiers>
+    <RuntimeIdentifiers Condition="'$(DesktopHost)'=='Linux'">linux-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(StandaloneDesktop)'=='true'">$(RuntimeIdentifiers)</RuntimeIdentifier>
+    <SelfContained Condition="'$(StandaloneDesktop)'=='true'">true</SelfContained>
+    <ValidateExecutableReferencesMatchSelfContained Condition="'$(DesktopHost)'=='Windows'">false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Release09" />
+    <ProjectReference Include="../ProAtmos.Core/ProAtmos.Core.csproj" />
+    <ProjectReference Include="../ProAtmos/ProAtmos.csproj" Condition="'$(DesktopHost)'=='Windows'" />
+    <ProjectReference Include="../ProAtmos.Platform.Linux/ProAtmos.Platform.Linux.csproj" Condition="'$(DesktopHost)'=='Linux'" />
+    <AvaloniaResource Include="../ProAtmos/Direct/EqPresets/opra_logo.png" Link="Assets/opra_logo.png" />
+    <AvaloniaResource Include="../scripts/setup/ProAtmos.ico" Link="Assets/ProAtmos.ico" />
+    <EmbeddedResource Include="ReferenceData/CustomOnePro.json" LogicalName="ProAtmos.HeadphoneReference.CustomOnePro.json" />
+    <EmbeddedResource Include="ReferenceData/AutoEq-LICENSE.txt" LogicalName="ProAtmos.HeadphoneReference.AutoEq-LICENSE.txt" />
+    <AvaloniaResource Include="Assets/Fonts/NotoSansSC-Regular.otf" />
+    <None Update="Assets/Fonts/OFL-NotoSansSC.txt" CopyToPublishDirectory="PreserveNewest"
+          TargetPath="licenses/OFL-NotoSansSC.txt" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,98 @@
+name: Linux packages and offline installation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: ubuntu-26.04
+            image: ubuntu:26.04
+            bootstrap: |
+              apt-get update
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+                build-essential binutils cmake ninja-build python3 git ca-certificates \
+                libx11-dev libicu78 libssl3t64 libgssapi-krb5-2 libbrotli1 \
+                pkgconf libpango1.0-dev libcairo2-dev libfontconfig1-dev \
+                apt-utils dpkg-dev appstream desktop-file-utils
+          - target: fedora-45
+            image: quay.io/fedora/fedora:45
+            bootstrap: |
+              dnf5 -y install gcc-c++ binutils cmake ninja-build python3 git ca-certificates \
+                libX11-devel libicu openssl-libs krb5-libs libbrotli \
+                pkgconf-pkg-config pango-devel cairo-devel fontconfig-devel \
+                rpm-build createrepo_c appstream desktop-file-utils gzip tar findutils diffutils
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install SDK from global.json
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          global-json-file: global.json
+      - name: Build on the target distribution
+        env:
+          IMAGE: ${{ matrix.image }}
+          TARGET: ${{ matrix.target }}
+          BOOTSTRAP: ${{ matrix.bootstrap }}
+        run: |
+          sdk=$(dirname "$(readlink -f "$(command -v dotnet)")")
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/project" \
+            -v "$sdk:/proatmos-sdk:ro" \
+            -e BOOTSTRAP -e TARGET -w /project "$IMAGE" bash -euc '
+              bash -euc "$BOOTSTRAP"
+              git config --global --add safe.directory /project
+              export PATH="/proatmos-sdk:$PATH"
+              bash installers/linux/publish.sh "$TARGET" "artifacts/linux/$TARGET"
+            '
+      - name: Verify the native bundle without network access
+        env:
+          IMAGE: ${{ matrix.image }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          release="artifacts/linux/$TARGET"
+          bundle="$RUNNER_TEMP/offline"
+          mkdir -p "$bundle"
+          (cd "$release" && sha256sum -c ./*.sha256)
+          tar -xf "$release/"*-offline.tar.gz -C "$bundle"
+          docker run --rm --network none \
+            -v "$bundle:/bundle:ro" \
+            -v "$GITHUB_WORKSPACE/installers/linux/check-installed.sh:/check-installed.sh:ro" \
+            "$IMAGE" bash -euc 'bash /check-installed.sh /bundle'
+      - name: Store verified packages
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ProAtmos-${{ matrix.target }}-x86_64
+          path: artifacts/linux/${{ matrix.target }}/*
+          if-no-files-found: error
+
+  pipewire:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install SDK from global.json
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          global-json-file: global.json
+      - name: Exercise two PipeWire outputs in an isolated session
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pipewire-bin pipewire wireplumber dbus-daemon
+          dotnet build tests/LinuxAudio -c Release
+          bash tests/LinuxAudio/live.sh "$(realpath tests/LinuxAudio/bin/Release/net10.0/LinuxAudio.dll)"

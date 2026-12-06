@@ -1,0 +1,100 @@
+Phones.Title	Headphone profile	Профиль наушников	耳机配置
+Phones.Catalog	Headphone catalog	Каталог наушников	耳机目录
+Phones.SearchPlaceholder	Brand, model or variant	Марка, модель или вариант	品牌、型号或版本
+Phones.Search	Search headphones	Поиск по наушникам	搜索耳机
+Phones.Brand	Manufacturer	Производитель	制造商
+Phones.HasPreset	With an EQ preset	С готовым пресетом	有均衡预设
+Phones.Results	Search results	Результаты поиска	搜索结果
+Phones.Previous	Back	Назад	上一页
+Phones.Next	Next	Далее	下一页
+Phones.PreviousModels	Previous models	Предыдущие модели	上一页型号
+Phones.NextModels	Next models	Следующие модели	下一页型号
+Phones.OpraLink	Open the OPRA preset database	Открыть базу пресетов OPRA	打开 OPRA 预设库
+Phones.Refresh	Update	Обновить	更新
+Phones.RefreshOpra	Update the OPRA catalog	Обновить каталог OPRA	更新 OPRA 目录
+Phones.ModelCorrection	Model and correction	Модель и коррекция	型号与校正
+Phones.Choose	Choose headphones from the catalog or enter your model.	Выберите наушники в каталоге или укажите свою модель.	请从目录选择耳机，或手动输入型号。
+Phones.Manual	Enter model manually	Ввести модель вручную	手动输入型号
+Phones.Model	Model	Модель	型号
+Phones.ModelName	Headphone model	Модель наушников	耳机型号
+Phones.Manufacturer	Manufacturer's product page	Карточка производителя	制造商产品页面
+Phones.Pads	Ear pads	Амбушюры	耳垫
+Phones.LeftCup	Left earcup	Левая чашка	左耳罩
+Phones.RightCup	Right earcup	Правая чашка	右耳罩
+Phones.LeftPosition	Left bass slider	Положение левого регулятора	左侧低音拨杆位置
+Phones.RightPosition	Right bass slider	Положение правого регулятора	右侧低音拨杆位置
+Phones.Correction	Frequency response correction	Коррекция АЧХ	频率响应校正
+Phones.PickPreset	Choose a preset	Выберите пресет	选择预设
+Phones.PresetVariant	Preset variant	Вариант пресета	预设版本
+Phones.UsePreset	Use this model's correction	Применять коррекцию этой модели	使用此型号的校正
+Phones.Strength	Correction strength	Сила коррекции	校正强度
+Phones.Percent	{0}%	{0}%	{0}%
+Phones.Bass	Deep bass	Глубокий бас	深低音
+Phones.BassTip	A broad low shelf centered at 80 Hz.	Широкая низкочастотная полка с центром 80 Гц.	中心频率为 80 Hz 的宽幅低架滤波。
+Phones.CalculatedCurve	Calculated correction curve	Расчётная кривая коррекции	计算得到的校正曲线
+Phones.Source	Preset source	Источник пресета	预设来源
+Phones.MeasurementSource	Measurement data	Данные измерения	测量数据
+Phones.Specifications	Headphone specifications	Параметры наушников	耳机参数
+Phones.Impedance	Impedance, Ω	Импеданс, Ом	阻抗（Ω）
+Phones.Diameter	Driver diameter, mm	Диаметр, мм	单元直径（毫米）
+Phones.Driver	Driver type	Тип излучателя	单元类型
+Phones.SpecificationHint	Specifications help identify the variant. Correction uses the chosen preset.	Паспортные данные помогают различать исполнения. Для коррекции используется выбранный пресет.	规格有助于识别具体版本。校正使用所选预设。
+Phones.Unlink	Unlink profile	Отвязать профиль	解除配置关联
+Phones.Cancel	Cancel	Отмена	取消
+Phones.Save	Save profile	Сохранить профиль	保存配置
+Phones.Driver.Unknown	Unspecified	Не указан	未指定
+Phones.Driver.Dynamic	Dynamic	Динамический	动圈
+Phones.Driver.PlanarMagnetic	Planar magnetic	Планарный	平面振膜
+Phones.Driver.BalancedArmature	Balanced armature	Арматурный	动铁
+Phones.Driver.Electrostatic	Electrostatic	Электростатический	静电
+Phones.Driver.Hybrid	Hybrid	Гибридный	混合
+Phones.Driver.Other	Other	Другой	其他
+Phones.Pads.Unknown	Unknown ear pads	Амбушюры неизвестны	耳垫类型未知
+Phones.Pads.Stock	Stock ear pads	Штатные амбушюры	原厂耳垫
+Phones.Pads.Replacement	Replacement ear pads	Сменные амбушюры	替换耳垫
+Phones.Position.0	Position unknown	Положение неизвестно	位置未知
+Phones.Position.1	1 · Light Bass	1 · Меньше баса	1 · 轻低音
+Phones.Position.2	2 · Linear	2 · Линейный режим	2 · 线性
+Phones.Position.3	3 · Vibrant Bass	3 · Больше баса	3 · 饱满低音
+Phones.Position.4	4 · Heavy Bass	4 · Макс. бас	4 · 重低音
+Phones.SavedRevision	Saved revision	Сохранённая версия	已保存的版本
+Phones.Approximate	Approximate	Приблизительно	近似
+Phones.StockPosition	Stock ear pads · {0}/{0}	Штатные амбушюры · {0}/{0}	原厂耳垫 · {0}/{0}
+Phones.Updating	Checking for OPRA updates…	Проверяем обновления OPRA…	正在检查 OPRA 更新…
+Phones.Loading	Loading the catalog…	Загружаем каталог…	正在加载目录…
+Phones.AllBrands	All manufacturers	Все производители	所有制造商
+Phones.OpraVersion	OPRA catalog · revision {0}	Каталог OPRA · ревизия {0}	OPRA 目录 · 修订版 {0}
+Phones.CatalogUnavailable	Could not open the catalog. Enter your model manually.	Не удалось открыть каталог. Доступен ручной ввод.	无法打开目录。请手动输入型号。
+Phones.UpdateFailed	Could not update the catalog. The previous version is still available.	Обновление не удалось. Доступна прежняя версия каталога.	无法更新目录。仍可使用上一个版本。
+Phones.NoPreset	no preset	без пресета	无预设
+Phones.NoMatches	No matches	Совпадений нет	无匹配结果
+Phones.MatchCount	{0:N0}–{1:N0} of {2:N0}	{0:N0}–{1:N0} из {2:N0}	{0:N0}–{1:N0}，共 {2:N0} 项
+Phones.TryApproximate	Try an approximate preset	Примерить близкий профиль	试用近似预设
+Phones.TryStockPosition	Try the stock ear pad preset · {0}/{0}	Примерить профиль штатных амбушюр · {0}/{0}	试用原厂耳垫预设 · {0}/{0}
+Phones.PickMatching	Select the preset for your ear pads, connection and listening mode.	Выберите пресет для ваших амбушюр, подключения и режима прослушивания.	请选择与耳垫、连接方式和聆听模式相符的预设。
+Phones.NoVariant	No preset for these ear pads and bass slider positions.	Для этих амбушюр и положений регуляторов нет готового пресета.	没有适用于此耳垫和低音拨杆位置的预设。
+Phones.NoCorrection	No correction preset is available for this model.	Для этой модели пока нет готовой коррекции.	此型号暂无校正预设。
+Phones.PresetPreamp	Preset preamp {0:+0.##;−0.##;0} dB · calculation at {1:N0} Hz	Предусиление пресета {0:+0.##;−0.##;0} дБ · расчёт при {1:N0} Гц	预设前级增益 {0:+0.##;−0.##;0} dB · 按 {1:N0} Hz 计算
+Phones.PresetReferencePreamp	Preset preamp {0:+0.##;−0.##;0} dB · reference calculation at {1:N0} Hz	Предусиление пресета {0:+0.##;−0.##;0} дБ · справочный расчёт при {1:N0} Гц	预设前级增益 {0:+0.##;−0.##;0} dB · 参考采样率 {1:N0} Hz
+Phones.ApproximateNotice	This preset is from an unverified or different configuration of the same model.	Пресет для другого или неподтверждённого исполнения той же модели.	此预设来自同一型号的另一配置或未经核实的配置。
+Phones.StockApproximation	This preset models stock ear pads. Compare both options before saving.	Пресет получен для штатных амбушюр. Сравните оба варианта перед сохранением.	此预设基于原厂耳垫。保存前请试听两种声音。
+Phones.VerifyVariant	Check the author's description for the measured configuration and target.	Проверьте конфигурацию замера и целевую кривую в описании автора.	请在作者说明中核对测量配置与目标曲线。
+Phones.Before	Before	До	校正前
+Phones.After	After	После	校正后
+Phones.Restore	End comparison	Завершить сравнение	结束对比
+Phones.ListenSwitching	Switching comparison…	Переключаем сравнение…	正在切换试听…
+Phones.EnableForListen	Enable processing on the headphone output to compare the sound.	Для сравнения включите обработку на выходе наушников.	请在耳机输出上启用音频处理后试听。
+Phones.PlayingBefore	Playing without this correction and bass adjustment.	Звучание без этой коррекции и настройки баса.	正在播放未使用此校正和低音调节的声音。
+Phones.PlayingAfter	Playing with this correction and bass adjustment.	Звучание с этой коррекцией и настройкой баса.	正在播放应用此校正和低音调节后的声音。
+Phones.ListenHint	Compare at matched digital levels. Save to use these settings on the selected output.	Сравните при согласованном цифровом уровне. Сохраните настройки для выбранного выхода.	可在匹配的数字音量下对比。保存后设置将用于当前输出。
+Phones.CompareFirst	Listen to Before and After before applying an approximate preset.	Перед применением близкого пресета прослушайте «До» и «После».	应用近似预设前，请试听校正前后的声音。
+Phones.ListenFailed	Could not switch the comparison. {0}	Не удалось переключить сравнение. {0}	无法切换试听。{0}
+Phones.AuditionUnavailable	The selected headphone output is unavailable or processing is off.	Выход наушников недоступен или обработка выключена.	所选耳机输出不可用，或音频处理已关闭。
+Phones.CurveLegend	Mint line · calculated correction and bass, excluding preamp.	Мятная линия — расчёт коррекции и баса без предусиления.	薄荷色线表示不含前级增益的校正及低音计算值。
+Phones.MeasurementLegend	Gray · published measurement. Gold · estimate after EQ. Mint · digital EQ. Preamp excluded.	Серая — опубликованный замер. Золотая — прогноз после EQ. Мятная — цифровой EQ. Без предусиления.	灰线为公开测量值，金线为均衡后预测，薄荷色线为数字均衡。不含前级增益。
+Phones.Db	dB	дБ	dB
+Phones.Hz	Hz	Гц	Hz
+Phones.KiloTick	{0:g}k	{0:g}к	{0:g}k
+Phones.ValueDb	{0:+0.#;−0.#;0} dB	{0:+0.#;−0.#;0} дБ	{0:+0.#;−0.#;0} dB
+Phones.InvalidNumber	Enter a positive number for “{0}” or leave it blank.	Введите положительное число для поля «{0}» или оставьте его пустым.	请为“{0}”输入正数，或留空。
+Phones.SourceFailed	Could not open the source in your browser.	Не удалось открыть источник в браузере.	无法在浏览器中打开来源。

@@ -1,0 +1,90 @@
+Tools.Report.AccessibleName	Selected output report	Отчёт выбранного выхода	所选输出设备报告
+Tools.Endpoint.Id	System output ID	Системный идентификатор выхода	系统输出设备 ID
+Tools.Refresh	Refresh	Обновить	刷新
+Tools.ObserveCodec	Check codec	Проверить кодек	检查编解码器
+Tools.CopyReport	Copy report	Копировать отчёт	复制报告
+Tools.Save	Save…	Сохранить…	保存…
+Tools.Player.Processing	Player processing	Обработка файла плеером	播放器处理
+Tools.Player.Mode	File processing mode	Режим обработки файла	文件处理模式
+Tools.Player.Exclusive	Exclusive WASAPI · bypasses system effects	Эксклюзивный WASAPI · обходит системные эффекты	独占 WASAPI · 绕过系统音效
+Tools.Player.Log	File player messages	Сообщения файлового плеера	播放器日志
+Tools.Player.Open	Open file…	Открыть файл…	打开文件…
+Tools.Player.Stop	Stop	Остановить	停止
+Tools.Close	Close	Закрыть	关闭
+Tools.Player.Title	File player	Файловый плеер	文件播放器
+Tools.Diagnostics.Title	Output diagnostics	Диагностика выхода	输出设备诊断
+Tools.Endpoint.NoSelection	No output selected	Выход не выбран	未选择输出设备
+Tools.Unavailable	Unavailable	Недоступен	不可用
+Tools.Player.System	System audio	Системный звук	系统音频
+Tools.Player.Headphones	Spatial playback for headphones	Пространственная дорожка для наушников	耳机空间音频
+Tools.Player.Speakers	Spatial playback for speakers	Пространственная дорожка для колонок	扬声器空间音频
+Tools.Player.ChooseFile	Choose a local audio or video file.	Выберите локальный аудио- или видеофайл.	请选择本地音频或视频文件。
+Tools.Player.ConnectOutput	Connect the selected output to play a file.	Для воспроизведения подключите выбранный выход.	请连接所选输出设备以播放文件。
+Tools.Endpoint.ChooseOutput	Choose an output in the main window.	Выберите выход на главном экране.	请在主窗口选择输出设备。
+Tools.Report.Reading	Reading output details…	Читаю сведения о выходе…	正在读取输出设备信息…
+Tools.Endpoint.Default	Default system output	Системный выход по умолчанию	系统默认输出设备
+Tools.Endpoint.Ready	Available for playback	Доступен для воспроизведения	可用于播放
+Tools.Endpoint.MixerRate	Mixer sample rate — {0:N0} Hz	Частота микшера — {0:N0} Гц	混音器采样率 — {0:N0} Hz
+Tools.Endpoint.MixerChannels	Mixer channels — {0}	Каналы микшера — {0}	混音器声道数 — {0}
+Tools.Report.Disconnected	The output is unavailable. Connect the device and refresh the report.	Выход недоступен. Подключите устройство и обновите отчёт.	输出设备不可用。请连接设备并刷新报告。
+Tools.Report.RedactedId	[system identifier]	[системный идентификатор]	[系统标识符]
+Tools.Report.Updated	Report updated at {0:T}.	Отчёт обновлён в {0:T}.	报告已于 {0:T} 更新。
+Tools.Report.ObservePlayback	Start and stop playback on the selected headphones.	Запустите и остановите воспроизведение на выбранных наушниках.	请在所选耳机上开始播放，然后停止。
+Tools.Report.ClipboardUnavailable	The system clipboard is unavailable.	Системный буфер обмена недоступен.	系统剪贴板不可用。
+Tools.Report.Copied	Report copied.	Отчёт скопирован.	报告已复制。
+Tools.Report.Save	Save report	Сохранить отчёт	保存报告
+Tools.FileType.Text	Text files	Текстовые файлы	文本文件
+Tools.Report.LocalFolder	Choose a local folder for the report.	Выберите локальную папку для отчёта.	请选择用于保存报告的本地文件夹。
+Tools.Report.Saved	Report saved.	Отчёт сохранён.	报告已保存。
+Tools.Player.OpenTitle	Open file	Открыть файл	打开文件
+Tools.FileType.Media	Video and audio	Видео и аудио	视频和音频
+Tools.FileType.All	All files	Все файлы	所有文件
+Tools.Player.LocalFile	Choose a local file to play.	Выберите локальный файл для воспроизведения.	请选择要播放的本地文件。
+Tools.Player.Checking	Checking the player and selected output…	Проверяю плеер и выбранный выход…	正在检查播放器和所选输出设备…
+Tools.Player.SetupTitle	Set up the player	Подготовить плеер	设置播放器
+Tools.Player.SetupPrompt	Download mpv-omniphony and Harletty from their official GitHub repositories? After the download, the player works offline.	Скачать mpv-omniphony и Harletty из их официальных репозиториев GitHub? После загрузки плеер работает без интернета.	要从官方 GitHub 仓库下载 mpv-omniphony 和 Harletty 吗？下载后播放器可离线使用。
+Tools.Player.SetupDownload	Download and open	Скачать и открыть	下载并打开
+Tools.Player.OutputDisconnected	The selected output is disconnected. Reconnect it and try again.	Выбранный выход отключён. Подключите устройство и повторите.	所选输出设备已断开。请重新连接后重试。
+Tools.Player.OutputNotFound	The player could not find the selected output. Refresh the device list and try again.	Плеер не нашёл выбранный выход. Обновите устройства и повторите.	播放器找不到所选输出设备。请刷新设备列表后重试。
+Tools.Player.Rendering	Rendering multichannel WAV as binaural stereo…	Рендер многоканального WAV в бинауральное стерео…	正在将多声道 WAV 渲染为双耳立体声…
+Tools.Player.Rendered	Multichannel WAV · Pro-Atmos binaural render	Многоканальный WAV · бинауральный рендер Pro-Atmos	多声道 WAV · Pro-Atmos 双耳渲染
+Tools.Player.Finished	Playback finished.	Воспроизведение завершено.	播放完毕。
+Tools.Player.ExitCode	The player exited with code {0}.	Плеер завершился с кодом {0}.	播放器已退出，退出代码为 {0}。
+Tools.Player.RemoveTemporaryFailed	Could not remove the temporary WAV file. {0}	Не удалось удалить временный WAV. {0}	无法删除临时 WAV 文件。{0}
+Tools.Player.Stopped	Player stopped.	Плеер остановлен.	已停止播放。
+Tools.Player.WindowsOutputUnavailable	The selected Windows output is unavailable.	Выбранный выход Windows недоступен.	所选 Windows 输出设备不可用。
+Tools.Player.WindowsOutputIdMissing	Windows did not report an ID for the selected output.	Windows не сообщила идентификатор выбранного аудиовыхода.	Windows 未报告所选输出设备的 ID。
+StudioInstance.AlreadyOpen	Pro-Atmos is already open, but the window did not respond.	Pro-Atmos уже открыт, но окно не ответило на запрос.	Pro-Atmos 已打开，但窗口未响应。
+StudioInstance.ArgumentsTooLong	The Pro-Atmos launch arguments are too long.	Слишком длинные параметры запуска Pro-Atmos.	Pro-Atmos 的启动参数过长。
+Graph.Name	Equalizer graph	График эквалайзера	均衡器曲线
+Graph.KeyboardHelp	Press Insert to add a band or Delete to remove it. Use the arrow keys to adjust frequency and gain.	Insert добавляет полосу, Delete удаляет. Стрелки меняют частоту и усиление выбранной полосы.	按 Insert 添加频段，按 Delete 删除频段。使用方向键调整频率和增益。
+Graph.PointerHelp	Double-click to add a band. Drag a point to change frequency and gain. Scroll to adjust Q.	Двойной щелчок добавляет полосу. Перетащите точку, чтобы задать частоту и усиление. Колесо меняет Q.	双击添加频段。拖动控制点可调整频率和增益，滚动鼠标滚轮可调整 Q 值。
+Graph.AddBand	Add band	Добавить полосу	添加频段
+Graph.Unit.Db	dB	дБ	dB
+Graph.Unit.Hz	Hz	Гц	Hz
+Graph.Unit.DbFs	dBFS	дБFS	dBFS
+Graph.Unit.KiloTick	{0:g}k	{0:g}к	{0:g}k
+Graph.RateUnknown	Frequency response unavailable · unknown sample rate	Частота дискретизации неизвестна · АЧХ недоступна	无法显示频率响应 · 采样率未知
+Graph.ChannelUnavailable	Channel unavailable in the output format	Канала нет в формате выхода	输出格式中没有此声道
+Spectrum.Connecting	Connecting to the output monitor…	Подключение к монитору выхода…	正在连接输出监听端口…
+Spectrum.AwaitingSamples	Waiting for samples from the output monitor…	Ожидание отсчётов от монитора выхода…	正在等待输出监听端口的音频样本…
+Spectrum.OutputDisconnected	The selected PipeWire output is disconnected.	Выбранный выход PipeWire отключён.	所选 PipeWire 输出设备已断开。
+Spectrum.MonitorPortsUnavailable	The output has no compatible PipeWire monitor ports.	У выхода нет совместимых мониторных портов PipeWire.	此输出设备没有兼容的 PipeWire 监听端口。
+Spectrum.NodeName	Pro-Atmos · output spectrum	Pro-Atmos · спектр выхода	Pro-Atmos · 输出频谱
+Spectrum.RecorderExit	pw-cat could not open the monitor stream (code {0}).	pw-cat не открыл поток монитора (код {0}).	pw-cat 无法打开监听流（代码 {0}）。
+Spectrum.OutputChanged	The selected output changed while connecting the spectrum analyzer.	Выбранный выход сменился во время подключения спектра.	连接频谱分析器时，所选输出设备已更改。
+Spectrum.ChannelsChanged	The selected output's channel layout changed.	Состав каналов выбранного выхода изменился.	所选输出设备的声道布局已更改。
+Spectrum.Off	Spectrum off	Спектр выключен	频谱已关闭
+Spectrum.TimedOut	The output monitor did not respond in time. Turn the spectrum off and on again.	Монитор выхода не ответил вовремя. Выключите и включите спектр.	输出监听端口响应超时。请关闭并重新打开频谱。
+Spectrum.Error	Spectrum unavailable. {0}	Спектр недоступен. {0}	频谱不可用。{0}
+Spectrum.Measured	Output spectrum · 48 kHz · dBFS	Спектр выхода · 48 кГц · дБFS	输出频谱 · 48 kHz · dBFS
+Spectrum.WrongLink	The monitor link no longer matches the selected output.	Связь монитора больше не соответствует выбранному выходу.	监听连接已与所选输出设备不匹配。
+Spectrum.MonitorDisconnected	The selected output's monitor was disconnected.	Монитор выбранного выхода отключён.	所选输出设备的监听端口已断开。
+Spectrum.LinkMonitorClosed	PipeWire stopped monitoring the links.	PipeWire закрыл наблюдение за монитором.	PipeWire 已停止监视连接。
+Spectrum.LinksTooLarge	The PipeWire link list is too large.	Список связей PipeWire слишком велик.	PipeWire 的连接列表过大。
+Spectrum.AmbiguousOutput	Could not uniquely identify the selected PipeWire output.	Не удалось однозначно определить выбранный выход PipeWire.	无法唯一识别所选 PipeWire 输出设备。
+Spectrum.AmbiguousPorts	The monitor ports do not have unique channel labels.	У мониторных портов отсутствуют однозначные обозначения каналов.	监听端口缺少唯一的声道标识。
+Spectrum.ResponseTooLarge	The response from {0} is too large.	Ответ {0} слишком велик.	{0} 的响应过大。
+Spectrum.CommandExit	{0} exited with code {1}.	{0} завершился с кодом {1}.	{0} 已退出，退出代码为 {1}。
+Spectrum.CommandMissing	Could not start {0}.	Не удалось запустить {0}.	无法启动 {0}。
+Spectrum.CommandUnavailable	Could not start {0}. Check that the PipeWire utilities are installed.	Не удалось запустить {0}. Проверьте установку утилит PipeWire.	无法启动 {0}。请检查是否已安装 PipeWire 工具。

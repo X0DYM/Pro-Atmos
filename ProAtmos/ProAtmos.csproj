@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <WindowsSdkPackageVersion>10.0.19041.57</WindowsSdkPackageVersion>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(StandaloneAudioHelper)'=='true'">win-x64</RuntimeIdentifier>
+    <SelfContained Condition="'$(StandaloneAudioHelper)'=='true'">true</SelfContained>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>../scripts/setup/ProAtmos.ico</ApplicationIcon>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.10.0</Version>
+    <Company>Pro-Atmos contributors</Company>
+    <Product>Pro-Atmos</Product>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="WindowsEffects" />
+    <InternalsVisibleTo Include="ProAtmos.Desktop" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <ProjectReference Include="../ProAtmos.Core/ProAtmos.Core.csproj" />
+    <Resource Include="Direct/EqPresets/opra_logo.png" />
+    <Content Include="../scripts/licenses/OPRA.md" Link="licenses/OPRA.md" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../docs/HEADPHONE-PRESETS.md" Link="docs/HEADPHONE-PRESETS.md" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../docs/HEADPHONE-CATALOG-SOURCES.md" Link="docs/HEADPHONE-CATALOG-SOURCES.md" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../README.md" Link="README.md" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../docs/BLUETOOTH.md" Link="docs/BLUETOOTH.md" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../docs/AUDIO.md" Link="docs/AUDIO.md" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../docs/NATIVE-APO.md" Link="docs/NATIVE-APO.md" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../docs/RELEASE-0.9.md" Link="docs/RELEASE-0.9.md" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../docs/WINDOWS-SPATIAL-PROVIDER.md" Link="docs/WINDOWS-SPATIAL-PROVIDER.md" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

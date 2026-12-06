@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Pro-Atmos
+GenericName=Audio equalizer
+GenericName[ru]=Аудиоэквалайзер
+GenericName[zh_CN]=音频均衡器
+GenericName[zh_SG]=音频均衡器
+Comment=Equalize audio and set up headphone spatial effects
+Comment[ru]=Настройка эквалайзера и пространственного звука для наушников
+Comment[zh_CN]=调整均衡器和耳机空间音频
+Comment[zh_SG]=调整均衡器和耳机空间音频
+TryExec=/usr/bin/pro-atmos
+Exec=/usr/bin/pro-atmos
+Icon=io.github.proatmos.ProAtmos
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=Equalizer;Headphones;Sound;Spatial;
+Keywords[ru]=Эквалайзер;Наушники;Звук;Пространство;
+Keywords[zh_CN]=均衡器;耳机;声音;空间音频;
+Keywords[zh_SG]=均衡器;耳机;声音;空间音频;

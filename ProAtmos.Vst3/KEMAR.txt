@@ -1,0 +1,4 @@
+Room kernels use MIT KEMAR head-related transfer function measurements.
+Copyright 1994 by the MIT Media Laboratory. Bill Gardner and Keith Martin.
+The measurement data may be used freely with attribution to its authors.
+https://sound.media.mit.edu/resources/KEMAR/README

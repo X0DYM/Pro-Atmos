@@ -1,0 +1,61 @@
+Editor.Bass	Bass	Бас	低音
+Editor.Mids	Mids	Середина	中音
+Editor.Treble	Treble	Верх	高音
+Editor.Peak	Bell	Пиковый	峰值
+Editor.LowShelf	Low shelf	Низкая полка	低频搁架
+Editor.HighShelf	High shelf	Высокая полка	高频搁架
+Editor.HighPass	High-pass	Пропуск ВЧ	高通
+Editor.LowPass	Low-pass	Пропуск НЧ	低通
+Editor.Channel.All	All channels	Все каналы	所有声道
+Editor.Channel.Left	Left	Левый	左声道
+Editor.Channel.Right	Right	Правый	右声道
+Editor.Channel.Center	Center	Центр	中置
+Editor.Channel.Lfe	Subwoofer	Сабвуфер	低音炮
+Editor.Channel.BackLeft	Rear left	Тыл слева	后左
+Editor.Channel.BackRight	Rear right	Тыл справа	后右
+Editor.Channel.FrontLeftOfCenter	Front left of center	Передний левее центра	前左中
+Editor.Channel.FrontRightOfCenter	Front right of center	Передний правее центра	前右中
+Editor.Channel.BackCenter	Rear center	Тыл по центру	后中
+Editor.Channel.SideLeft	Side left	Боковой слева	侧左
+Editor.Channel.SideRight	Side right	Боковой справа	侧右
+Editor.Channel.TopCenter	Top center	Верхний центр	顶中
+Editor.Channel.TopFrontLeft	Top front left	Сверху спереди слева	顶前左
+Editor.Channel.TopFrontCenter	Top front center	Сверху спереди по центру	顶前中
+Editor.Channel.TopFrontRight	Top front right	Сверху спереди справа	顶前右
+Editor.Channel.TopBackLeft	Top rear left	Сверху сзади слева	顶后左
+Editor.Channel.TopBackCenter	Top rear center	Сверху сзади по центру	顶后中
+Editor.Channel.TopBackRight	Top rear right	Сверху сзади справа	顶后右
+Editor.Off	Off	Выключено	关闭
+Editor.Natural	Natural room	Комната · естественная	自然房间
+Editor.Wide	Wide room	Комната · широкая	宽阔房间
+Editor.Crossfeed	Crossfeed	Crossfeed	声道交馈
+Editor.Headphones	Headphones	Наушники	耳机
+Editor.Speakers	Speakers	Колонки	扬声器
+Editor.ResetTitle	Reset equalizer	Сброс эквалайзера	重置均衡器
+Editor.ResetPrompt	Restore the default bands and output gain?	Сбросить полосы и усиление выхода до исходных значений?	将频段和输出增益恢复为默认值？
+Editor.Reset	Reset	Сбросить	重置
+Editor.NumberedBand	{0} · {1} Hz	{0} · {1} Гц	{0} · {1} Hz
+Editor.Percent	{0}%	{0}%	{0}%
+Editor.ChooseHeadphones	Choose headphones…	Выбрать наушники…	选择耳机…
+Editor.CorrectedCurve	Headphone correction · gray shows the user EQ	С коррекцией наушников · серая линия — пользовательский EQ	含耳机校正 · 灰线为自定义均衡
+Editor.ResponseCurve	Frequency response	Амплитудно-частотная характеристика	频率响应
+Editor.UnknownRate	Output sample rate is unknown	Частота выхода неизвестна	输出采样率未知
+Editor.BandLimit	The selected channel has reached its band limit.	Достигнут предел полос для выбранного канала.	所选声道已达到频段数量上限。
+Editor.NumberPrompt	Enter a number. Use a period or comma as the decimal separator.	Введите число. Для десятичной дроби подходят запятая и точка.	请输入数字。小数点可用句点或逗号。
+Editor.GainPrompt	Enter an output gain between −12 and +12 dB.	Введите усиление выхода от −12 до +12 дБ.	请输入 −12 至 +12 dB 的输出增益。
+Editor.ImportPicker	Import a profile or REW filters	Импорт профиля или фильтров REW	导入配置或 REW 滤波器
+Editor.ProAtmosOrRew	Pro-Atmos profile or REW filters	Профиль Pro-Atmos или REW	Pro-Atmos 配置或 REW 滤波器
+Editor.ImportLocalPath	Copy the profile to a local drive and open it again.	Скопируйте профиль на локальный диск и откройте его снова.	请将配置复制到本地磁盘，然后重新打开。
+Editor.RewSize	The REW file is larger than 512 KB.	Файл REW больше 512 КБ.	REW 文件超过 512 KB。
+Editor.ImportTitle	Import profile	Импорт профиля	导入配置
+Editor.ImportPrompt	Apply the imported settings to “{0}”?	Применить импортированные настройки к выходу «{0}»?	将导入的设置应用到“{0}”？
+Editor.Import	Import	Импортировать	导入
+Editor.ExportTitle	Export profile	Экспорт профиля	导出配置
+Editor.ProAtmosProfile	Pro-Atmos profile	Профиль Pro-Atmos	Pro-Atmos 配置
+Editor.ExportLocalPath	Choose a local folder for the profile.	Выберите локальную папку для сохранения профиля.	请选择用于保存配置的本地文件夹。
+Editor.ExportDone	Profile exported.	Профиль экспортирован.	配置已导出。
+Editor.Cancel	Cancel	Отмена	取消
+Editor.Spectrum	Output spectrum · dBFS	Спектр выхода · дБFS	输出频谱 · dBFS
+Editor.Silence	Silence at the output	Тишина на выходе	输出静音
+Editor.SpectrumUnavailable	Spectrum unavailable	Спектр недоступен	频谱不可用
+Editor.WaitSignal	Waiting for signal…	Ожидание сигнала…	正在等待信号…

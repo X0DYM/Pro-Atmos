@@ -1,0 +1,81 @@
+Studio.Output	Playback output	Выход воспроизведения	播放输出
+Studio.DisableProcessing	Turn processing off	Отключить обработку	关闭音频处理
+Studio.EnableProcessing	Turn processing on	Включить обработку	启用音频处理
+Studio.Menu	App menu	Меню программы	应用菜单
+Studio.OutputDiagnostics	Output details and diagnostics…	Сведения о выходе и диагностика…	输出详情与诊断…
+Studio.OpenPlayer	Open player…	Открыть плеер…	打开播放器…
+Studio.ImportProfile	Import profile…	Импортировать профиль…	导入配置…
+Studio.ExportProfile	Export profile…	Экспортировать профиль…	导出配置…
+Studio.RefreshOutputs	Refresh outputs	Обновить список выходов	刷新输出设备
+Studio.Equalizer	Equalizer	Эквалайзер	均衡器
+Studio.Spectrum	Spectrum	Спектр	频谱
+Studio.SpectrumHelp	Measured output spectrum	Измеренный спектр сигнала на выходе	实测输出频谱
+Studio.EqChannel	Equalizer channel	Канал эквалайзера	均衡器通道
+Studio.Undo	Undo change	Отменить изменение	撤销更改
+Studio.UndoTip	Undo (Ctrl+Z)	Отменить (Ctrl+Z)	撤销（Ctrl+Z）
+Studio.ResetEq	Reset equalizer	Сбросить эквалайзер	重置均衡器
+Studio.ResetTip	Reset equalizer…	Сбросить эквалайзер…	重置均衡器…
+Studio.OutputGain	Output gain	Усиление выхода	输出增益
+Studio.OutputGainA11y	Output gain in decibels	Усиление выхода в децибелах	输出增益（分贝）
+Studio.ExactGainA11y	Exact output gain in decibels	Точное усиление выхода в децибелах	精确输出增益（分贝）
+Studio.Decibels	dB	дБ	dB
+Studio.Band	Band	Полоса	频段
+Studio.SelectedBand	Selected band	Выбранная полоса	已选频段
+Studio.AddBand	Add band	Добавить полосу	添加频段
+Studio.AddBandTip	Add band (Insert)	Добавить полосу (Insert)	添加频段（Insert）
+Studio.RemoveBand	Remove band	Удалить полосу	删除频段
+Studio.RemoveBandTip	Remove extra band (Delete)	Удалить дополнительную полосу (Delete)	删除附加频段（Delete）
+Studio.FilterType	Filter type	Тип фильтра	滤波器类型
+Studio.Frequency	Frequency (Hz)	Частота, Гц	频率（Hz）
+Studio.Gain	Gain (dB)	Усиление, дБ	增益（dB）
+Studio.FrequencyA11y	Frequency in hertz	Частота в герцах	频率（赫兹）
+Studio.BandGainA11y	Band gain in decibels	Усиление полосы в децибелах	频段增益（分贝）
+Studio.Quality	Quality factor (Q)	Добротность Q	品质因数 Q
+Studio.BandQuality	Band quality factor	Добротность полосы	频段品质因数
+Studio.BandOn	On	Вкл.	启用
+Studio.BandEnabled	Band enabled	Полоса включена	频段已启用
+Studio.Space	Spatial audio	Пространство	空间音频
+Studio.SpatialProcessing	Spatial processing	Пространственная обработка	空间处理
+Studio.Depth	Depth	Глубина	深度
+Studio.DepthA11y	Depth percentage	Глубина в процентах	深度百分比
+Studio.ConnectedDevice	Connected audio equipment	Что подключено к выходу	已连接的音频设备
+Studio.Destination	Equipment type	Тип акустики	设备类型
+Studio.ProfileTip	Open headphone profile	Открыть профиль наушников	打开耳机配置
+Studio.HeadphoneProfile	Headphone profile…	Профиль наушников…	耳机配置…
+Studio.Compare	Compare A/B	Сравнить A/B	A/B 对比
+Studio.CompareOriginal	With applied processing	С применённой обработкой	使用当前处理效果
+Studio.CompareDryRoom	Without virtual room	Без виртуальной комнаты	不使用虚拟房间
+Studio.CompareDryPhones	Without headphone correction	Без коррекции наушников	不使用耳机校正
+Studio.ConfigureAction	Set up processing…	Настроить обработку…	设置音频处理…
+Studio.Apply	Apply	Применить	应用
+Studio.DisconnectedSuffix	disconnected	отключён	已断开
+Studio.DefaultSuffix	default	по умолчанию	默认
+Studio.SettingsReadError	Could not read settings. {0} The existing file is intact.	Не удалось прочитать настройки. {0} Существующий файл сохранён.	无法读取设置。{0} 现有文件保持原样。
+Studio.InstallerOutputUnavailable	The output selected during installation is unavailable. Reconnect it or select another output.	Выход, выбранный при установке, сейчас недоступен. Выберите другой или подключите устройство.	安装时选择的输出不可用。请重新连接该设备或选择其他输出。
+Studio.SavedOutput	Saved output	Сохранённый выход	已保存的输出
+Studio.OutputRefreshError	Could not refresh outputs. {0}	Не удалось обновить список выходов. {0}	无法刷新输出设备。{0}
+Studio.Disabling	Turning off processing…	Отключение обработки…	正在关闭音频处理…
+Studio.Applying	Applying settings…	Применение настроек…	正在应用设置…
+Studio.Unconfirmed	The audio system did not confirm the change.	Изменение не подтверждено звуковой системой.	音频系统尚未确认更改。
+Studio.ApplyError	Could not apply the change. {0}	Не удалось применить изменение. {0}	无法应用更改。{0}
+Studio.Configure	Set up processing	Настроить обработку	设置音频处理
+Studio.ConfigureConfirm	Attach Equalizer APO to “{0}”? Windows may ask for administrator rights and restart audio.	Подключить Equalizer APO к выходу «{0}»? Windows может запросить права администратора и перезапуск звука.	要将 Equalizer APO 连接到“{0}”吗？Windows 可能会请求管理员权限并重启音频服务。
+Studio.Connect	Connect	Подключить	连接
+Studio.ConfigureRestart	Restart Windows to finish setup.	Для завершения подключения перезагрузите Windows.	请重启 Windows 以完成设置。
+Studio.Configured	The component is attached to the selected output.	Компонент подключён к выбранному выходу.	组件已连接到选定的输出。
+Studio.ComparisonError	Could not end the comparison. {0}	Не удалось завершить сравнение. {0}	无法结束对比。{0}
+Studio.SettingsSaveError	Could not save settings. {0}	Не удалось сохранить настройки. {0}	无法保存设置。{0}
+Studio.NoOutputs	No playback outputs. Connect a device and refresh the list.	Нет выходов воспроизведения. Подключите устройство и обновите список.	没有播放输出。请连接设备并刷新列表。
+Studio.OutputDisconnected	The output is disconnected. Its settings are saved for the next connection.	Выход отключён. Настройки сохраняются для его следующего подключения.	输出已断开。设置将在设备重新连接时使用。
+Studio.PleaseWait	Please wait…	Подождите…	请稍候…
+Studio.CheckingOutput	Checking output…	Проверка выхода…	正在检查输出…
+Studio.DryRoom	A/B comparison · without virtual room	Сравнение A/B · без виртуальной комнаты	A/B 对比 · 不使用虚拟房间
+Studio.DryHeadphones	A/B comparison · without headphone correction	Сравнение A/B · без коррекции наушников	A/B 对比 · 不使用耳机校正
+Studio.Unapplied	Unapplied changes	Есть неприменённые изменения	有未应用的更改
+Studio.ProcessingOn	Processing is on	Обработка включена	音频处理已启用
+Studio.DraftSaved	Processing is off · profile saved as a draft	Обработка выключена · профиль сохранён как черновик	音频处理已关闭 · 配置已保存为草稿
+Studio.ProcessingOff	Processing is off	Обработка выключена	音频处理已关闭
+Studio.SampleRate	{0:N0} Hz	{0:N0} Гц	{0:N0} Hz
+Studio.ChannelCount	{0} ch.	{0} кан.	{0} 声道
+Studio.WindowsOutputs	Available Windows playback outputs	Доступные устройства вывода Windows	可用的 Windows 播放输出
+Studio.CliWindowsUsage	Use --diagnostics [report.txt] or --render input.wav output.wav.	Используйте --diagnostics [отчёт.txt] или --render вход.wav выход.wav.	请使用 --diagnostics [report.txt] 或 --render input.wav output.wav。

@@ -1,0 +1,4 @@
+render:
+  osc: false
+  binaural:
+    output_mode: binaural

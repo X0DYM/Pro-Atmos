@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+for runtime in /run/user/[0-9]*; do
+    [ -S "$runtime/bus" ] || continue
+    id=${runtime##*/}
+    case "$id" in ''|*[!0-9]*) continue ;; esac
+    account=$(getent passwd "$id" | cut -d: -f1)
+    [ -n "$account" ] || continue
+    if ! runuser -u "$account" -- env XDG_RUNTIME_DIR="$runtime" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" systemctl --user "$@"; then
+        printf 'Pro-Atmos: unable to update the service in session %s.\n' "$id" >&2
+    fi
+done

@@ -1,0 +1,35 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ProAtmos.Desktop.App" RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="#17191B" />
+      <Setter Property="Foreground" Value="#F2F1EE" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="#AEB3B6" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="Button, ComboBox, NumericUpDown, TextBox">
+      <Setter Property="CornerRadius" Value="3" />
+    </Style>
+    <Style Selector="Button.tool">
+      <Setter Property="Padding" Value="7" />
+      <Setter Property="MinWidth" Value="34" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.apply">
+      <Setter Property="Background" Value="#FFD182" />
+      <Setter Property="Foreground" Value="#242018" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </Application.Styles>
+</Application>

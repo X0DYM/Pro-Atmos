@@ -1,0 +1,58 @@
+Equalizer APO 1.4.2 component build for Pro-Atmos, 6 December 2026
+
+Build-Component.ps1 downloads the original installer and source ZIP, verifies each SHA-256, and
+compiles the published Setup64.nsi with Component.nsh and the changes in the
+build script. The audio DLL, editor, selector and other release binaries are
+from the upstream release. This distribution is a modified installer.
+The Pro-Atmos component additions are licensed under GPL-2.0-or-later.
+The GNU GPL v2 text is in COPYING.txt beside the packaged source archive and in the original upstream source, License.txt.
+
+Build on Windows x64 with 7-Zip, PowerShell and the supplied toolchain.
+
+  .\Build-Component.ps1 -OutputDirectory C:\build\output
+  .\Test-Component.ps1 -Component C:\build\output\EqualizerAPO-component-1.4.2.exe
+
+The application installer obtains consent and supplies a persistent random
+GUID in braces. It invokes the component installer with exactly one action.
+
+  /S /PROATMOSCOMPONENT={GUID}
+  /S /PROATMOSCLEANIFUNUSED={GUID}
+
+Installation requires elevation. It creates a separate system uninstall entry,
+registers the original audio DLL, and changes Windows' DisableProtectedAudioDG
+setting as the upstream unsigned APO requires. It starts with an empty config
+and leaves endpoint selection to the caller. An existing or partially
+configured APO requires its own setup or repair. The installer skips the
+upstream device picker and update scheduler in component mode.
+
+The cleanup action uses a machine receipt, compares the recorded files,
+registrations and shortcuts, checks playback and capture endpoints, and
+verifies the owner. It restores the previous protection value if Windows
+still has the value applied by setup. It retains a changed or shared
+installation. An interrupted cleanup can be retried with the same receipt.
+The separate Equalizer APO uninstaller remains available for manual removal.
+
+Exit 0 means the requested action succeeded. Exit 16 keeps an existing or
+changed installation. Exit 17 reports a setup or system verification error.
+UAC cancellation occurs before the elevated process starts.
+
+The build verifies the pinned archives before compiling. Its 7-Zip integrity
+test and isolated fixture test do not verify driver registration or audio.
+A fresh Windows machine is required to exercise UAC, actual APO registration,
+activation and rollback with physical endpoints.
+
+Sources for the build tools are listed below. Original notices and licenses
+are included inside the unmodified archives under toolchain.
+
+NSIS 3.13
+https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/nsis-3.13.zip/download
+
+nsArray header, Stuart Welch
+https://nsis.sourceforge.io/Arrays_in_NSIS
+
+NSISpcre header, Computerway Business Solutions Ltd., Google Inc. and
+University of Cambridge
+https://nsis.sourceforge.io/NSISpcre_plug-in
+
+The NSISpcre, nsArray and AccessControl plug-in binaries used at runtime
+are extracted unchanged from the official Equalizer APO Windows release.

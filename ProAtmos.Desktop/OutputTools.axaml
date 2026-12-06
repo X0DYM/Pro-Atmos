@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ProAtmos.Desktop"
+        x:Class="ProAtmos.Desktop.OutputTools" x:ClassModifier="internal" x:CompileBindings="False"
+        Width="680" Height="490" MinWidth="490" MinHeight="360"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="20" RowSpacing="14">
+    <TextBlock Name="OutputName" Classes="section" TextWrapping="Wrap" />
+    <Grid Grid.Row="1" Name="DiagnosticsPage" RowDefinitions="*,Auto,Auto" RowSpacing="10">
+      <TextBox Name="ReportText" AutomationProperties.Name="{local:Localize Tools.Report.AccessibleName}"
+               IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"
+               ScrollViewer.VerticalScrollBarVisibility="Auto" />
+      <Expander Grid.Row="1" Header="{local:Localize Tools.Endpoint.Id}" HorizontalAlignment="Stretch">
+        <SelectableTextBlock Name="EndpointId" TextWrapping="Wrap" />
+      </Expander>
+      <WrapPanel Grid.Row="2" Orientation="Horizontal">
+        <Button Name="Refresh" Margin="0,0,6,6" Content="{local:Localize Tools.Refresh}" />
+        <Button Name="Observe" Margin="0,0,6,6" Content="{local:Localize Tools.ObserveCodec}" />
+        <Button Name="Copy" Margin="0,0,6,6" Content="{local:Localize Tools.CopyReport}" />
+        <Button Name="Export" Margin="0,0,6,6" Content="{local:Localize Tools.Save}" />
+      </WrapPanel>
+    </Grid>
+    <Grid Grid.Row="1" Name="MediaPage" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="8" IsVisible="False">
+      <TextBlock Classes="label" Text="{local:Localize Tools.Player.Processing}" />
+      <ComboBox Grid.Row="1" Name="PlayerMode" AutomationProperties.Name="{local:Localize Tools.Player.Mode}" HorizontalAlignment="Stretch" />
+      <CheckBox Grid.Row="2" Name="Exclusive" Content="{local:Localize Tools.Player.Exclusive}"
+                IsVisible="False" />
+      <TextBox Grid.Row="3" Name="PlayerLog" AutomationProperties.Name="{local:Localize Tools.Player.Log}"
+               IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"
+               ScrollViewer.VerticalScrollBarVisibility="Auto" />
+      <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="8">
+        <Button Name="Play" Content="{local:Localize Tools.Player.Open}" Classes="apply" />
+        <Button Name="Stop" Content="{local:Localize Tools.Player.Stop}" />
+      </StackPanel>
+    </Grid>
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <TextBlock Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" Classes="label"
+                 AutomationProperties.LiveSetting="Polite" />
+      <Button Name="CloseTools" Grid.Column="1" Content="{local:Localize Tools.Close}" />
+    </Grid>
+  </Grid>
+</Window>

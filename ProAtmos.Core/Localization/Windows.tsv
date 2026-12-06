@@ -1,0 +1,58 @@
+Windows.ApoConfigUnavailable	The Equalizer APO configuration is unavailable for inspection.	Конфигурация Equalizer APO недоступна для проверки.	无法检查 Equalizer APO 配置。
+Windows.ApoNoOtherEffects	No additional processing commands were found in the Equalizer APO configuration.	В конфигурации Equalizer APO не обнаружены дополнительные команды обработки.	在 Equalizer APO 配置中未发现其他处理命令。
+Windows.ApoExternalTitle	Equalizer APO commands outside Pro-Atmos. Whether they affect this output depends on device selection and conditions in the configuration.	Команды Equalizer APO вне Pro-Atmos. Их действие на этот выход зависит от выбора устройства и условий в конфигурации.	以下是 Pro-Atmos 之外的 Equalizer APO 命令。它们是否作用于此输出取决于配置中的设备选择和条件。
+Windows.ApoDirective	{0} · line {1} · {2}	{0} · строка {1} · {2}	{0} · 第 {1} 行 · {2}
+Windows.ApoIncludeUnavailable	Configuration unavailable for inspection · {0}	Конфигурация недоступна для проверки · {0}	无法检查配置 · {0}
+Windows.ApoLimitedInspection	Only part of the configuration is shown.	Показана только часть конфигурации.	仅显示部分配置。
+Windows.ApoPostMix	registered after mixing	зарегистрирован после микширования	已在混音后阶段注册
+Windows.ApoOtherStage	registered outside the post-mix stage	зарегистрирован вне постобработки	已在其他阶段注册
+Windows.ApoNotRegistered	not registered for this output	регистрация на этом выходе отсутствует	未为此输出注册
+Windows.ApoRegistrationUnknown	registration information unavailable	данные о регистрации недоступны	无法获取注册信息
+Windows.EnhancementsOff	disabled	выключены	已关闭
+Windows.EnhancementsAllowed	allowed	разрешены	已允许
+Windows.EnhancementStateUnknown	state not reported	явное состояние не сообщено	系统未报告状态
+Windows.ApoSummary	Equalizer APO — {0}.	Equalizer APO — {0}.	Equalizer APO — {0}。
+Windows.EnhancementSummary	Windows audio enhancements — {0}.	Улучшения устройства в Windows — {0}.	Windows 音频增强 — {0}。
+Windows.UnnamedDevice	Unnamed output	Без названия	未命名输出
+Windows.DeviceFormat	Mixer output format sent to the device — {0}	Выход микшера на устройство — {0}	混音器发送到设备的格式 — {0}
+Windows.MixFormat	Windows mixer format — {0}	Микшер Windows — {0}	Windows 混音器格式 — {0}
+Windows.BluetoothCodecUnknown	The current Bluetooth codec is unknown.	Текущий кодек Bluetooth — неизвестен.	当前蓝牙编解码器未知。
+Windows.RetryOutputProbe	The output is unavailable. Refresh the device list and retry (0x{0:X8}).	Выход недоступен. Обновите список устройств и повторите проверку (0x{0:X8}).	输出不可用。请刷新设备列表后重试（0x{0:X8}）。
+Windows.RadioUsbLink	The {0} receiver gets audio over USB. Windows does not report its wireless codec.	Радиоприёмник {0} получает звук по USB. Windows не сообщает кодек его радиоканала.	{0} 接收器通过 USB 接收音频。Windows 不报告其无线编解码器。
+Windows.UsbLink	Windows sends audio over USB. For a connected wireless transmitter, check the manufacturer for radio link details.	Windows передаёт звук по USB. Если здесь подключён беспроводной передатчик, сведения о радиоканале доступны у производителя.	Windows 通过 USB 传输音频。如果连接了无线发射器，请向制造商查询无线链路信息。
+Windows.NoBluetoothLink	Windows does not report a Bluetooth connection for this output.	Для этого выхода Windows не видит подключение Bluetooth.	Windows 未报告此输出使用蓝牙连接。
+Windows.BluetoothIdentityTimeout	Windows did not identify the headset for this output in time.	Windows не успела определить, какой гарнитуре принадлежит этот выход.	Windows 未能在规定时间内识别与此输出对应的耳机。
+Windows.BluetoothIdentityUnavailable	Windows could not match this output to a single Bluetooth Classic device.	Windows не предоставила однозначное соответствие между выходом и устройством Bluetooth Classic.	Windows 无法将此输出与唯一的经典蓝牙设备对应。
+Windows.PreviousCodecObservation	Previously observed outgoing A2DP — {0} ({1:g}).	Ранее наблюдался исходящий A2DP — {0} ({1:g}).	上次观察到的 A2DP 输出 — {0}（{1:g}）。
+Windows.UsbReceiver	{0} USB wireless receiver	USB-радиоприёмник {0}	{0} USB 无线接收器
+Windows.UsbAudio	USB audio	USB-аудио	USB 音频
+Windows.RootPnpDevice	root-enumerated PnP device	корневое устройство PnP	根枚举即插即用设备
+Windows.TransportUnknown	connection type unknown	тип не определён	连接类型未知
+Windows.Connection	Windows connection — {0}.	Подключение в Windows — {0}.	Windows 连接方式 — {0}。
+Windows.RadioCodecUnknown	Windows does not report the receiver's wireless codec.	Кодек радиоканала приёмника — Windows не сообщает.	Windows 不报告该接收器的无线编解码器。
+Windows.AudioDevice	Audio device — {0}.	Аудиоустройство — {0}.	音频设备 — {0}。
+Windows.PnpManufacturer	PnP manufacturer — {0}.	Производитель в PnP — {0}.	即插即用设备制造商 — {0}。
+Windows.DriverUnknown	Driver information unavailable.	Драйвер — сведения недоступны.	无法获取驱动程序信息。
+Windows.Driver	Driver — {0}.	Драйвер — {0}.	驱动程序 — {0}。
+Windows.DeviceFormatUnknown	device format not reported	устройство не сообщило формат	设备未报告格式
+Windows.DeviceFormatUnreadable	could not read the format	не удалось прочитать формат	无法读取格式
+Windows.Pcm24In32	24-bit PCM in a 32-bit container	PCM 24 в 32	32 位容器中的 24 位 PCM
+Windows.ExclusiveDisabled	Windows settings disable exclusive mode.	Эксклюзивный режим запрещён настройками Windows.	Windows 设置已禁用独占模式。
+Windows.ExclusiveProbeUnavailable	Exclusive format query unavailable (0x{0:X8}).	Запрос эксклюзивных форматов недоступен (0x{0:X8}).	无法查询独占格式（0x{0:X8}）。
+Windows.ExclusiveFormats	{0} — {1} Hz	{0} — {1} Гц	{0} — {1} Hz
+Windows.NoExclusiveStereoFormats	The driver did not confirm any of the tested exclusive stereo formats.	Драйвер не подтвердил ни один из проверенных эксклюзивных стереоформатов.	驱动程序未确认支持任何已测试的独占立体声格式。
+Windows.DriverConfirmedExclusiveFormats	Exclusive stereo formats confirmed by the driver	Эксклюзивные стереоформаты, подтверждённые запросом драйвера	驱动程序确认支持的独占立体声格式
+Windows.OutputUnavailable	The output is unavailable.	Выход недоступен.	输出不可用。
+Windows.InstallApo	Install the Equalizer APO component.	Установите компонент Equalizer APO.	请安装 Equalizer APO 组件。
+Windows.OutputRegistrationUnreadable	Could not read the effect registration for this output.	Не удалось прочитать регистрацию эффекта на этом выходе.	无法读取此输出的音效注册信息。
+Windows.AttachSystemEffect	Enable the system effect for this output.	Подключите системный эффект к этому выходу.	请为此输出启用系统音效。
+Windows.EnableEnhancements	Audio enhancements are disabled in Windows output properties.	В свойствах выхода Windows отключены улучшения звука.	Windows 输出属性中已关闭音频增强。
+Windows.ProcessingOff	Processing is off.	Обработка выключена.	音频处理已关闭。
+Windows.SharedPathAttached	The profile is attached to the Windows shared audio path.	Профиль подключён к общему тракту Windows.	配置文件已应用于 Windows 共享音频路径。
+Windows.ReadApoFailed	Could not check the Equalizer APO configuration. {0}	Не удалось проверить конфигурацию Equalizer APO. {0}	无法检查 Equalizer APO 配置。{0}
+Windows.ReconnectOutput	The output is disconnected. Reconnect it and try again.	Выход отключён. Подключите его и повторите.	输出已断开。请重新连接后重试。
+Windows.UnknownComparison	Unknown comparison mode.	Неизвестный режим сравнения.	未知的对比模式。
+Windows.ApplyBeforeComparison	Apply the profile to this output first.	Сначала примените профиль к этому выходу.	请先将配置文件应用于此输出。
+Windows.EffectInactive	This effect is disabled in the active profile.	Этот эффект выключен в применённом профиле.	当前配置文件已关闭此音效。
+Windows.ProfileDisabledBeforeComparison	The profile was disabled before the comparison could start.	Профиль отключён до начала сравнения.	配置文件已关闭，无法开始对比。
+Windows.EnableBeforeComparison	Enable processing for this output first.	Сначала включите обработку для выбранного выхода.	请先为此输出启用音频处理。
