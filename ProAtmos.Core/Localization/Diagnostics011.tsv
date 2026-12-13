@@ -1,0 +1,31 @@
+Check.Summary	Check	Проверка	检查
+Check.Support	Support	Для поддержки	技术支持
+Check.Local	Details	Подробности	详细信息
+Check.Privacy	Copy only the preview below. No names or device IDs are included. Nothing is sent automatically.	В буфер попадёт только текст ниже без имён и идентификаторов. Программа ничего не отправляет.	仅复制下方预览内容。报告不含名称或设备 ID。程序不会自动发送报告。
+Check.Preview	Support report preview	Предпросмотр отчёта для поддержки	技术支持报告预览
+Check.Private	The full local report may contain names, device details and file paths.	Полный локальный отчёт может содержать имена, сведения об устройствах и пути к файлам.	完整本地报告可能包含名称、设备信息和文件路径。
+Check.Output	Selected output	Выбранный выход	所选输出设备
+Check.Effect	System effect	Системный эффект	系统音效
+Check.Signal	Output signal	Сигнал на выходе	输出信号
+Check.Unknown	Unknown	Нет данных	未知
+Check.Ready	Available	Доступен	可用
+Check.Disconnected	Disconnected	Отключён	已断开
+Check.Configured	Connected to this output	Подключён к этому выходу	已连接到此输出设备
+Check.Detached	Not connected	Не подключён	未连接
+Check.Disabled	Off	Выключен	已关闭
+Check.Invalid	Configuration check failed	Ошибка проверки конфигурации	配置检查失败
+Check.Pending	Waiting for connection	Ожидает подключения	等待连接
+Check.Detected	Signal detected	Сигнал обнаружен	已检测到信号
+Check.NotDetected	No signal detected	Сигнал не обнаружен	未检测到信号
+Check.Unavailable	Could not read signal	Не удалось проверить	无法读取信号
+Check.Unchecked	Not checked	Не проверено	未检查
+Check.Listening	Checking the signal…	Проверяю сигнал…	正在检查信号…
+Check.Listen	Check signal	Проверить сигнал	检查信号
+Check.Play	Start playback on this output and check the signal. The check lasts up to two seconds.	Включите звук на этом выходе и запустите проверку сигнала. Она займёт до двух секунд.	请在此设备上播放音频，然后检查信号。检查最多需要两秒。
+Check.Enable	Enable processing on the main screen. See Details if it remains off.	Включите обработку на главном экране. Если это не помогло, откройте «Подробности».	在主界面启用处理。如果仍然关闭，请查看“详细信息”。
+Check.SeeLocal	Check the connection under Details.	Проверьте подключение на вкладке «Подробности».	请在“详细信息”中检查此输出设备的连接和设置。
+Check.Retry	Check the connection and refresh the report.	Проверьте подключение и обновите отчёт.	请检查连接并刷新报告。
+Check.Compare	Try comparing the sound with and without the selected effect on the main screen.	Сравните звучание с эффектом и без него на главном экране.	请在主界面对比启用和关闭所选音效时的声音。
+Check.Limit	No audio is saved. Some players can bypass system effects.	Проверка не сохраняет звук. Некоторые плееры могут обходить системные эффекты.	检查不会保存音频。检测到信号无法证明处理已生效。某些播放器可能绕过系统音效。
+Check.Unverified	Signal through the effect · Not verified	Прохождение сигнала через эффект · Не проверено	信号是否经过音效处理 · 未验证
+Check.ActionFailed	Could not finish. Please try again.	Не удалось завершить действие. Повторите попытку.	操作未完成，请重试。

@@ -35,6 +35,39 @@ internal static class MonitorChecks
         Check("""[{"id":42,"info":null}]""", true);
         Check("""[{"id":42,"info":null}]""", false);
         Check(sink, true);
+        const string output = """
+            [{"id":62,"type":"PipeWire:Interface:Node","info":{"props":{
+            "media.class":"Stream/Output/Audio","node.name":"pro-atmos.output","pro-atmos.owned":true}}}]
+            """;
+        const string link = """
+            [{"id":77,"type":"PipeWire:Interface:Link","info":{"state":"paused","output-node-id":62,"input-node-id":42}}]
+            """;
+        Check(output, true);
+        Check(link.Replace("62", "99"), false);
+        Check(link, true);
+        Check(link, false);
+        Check(link.Replace("paused", "active"), true);
+        Check("""[{"id":77,"info":null}]""", true);
+        Check("""[{"id":77,"info":null}]""", false);
+        const string card = """
+            [{"id":34,"type":"PipeWire:Interface:Device","info":{"props":{"media.class":"Audio/Device"},
+            "params":{"Route":[{"index":1,"device":0,"direction":"Output","name":"speaker","description":"Speakers",
+              "props":{"channelVolumes":[0.5,0.5]}}]}}}]
+            """;
+        Check(card, true);
+        Check(card.Replace("0.5", "0.4"), false);
+        Check(card.Replace("speaker", "jack").Replace("Speakers", "Headphones"), true);
+        var wired = sink.Replace("bluez_output.demo", "alsa_output.demo")
+            .Replace("\"api.bluez5.codec\":\"aac\"", "\"device.id\":34,\"card.profile.device\":0");
+        string? SelectedRoute(string source) => PipeWireSnapshot.Parse(source.TrimEnd(']') + "," + wired.TrimStart('['))
+            .Outputs["alsa_output.demo"].Device.Detail;
+        if (SelectedRoute(card)?.Contains("Speakers") != true ||
+            SelectedRoute(card.Replace("Output", "Input"))?.Contains("Speakers") == true ||
+            SelectedRoute(card.Replace("Route", "EnumRoute"))?.Contains("Speakers") == true ||
+            SelectedRoute(card.Replace("\"device\":0", "\"device\":1"))?.Contains("Speakers") == true ||
+            SelectedRoute(card.Replace("\"Route\":[",
+                "\"Route\":[{\"device\":0,\"direction\":\"Output\",\"name\":\"jack\",\"index\":2},"))?.Contains("Speakers") == true)
+            throw new InvalidOperationException("The selected port must match the active output route and card profile device.");
         FramingAsync().GetAwaiter().GetResult();
 
         void Check(string json, bool expectedChange)

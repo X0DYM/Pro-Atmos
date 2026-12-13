@@ -32,7 +32,8 @@ public sealed partial class LinuxAudioPlatform : IAudioHeadphonePreview
 
     public Task CompareAsync(string outputId, ComparisonMode mode, CancellationToken cancellation = default)
     {
-        if (mode is not (ComparisonMode.None or ComparisonMode.WithoutHeadphones or ComparisonMode.WithoutRoom))
+        if (mode is not (ComparisonMode.None or ComparisonMode.WithoutHeadphones or ComparisonMode.WithoutRoom
+            or ComparisonMode.WithoutCrossfeed))
             throw new ArgumentOutOfRangeException(nameof(mode));
         return CompareAsync(outputId, mode, null, cancellation);
     }
@@ -69,6 +70,8 @@ public sealed partial class LinuxAudioPlatform : IAudioHeadphonePreview
                     throw new InvalidOperationException(Text("Linux.ApplyFirst"));
                 if (mode == ComparisonMode.WithoutRoom && !saved.Settings.Spatial)
                     throw new InvalidOperationException(Text("Linux.RoomOff"));
+                if (mode == ComparisonMode.WithoutCrossfeed && (!saved.Settings.Crossfeed || saved.ProcessingRate <= 1400))
+                    throw new InvalidOperationException(Text("Linux.CrossfeedOff"));
                 if (mode == ComparisonMode.WithoutHeadphones && !saved.Settings.HasHeadphoneTuning)
                     throw new InvalidOperationException(Text("Linux.ApplyCorrectionFirst"));
                 var snapshot = await SnapshotAsync(cancellation).ConfigureAwait(false);

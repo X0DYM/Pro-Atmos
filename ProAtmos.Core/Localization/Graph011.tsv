@@ -1,0 +1,8 @@
+Graph.CompactName	EQ preview	Обзор эквалайзера	均衡器预览
+Graph.CompactHelp	Open Equalizer to edit individual bands.	Откройте «Эквалайзер», чтобы настроить отдельные полосы.	打开“均衡器”以调整各个频段。
+Graph.CompactRate	Sample rate unknown	Частота дискретизации неизвестна	采样率未知
+Graph.ZoomIn	Zoom in	Приблизить	放大
+Graph.ZoomOut	Zoom out	Отдалить	缩小
+Graph.ResetZoom	Reset zoom	Сбросить масштаб	重置缩放
+Graph.KeyboardZoom	Use + and − to zoom, Ctrl + arrows to pan and Home to reset.	Клавиши + и − меняют масштаб. Ctrl и стрелки сдвигают график, Home возвращает весь диапазон.	按 + 和 − 缩放，Ctrl 加左右键平移，Home 重置。
+Graph.ZoomHelp	Ctrl + wheel zooms around the pointer. Drag the grid to pan.	Ctrl и колесо меняют масштаб у курсора. Для прокрутки перетащите сетку.	按住 Ctrl 并滚动滚轮以光标为中心缩放。拖动网格可平移。

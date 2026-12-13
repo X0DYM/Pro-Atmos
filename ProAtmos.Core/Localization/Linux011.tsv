@@ -1,0 +1,3 @@
+Linux.ActivePort	Active port · {0}	Активный порт · {0}	当前端口 · {0}
+Linux.FilterPaused	Filter connected. PipeWire link paused. {0}.	Фильтр подключён. Соединение PipeWire приостановлено. {0}.	滤波器已连接。PipeWire 链接已暂停。{0}。
+Linux.CrossfeedOff	Crossfeed is inactive on this output.	На этом выходе Crossfeed неактивен.	此输出未启用交叉馈送。

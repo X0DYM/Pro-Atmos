@@ -9,6 +9,8 @@ public sealed record StereoImpulse(float[] LL, float[] LR, float[] RL, float[] R
 public sealed record EffectPlan(EqBand[] InputBands, EqBand[] OutputBands, double InputGainDb,
     double OutputGainDb, StereoImpulse? Room, bool Crossfeed)
 {
+    public double CrossfeedGainDb { get; private init; }
+
     public static EffectPlan Create(DirectEffectSettings settings, int sampleRate, int channels, int channelMask,
         ComparisonMode preview = ComparisonMode.None)
     {
@@ -51,8 +53,12 @@ public sealed record EffectPlan(EqBand[] InputBands, EqBand[] OutputBands, doubl
             }
         }
 
+        bool crossfeed = settings.Crossfeed && sampleRate > 1400;
         return new(inputBands, preview is ComparisonMode.WithoutHeadphones or ComparisonMode.WithoutHeadphoneCandidate ? [] : outputBands,
-            inputGain + trim, outputGain, room, settings.Crossfeed && sampleRate > 1400);
+            inputGain + trim, outputGain, room, crossfeed && preview != ComparisonMode.WithoutCrossfeed)
+        {
+            CrossfeedGainDb = crossfeed ? -2.7 : 0
+        };
     }
 
     private static double UserTrim(DirectEffectSettings settings, EqBand[] bands, int rate)
@@ -74,8 +80,9 @@ public sealed record EffectPlan(EqBand[] InputBands, EqBand[] OutputBands, doubl
             var original = new EqResponse(user, rate);
             double match = RelativePinkLevel(original, corrected, rate);
             double dryPeak = original.HeadroomDb();
-            if (preview != ComparisonMode.WithoutHeadphones)
-                level = BelowPeak(Math.Min(level, -dryPeak - match), correctedPeak);
+            double candidateLimit = -dryPeak - match;
+            if (preview != ComparisonMode.WithoutHeadphones && candidateLimit < level)
+                level = BelowPeak(candidateLimit, correctedPeak);
             if (preview != ComparisonMode.HeadphoneCandidate)
                 level = BelowPeak(level + match, dryPeak);
         }

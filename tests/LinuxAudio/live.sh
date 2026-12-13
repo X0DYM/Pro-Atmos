@@ -144,8 +144,14 @@ def check_impulses(recording, mode, filtered):
                                    for i in pulses[1:-1])
     right_tail = statistics.median(max(map(abs, right[i + 192:i + 720])) for i in pulses[1:-1])
     print(f"{mode}, {recording.stem}: L peak {peak}, R peak {right_peak:g}, R 4–15 ms {right_tail:g} (PCM16)")
-    if filtered and right_peak <= 8 or not filtered and max(map(abs, right)) > 2:
+    mixing = filtered and mode != "crossfeed-bypass"
+    if mixing and right_peak <= 8 or not mixing and max(map(abs, right)) > 2:
         raise ValueError(f"{mode}: unexpected signal on the right ear")
+    if filtered and mode == "crossfeed-bypass":
+        measured = 20 * math.log10(peak / 24000)
+        print(f"Crossfeed bypass, {recording.stem}: 20*log10({peak}/24000) = {measured:.3f} dB")
+        if abs(measured + 2.7) > 0.05:
+            raise ValueError("Crossfeed bypass changed the fixed -2.7 dB trim")
     if filtered and mode == "room" and right_tail <= 2:
         raise ValueError("Missing reflections in the 4–15 ms window of the binaural room")
 
@@ -271,7 +277,7 @@ def check(directory, fixture):
                 subprocess.run(["pw-cli", "create-node", "adapter", json.dumps(restored)], check=True, timeout=3)
                 wait_for("selected sink reconnected", lambda objects: sink in node_names(objects).values(), [effect])
                 check_gain(directory, sink, baseline[sink], -6)
-            for mode in ("room", "crossfeed"):
+            for mode in ("room", "crossfeed", "crossfeed-bypass"):
                 subprocess.run(["dotnet", fixture, "--fixture", graph_config, sinks[0], "0", mode],
                                check=True, timeout=30)
                 with child("pipewire", "-c", str(graph_config)) as effect:

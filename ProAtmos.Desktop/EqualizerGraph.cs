@@ -13,19 +13,24 @@ namespace ProAtmos.Desktop;
 
 internal sealed class EqualizerGraph : Control
 {
-    private const double MinHz = 10;
     private const double GainLimit = 24;
+    private const double MaxZoom = 16;
     private static readonly double[] TicksHz = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000];
-    private static readonly double[] TicksDb = [-24, -12, 0, 12, 24];
-    private static readonly IBrush Surface = Brush.Parse("#161A1D");
-    private static readonly IBrush Ink = Brush.Parse("#E3E9EA");
-    private static readonly IBrush Label = Brush.Parse("#A7B3B7");
-    private static readonly IBrush Mint = Brush.Parse("#A7E9C0");
-    private static readonly IBrush Gold = Brush.Parse("#E6C181");
-    private static readonly IBrush SpectrumInk = Brush.Parse("#85AAC5");
-    private static readonly Pen GridLine = new(Brush.Parse("#2E393D"), 1);
-    private static readonly Pen ZeroLine = new(Brush.Parse("#59686B"), 1);
+    private static readonly double[] CompactTicks = [20, 100, 500, 1000, 5000, 20000];
+    private static readonly double[] ZoomTicks = new double[] { 10, 12.5, 16, 20, 25, 31.5, 40, 50, 63, 80 }
+        .SelectMany(hz => new[] { hz, hz * 10, hz * 100, hz * 1000 }).Order().ToArray();
+    private static readonly double[] DetailTicks = Enumerable.Range(10, 90)
+        .SelectMany(i => new double[] { i, i * 10, i * 100, i * 1000 }).Order().ToArray();
+    private static readonly IBrush Surface = Brush.Parse("#081523");
+    private static readonly IBrush Ink = Brush.Parse("#EAF4FA");
+    private static readonly IBrush Label = Brush.Parse("#A8BECD");
+    private static readonly IBrush Mint = Brush.Parse("#53E2CF");
+    private static readonly IBrush Gold = Brush.Parse("#FFC681");
+    private static readonly IBrush SpectrumInk = Brush.Parse("#85B6E3");
+    private static readonly Pen GridLine = new(Brush.Parse("#233B4F"), 1);
+    private static readonly Pen ZeroLine = new(Brush.Parse("#738FA4"), 1);
     private static readonly Pen MainCurve = new(Mint, 2);
+    private static readonly IBrush Area = Brush.Parse("#2653E2CF");
     private static readonly Pen AlternateCurve = new(Gold, 1.5);
     private static readonly Pen UncorrectedCurve = new(Label, 1);
     private static readonly Pen MarkerEdge = new(Surface, 1.5);
@@ -35,6 +40,13 @@ internal sealed class EqualizerGraph : Control
     private readonly Dictionary<(string, IBrush), FormattedText> labels = [];
     private readonly List<(StreamGeometry Geometry, Pen Pen)> curves = [];
     private readonly MenuItem insert;
+    private readonly ContextMenu editorMenu;
+    private StreamGeometry? area;
+    private bool compact;
+    private double gainRange = GainLimit;
+    private double viewStart;
+    private double panStart;
+    private double fullLogRange = Math.Log(2000);
     private DirectEffectSettings settings = new(Spatial: false);
     private EqBand[] bands = [];
     private EqChannel channel;
@@ -44,6 +56,7 @@ internal sealed class EqualizerGraph : Control
     private int selected = -1;
     private Size curveSize;
     private bool curveDirty = true;
+    private double[] samplesHz = [], baseLevels = [], correctionLevels = [], tunedLevels = [];
     private float[] spectrumBins = [];
     private int spectrumRate;
     private Size spectrumSize;
@@ -61,6 +74,32 @@ internal sealed class EqualizerGraph : Control
     internal event Action<int, double>? QualityAdjusted;
     internal event Action? DeleteRequested;
     internal event Action? AddDefaultRequested;
+    internal event Action? ZoomChanged;
+
+    public bool IsCompact
+    {
+        get => compact;
+        set
+        {
+            if (value == compact) return;
+            CancelDrag();
+            compact = value;
+            Focusable = !value;
+            MinHeight = value ? 90 : 145;
+            ContextMenu = value ? null : editorMenu;
+            if (value) SetSpectrum([], 0);
+            ResetZoom();
+            RefreshLabels();
+            ResetRange();
+        }
+    }
+
+    internal double ZoomFactor { get; private set; } = 1;
+    internal bool CanZoomIn => !compact && ZoomFactor < MaxZoom;
+    internal bool CanZoomOut => ZoomFactor > 1;
+    internal void ZoomIn() => ZoomAt(ZoomFactor * 2, 0.5);
+    internal void ZoomOut() => ZoomAt(ZoomFactor / 2, 0.5);
+    internal void ResetZoom() => ZoomAt(1, 0.5);
 
     public EqualizerGraph()
     {
@@ -97,7 +136,8 @@ internal sealed class EqualizerGraph : Control
                     contextBand = ValuesAt(point);
             }
         };
-        ContextMenu = new ContextMenu { Items = { insert } };
+        editorMenu = new ContextMenu { Items = { insert } };
+        ContextMenu = editorMenu;
         RefreshLabels();
     }
 
@@ -112,6 +152,7 @@ internal sealed class EqualizerGraph : Control
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        CancelDrag();
         Changed -= RefreshLabels;
         base.OnDetachedFromVisualTree(e);
     }
@@ -128,9 +169,9 @@ internal sealed class EqualizerGraph : Control
 
     private void RefreshLabels()
     {
-        AutomationProperties.SetName(this, Text("Graph.Name"));
-        AutomationProperties.SetHelpText(this, Text("Graph.KeyboardHelp"));
-        ToolTip.SetTip(this, Text("Graph.PointerHelp"));
+        AutomationProperties.SetName(this, Text(compact ? "Graph.CompactName" : "Graph.Name"));
+        AutomationProperties.SetHelpText(this, compact ? Text("Graph.CompactHelp") : Text("Graph.KeyboardHelp") + " " + Text("Graph.KeyboardZoom"));
+        ToolTip.SetTip(this, compact ? Text("Home.QuickCurve") : Text("Graph.PointerHelp") + "\n" + Text("Graph.ZoomHelp"));
         insert.Header = Text("Graph.AddBand");
         labels.Clear();
         InvalidateVisual();
@@ -139,6 +180,7 @@ internal sealed class EqualizerGraph : Control
     internal void Update(DirectEffectSettings settings, int sampleRate, int selectedBand,
         EqChannel channel = EqChannel.All, bool showHeadphoneCorrection = true, int channelMask = 0)
     {
+        double previousHz = (uint)selected < (uint)bands.Length ? bands[selected].FrequencyHz : 0;
         if (bands.Length == 0 || rate != sampleRate || this.channel != channel || this.settings != settings ||
             includeCorrection != showHeadphoneCorrection || this.channelMask != channelMask)
         {
@@ -151,7 +193,13 @@ internal sealed class EqualizerGraph : Control
             this.channel = channel;
             this.channelMask = channelMask;
             includeCorrection = showHeadphoneCorrection;
-            curveDirty = true;
+            ResetRange();
+        }
+        if (CanZoomOut && Editable(selectedBand) && (selectedBand != selected || previousHz != bands[selectedBand].FrequencyHz))
+        {
+            double fraction = Fraction(bands[selectedBand].FrequencyHz);
+            if (fraction < 0 || fraction > 1)
+                SetViewStart(viewStart + (fraction - 0.5) / ZoomFactor);
         }
         selected = selectedBand;
         InvalidateVisual();
@@ -160,7 +208,7 @@ internal sealed class EqualizerGraph : Control
     internal void SetSpectrum(ReadOnlySpan<float> dbfs, int sampleRate)
     {
         bool hadSpectrum = spectrumRate > 0;
-        if (dbfs.Length >= 2 && sampleRate > 20)
+        if (!compact && dbfs.Length >= 2 && sampleRate > 20)
         {
             if (spectrumBins.Length != dbfs.Length)
                 spectrumBins = new float[dbfs.Length];
@@ -176,21 +224,53 @@ internal sealed class EqualizerGraph : Control
         InvalidateVisual();
     }
 
-    private Rect Plot => new(40, 25, Math.Max(1, Bounds.Width - (spectrumRate > 0 ? 85 : 64)), Math.Max(1, Bounds.Height - 54));
-    private double MaxHz => rate > 20 ? Math.Min(20000, rate * 0.499) : 20000;
-    private bool HasRate => MaxHz > MinHz && rate > 20;
-    private bool Visible(int index) => (uint)index < (uint)bands.Length && bands[index].Channel == channel;
+    private Rect Plot => compact
+        ? new(49, 12, Math.Max(1, Bounds.Width - 70), Math.Max(1, Bounds.Height - 39))
+        : new(40, 25, Math.Max(1, Bounds.Width - (spectrumRate > 0 ? 85 : 64)), Math.Max(1, Bounds.Height - 54));
+    private double MinHz => compact ? 20 : 10;
+    private double MaxHz => HasRate ? Math.Min(20000, rate * 0.499) : 20000;
+    private bool HasRate => rate * 0.499 > MinHz;
+    private bool Editable(int index) => !compact && (uint)index < (uint)bands.Length && bands[index].Channel == channel;
+    private bool Visible(int index) => Editable(index) && Fraction(Marker(index).FrequencyHz) is >= -1e-9 and <= 1.000000001;
     private EqBand Marker(int index) => index == dragged && preview != null ? preview : bands[index];
     private static bool HasGain(EqBand band) => band.Type is not (EqBandType.HighPass or EqBandType.LowPass);
 
-    private double X(double hz) => Plot.X + Plot.Width * Math.Log(Math.Clamp(hz, MinHz, MaxHz) / MinHz) / Math.Log(MaxHz / MinHz);
-    private double Y(double db) => Plot.Center.Y - Plot.Height * db / (2 * GainLimit);
+    private void ResetRange()
+    {
+        fullLogRange = Math.Log(MaxHz / MinHz);
+        curveDirty = true;
+        spectrum = null;
+        InvalidateVisual();
+    }
+
+    private void ZoomAt(double zoom, double anchor)
+    {
+        zoom = compact ? 1 : Math.Clamp(zoom, 1, MaxZoom);
+        if (zoom == ZoomFactor || dragPointer != null) return;
+        double next = viewStart + anchor * (1 / ZoomFactor - 1 / zoom);
+        ZoomFactor = zoom;
+        SetViewStart(next);
+        ZoomChanged?.Invoke();
+    }
+
+    private void SetViewStart(double start)
+    {
+        viewStart = Math.Clamp(start, 0, 1 - 1 / ZoomFactor);
+        curveDirty = true;
+        spectrum = null;
+        InvalidateVisual();
+    }
+
+    private double Fraction(double hz) => (Math.Log(hz / MinHz) / fullLogRange - viewStart) * ZoomFactor;
+    private double Hz(double x) => MinHz * Math.Exp((viewStart + x / ZoomFactor) * fullLogRange);
+    private double X(double hz) => Plot.X + Plot.Width * Fraction(hz);
+    private double Y(double db) => Plot.Center.Y - Plot.Height * db / (2 * gainRange);
     private Point Position(EqBand band) => new(X(band.FrequencyHz), Y(band.GainDb));
     private (double Hz, double Db) ValuesAt(Point point)
     {
         double x = Math.Clamp((point.X - Plot.X) / Plot.Width, 0, 1);
         double y = Math.Clamp((point.Y - Plot.Y) / Plot.Height, 0, 1);
-        return (Math.Round(MinHz * Math.Pow(MaxHz / MinHz, x), 1), Math.Round((1 - 2 * y) * GainLimit, 1));
+        return (Math.Round(Hz(x), 1), Math.Clamp(Math.Round((1 - 2 * y) * gainRange, 1), -GainLimit, GainLimit));
     }
 
     public override void Render(DrawingContext dc)
@@ -199,29 +279,35 @@ internal sealed class EqualizerGraph : Control
         dc.FillRectangle(Surface, new Rect(Bounds.Size));
         if (Bounds.Width < 85 || Bounds.Height < 70)
             return;
-        foreach (double db in TicksDb)
+        if (curveDirty || curveSize != Bounds.Size)
+            BuildCurves();
+        int halfTicks = compact && Plot.Height >= 90 ? 3 : 2;
+        for (int step = -halfTicks; step <= halfTicks; step++)
         {
+            double db = step * gainRange / halfTicks;
             double y = Y(db);
-            dc.DrawLine(db == 0 ? ZeroLine : GridLine, new Point(Plot.X, y), new Point(Plot.Right, y));
-            DrawText(dc, db.ToString("+0;−0;0", Culture), new Point(Plot.X - 17, y), Label);
-        }
-        DrawText(dc, Text("Graph.Unit.Db"), new Point(Plot.X - 17, 9), Label);
-        double lastLabelX = double.NegativeInfinity;
-        foreach (double hz in TicksHz)
-        {
-            if (hz > MaxHz)
-                break;
-            double x = X(hz);
-            dc.DrawLine(GridLine, new Point(x, Plot.Y), new Point(x, Plot.Bottom));
-            if (x - lastLabelX < 34)
+            dc.DrawLine(step == 0 ? ZeroLine : GridLine, new Point(Plot.X, y), new Point(Plot.Right, y));
+            if (compact && step != 0 && Math.Abs(step) != halfTicks)
                 continue;
+            string label = db.ToString("+0;−0;0", Culture);
+            if (compact) label += " " + Text("Graph.Unit.Db");
+            DrawText(dc, label, new Point(Plot.X - (compact ? 27 : 17), y), Label);
+        }
+        if (!compact) DrawText(dc, Text("Graph.Unit.Db"), new Point(Plot.X - 17, 9), Label);
+        double lastLabelX = double.NegativeInfinity;
+        var ticks = compact ? CompactTicks : ZoomFactor >= 5 ? DetailTicks : CanZoomOut ? ZoomTicks : TicksHz;
+        foreach (double hz in ticks)
+        {
+            double x = X(hz);
+            if (x > Plot.Right + 0.001) break;
+            if (x < Plot.X - 0.001 || CanZoomOut && x - lastLabelX < (ZoomFactor >= 5 ? 43 : 35)) continue;
+            dc.DrawLine(GridLine, new Point(x, Plot.Y), new Point(x, Plot.Bottom));
+            if (x - lastLabelX < (compact ? 27 : 34)) continue;
             string label = hz >= 1000 ? Text("Graph.Unit.KiloTick", hz / 1000) : hz.ToString("g", Culture);
             DrawText(dc, label, new Point(x, Plot.Bottom + 15), Label);
             lastLabelX = x;
         }
-        DrawText(dc, Text("Graph.Unit.Hz"), new Point(Plot.X - 20, Plot.Bottom + 15), Label);
-        if (curveDirty || curveSize != Bounds.Size)
-            BuildCurves();
+        DrawText(dc, Text("Graph.Unit.Hz"), new Point(Plot.X - (compact ? 27 : 20), Plot.Bottom + 15), Label);
         if (spectrumRate > 0)
         {
             DrawText(dc, Text("Graph.Unit.DbFs"), new Point(Plot.Right + 21, 9), SpectrumInk);
@@ -232,10 +318,13 @@ internal sealed class EqualizerGraph : Control
                 dc.DrawGeometry(null, SpectrumLine, spectrumPath);
         }
         using (dc.PushClip(Plot))
+        {
+            if (area != null) dc.DrawGeometry(Area, null, area);
             foreach (var curve in curves)
                 dc.DrawGeometry(null, curve.Pen, curve.Geometry);
+        }
         if (!HasRate)
-            DrawText(dc, Text("Graph.RateUnknown"), new Point(Plot.Center.X, Plot.Y + 13), Label);
+            DrawText(dc, Text(compact ? "Graph.CompactRate" : "Graph.RateUnknown"), new Point(Plot.Center.X, Plot.Y + 13), Label);
         else if (channel != EqChannel.All && channelMask != 0 && (channelMask & (int)channel) == 0)
             DrawText(dc, Text("Graph.ChannelUnavailable"), new Point(Plot.Center.X, Plot.Y + 13), Label);
         for (int i = 0; i < bands.Length; i++)
@@ -243,7 +332,7 @@ internal sealed class EqualizerGraph : Control
                 DrawMarker(dc, i, false);
         if (Visible(selected))
             DrawMarker(dc, selected, true);
-        if (IsKeyboardFocusWithin)
+        if (!compact && IsKeyboardFocusWithin)
             dc.DrawRectangle(null, FocusRing, new Rect(1, 1, Bounds.Width - 2, Bounds.Height - 2));
     }
 
@@ -253,17 +342,16 @@ internal sealed class EqualizerGraph : Control
         spectrum = new StreamGeometry();
         int columns = Math.Clamp((int)(Plot.Width / 3), 40, 350);
         double binsPerHz = 2.0 * (spectrumBins.Length - 1) / spectrumRate;
-        double logRange = Math.Log(MaxHz / MinHz);
         bool started = false;
         using var line = spectrum.Open();
         for (int i = 0; i <= columns; i++)
         {
-            double hz = MinHz * Math.Exp(logRange * i / columns);
+            double hz = Hz((double)i / columns);
             if (hz > 0.5 * spectrumRate)
                 break;
             if (hz * binsPerHz < 1)
                 continue;
-            double previousHz = MinHz * Math.Exp(logRange * (i - 1) / columns);
+            double previousHz = Hz((double)(i - 1) / columns);
             int from = Math.Clamp((int)Math.Ceiling(previousHz * binsPerHz), 1, spectrumBins.Length - 1);
             int to = Math.Clamp((int)Math.Floor(hz * binsPerHz), from, spectrumBins.Length - 1);
             float peak = -90;
@@ -289,6 +377,8 @@ internal sealed class EqualizerGraph : Control
         curveDirty = false;
         curveSize = Bounds.Size;
         curves.Clear();
+        area = null;
+        gainRange = compact ? 6 : GainLimit;
         if (!HasRate)
             return;
         var plotted = bands;
@@ -297,19 +387,69 @@ internal sealed class EqualizerGraph : Control
             plotted = [.. bands];
             plotted[dragged] = preview;
         }
-        var response = new EqResponse(plotted, rate);
-        var correction = includeCorrection ? settings.GetHeadphoneBands() : [];
-        var corrected = correction.Length == 0 ? null : new EqResponse([.. plotted, .. correction], rate);
         var channels = PlottedChannels(plotted);
-        int samples = Math.Clamp((int)(Plot.Width / 2), 80, 650);
+        if (channels.Length == 0) return;
+        var correction = includeCorrection ? settings.GetHeadphoneBands() : [];
+        var manual = new EqResponse(plotted.Where(b => b.Channel == EqChannel.All).ToArray(), rate);
+        var tuned = correction.Length == 0 ? null : new EqResponse(correction, rate);
+        int samples = Math.Clamp((int)Plot.Width, 100, 1400);
+        var anchors = plotted.Concat(correction).Where(b => b.IsActive && Fraction(b.FrequencyHz) is >= 0 and <= 1)
+            .Select(b => b.FrequencyHz).ToArray();
+        int length = samples + 1 + anchors.Length;
+        if (samplesHz.Length != length)
+        {
+            samplesHz = new double[length];
+            baseLevels = new double[length];
+        }
+        var frequencies = samplesHz;
+        for (int i = 0; i <= samples; i++) frequencies[i] = Hz((double)i / samples);
+        if (anchors.Length > 0)
+        {
+            anchors.CopyTo(frequencies, samples + 1);
+            Array.Sort(frequencies);
+        }
+        var common = baseLevels;
+        if (tuned is not null && correctionLevels.Length != length)
+        {
+            correctionLevels = new double[length];
+            tunedLevels = new double[length];
+        }
+        double[]? adjustment = tuned is null ? null : correctionLevels;
+        for (int i = 0; i < frequencies.Length; i++)
+        {
+            common[i] = manual.GainAt(frequencies[i], EqChannel.All) + (settings.UsePostProcessingGain ? settings.GainDb : 0);
+            if (adjustment != null)
+                adjustment[i] = tuned!.GainAt(frequencies[i], EqChannel.All);
+        }
+
+        var traces = new List<(double[] Levels, Pen Stroke)>();
         for (int i = 0; i < channels.Length; i++)
         {
             var path = channels[i];
-            var pen = i % 2 == 0 ? MainCurve : AlternateCurve;
-            AddCurve(response, path, corrected == null ? pen : UncorrectedCurve, samples);
-            if (corrected != null)
-                AddCurve(corrected, path, pen, samples);
+            var levels = common;
+            if (path != EqChannel.All)
+            {
+                var response = new EqResponse(plotted.Where(b => b.Channel == path).ToArray(), rate);
+                levels = new double[frequencies.Length];
+                for (int j = 0; j < levels.Length; j++)
+                    levels[j] = common[j] + response.GainAt(frequencies[j], path);
+            }
+            if (adjustment != null)
+            {
+                traces.Add((levels, UncorrectedCurve));
+                double[] corrected = path == EqChannel.All ? tunedLevels : new double[levels.Length];
+                for (int j = 0; j < levels.Length; j++) corrected[j] = levels[j] + adjustment[j];
+                levels = corrected;
+            }
+            traces.Add((levels, i % 2 == 0 ? MainCurve : AlternateCurve));
         }
+        if (compact)
+        {
+            double peak = traces.Max(trace => trace.Levels.Max(Math.Abs));
+            gainRange = Math.Clamp(6 * Math.Ceiling(peak / 6), 6, 48);
+        }
+        foreach (var (levels, stroke) in traces)
+            AddCurve(frequencies, levels, stroke);
     }
 
     private EqChannel[] PlottedChannels(EqBand[] plotted)
@@ -324,24 +464,22 @@ internal sealed class EqualizerGraph : Control
             .Select(ch => filtered.Contains(ch) ? ch : EqChannel.All).Distinct().ToArray();
     }
 
-    private void AddCurve(EqResponse response, EqChannel path, Pen pen, int samples)
+    private void AddCurve(double[] frequencies, double[] levels, Pen pen)
     {
         var geometry = new StreamGeometry();
-        using (var line = geometry.Open())
+        using var fill = area == null && pen == MainCurve ? (area = new StreamGeometry()).Open() : null;
+        using var line = geometry.Open();
+        fill?.BeginFigure(new Point(Plot.X, Y(0)), true);
+        for (int i = 0; i < frequencies.Length; i++)
         {
-            for (int i = 0; i <= samples; i++)
-            {
-                double fraction = (double)i / samples;
-                double hz = MinHz * Math.Pow(MaxHz / MinHz, fraction);
-                double db = response.GainAt(hz, path) + (settings.UsePostProcessingGain ? settings.GainDb : 0);
-                var point = new Point(Plot.X + Plot.Width * fraction, Y(Math.Clamp(db, -60, 60)));
-                if (i == 0)
-                    line.BeginFigure(point, false);
-                else
-                    line.LineTo(point);
-            }
-            line.EndFigure(false);
+            var point = new Point(X(frequencies[i]), Y(Math.Clamp(levels[i], -60, 60)));
+            if (i == 0) line.BeginFigure(point, false);
+            else line.LineTo(point);
+            fill?.LineTo(point);
         }
+        line.EndFigure(false);
+        fill?.LineTo(new Point(Plot.Right, Y(0)));
+        fill?.EndFigure(true);
         curves.Add((geometry, pen));
     }
 
@@ -387,7 +525,7 @@ internal sealed class EqualizerGraph : Control
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || dragPointer != null)
+        if (compact || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || dragPointer != null)
             return;
         Focus();
         Point point = e.GetPosition(this);
@@ -399,17 +537,22 @@ internal sealed class EqualizerGraph : Control
                 return;
             dragged = hit;
             dragOffset = Position(bands[hit]) - point;
-            pressedAt = point;
-            dragPointer = e.Pointer;
-            dragPointer.Capture(this);
-            e.Handled = true;
         }
         else if (e.ClickCount == 2 && Plot.Contains(point))
         {
             var (hz, db) = ValuesAt(point);
             BandAdded?.Invoke(hz, db);
             e.Handled = true;
+            return;
         }
+        else if (!CanZoomOut || !Plot.Contains(point))
+            return;
+
+        pressedAt = point;
+        panStart = viewStart;
+        dragPointer = e.Pointer;
+        dragPointer.Capture(this);
+        e.Handled = true;
     }
 
     protected override void OnPointerMoved(PointerEventArgs e)
@@ -422,6 +565,11 @@ internal sealed class EqualizerGraph : Control
     private void PreviewDrag(Point point)
     {
         Vector delta = point - pressedAt;
+        if (dragged < 0)
+        {
+            SetViewStart(panStart - delta.X / (Plot.Width * ZoomFactor));
+            return;
+        }
         if (preview is null && Math.Abs(delta.X) < 3 && Math.Abs(delta.Y) < 3)
             return;
         var original = bands[dragged];
@@ -477,8 +625,16 @@ internal sealed class EqualizerGraph : Control
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {
         base.OnPointerWheelChanged(e);
-        int index = Hit(e.GetPosition(this));
-        if (index >= 0 && dragPointer == null && e.Delta.Y != 0)
+        if (compact || dragPointer != null || e.Delta.Y == 0) return;
+        var point = e.GetPosition(this);
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Control) && Plot.Contains(point))
+        {
+            ZoomAt(ZoomFactor * Math.Pow(2, e.Delta.Y * 0.5), (point.X - Plot.X) / Plot.Width);
+            e.Handled = true;
+            return;
+        }
+        int index = Hit(point);
+        if (index >= 0)
         {
             BandSelected?.Invoke(index);
             QualityAdjusted?.Invoke(index, Math.Clamp(Math.Round(bands[index].Q * Math.Pow(1.12, e.Delta.Y), 3), 0.1, 30));
@@ -489,10 +645,26 @@ internal sealed class EqualizerGraph : Control
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
-        if (e.KeyModifiers != KeyModifiers.None)
+        if (compact) return;
+        if (e.KeyModifiers == KeyModifiers.Control && e.Key is (Key.Left or Key.Right) && CanZoomOut && dragPointer == null)
+        {
+            SetViewStart(viewStart + (e.Key == Key.Left ? -0.2 : 0.2) / ZoomFactor);
+            e.Handled = true;
+            return;
+        }
+        if (e.KeyModifiers != KeyModifiers.None && !(e.KeyModifiers == KeyModifiers.Shift && e.Key == Key.OemPlus))
             return;
         if (e.Key == Key.Escape && dragPointer != null)
+        {
+            if (dragged < 0) SetViewStart(panStart);
             CancelDrag();
+        }
+        else if (e.Key is Key.Add or Key.OemPlus)
+            ZoomIn();
+        else if (e.Key is Key.Subtract or Key.OemMinus)
+            ZoomOut();
+        else if (e.Key == Key.Home)
+            ResetZoom();
         else if (e.Key == Key.Insert)
             AddDefaultRequested?.Invoke();
         else if (e.Key == Key.Delete && Visible(selected))

@@ -4,36 +4,59 @@
 
 Pro-Atmos is a free parametric equalizer and spatial audio processor for headphones and speakers. It processes system audio on Windows 11 and PipeWire-based Linux desktops. A VST3 plug-in applies saved profiles inside your DAW.
 
-[![Download for Windows](https://img.shields.io/badge/Download%20for%20Windows-x64-2563EB)](https://github.com/666HELPER666/Pro-Atmos/releases/download/v0.10.0/ProAtmos-Setup-x64.exe)
+**Version 0.11.0** · A new home screen, sound variants for each output and a separate draft for each variant.
+
+[![Download for Windows](https://img.shields.io/badge/Download%20for%20Windows-x64-2563EB)](https://github.com/X0DYM/Pro-Atmos/releases/download/v0.11.0/ProAtmos-Setup-x64.exe)
 
 | System | Download |
 | --- | --- |
-| Windows 11 x64 | [EXE installer](https://github.com/666HELPER666/Pro-Atmos/releases/download/v0.10.0/ProAtmos-Setup-x64.exe) · [Portable ZIP](https://github.com/666HELPER666/Pro-Atmos/releases/download/v0.10.0/ProAtmos-win-x64.zip) |
-| Ubuntu 26.04 x64 | [DEB](https://github.com/666HELPER666/Pro-Atmos/releases/download/v0.10.0/pro-atmos_0.10.0_amd64.deb) · [Offline bundle](https://github.com/666HELPER666/Pro-Atmos/releases/download/v0.10.0/ProAtmos-0.10.0-ubuntu-26.04-x86_64-offline.tar.gz) |
-| Fedora 45 x64 | [RPM](https://github.com/666HELPER666/Pro-Atmos/releases/download/v0.10.0/pro-atmos-0.10.0-1.fc45.x86_64.rpm) · [Offline bundle](https://github.com/666HELPER666/Pro-Atmos/releases/download/v0.10.0/ProAtmos-0.10.0-fedora-45-x86_64-offline.tar.gz) |
+| Windows 11 x64 | [EXE installer](https://github.com/X0DYM/Pro-Atmos/releases/download/v0.11.0/ProAtmos-Setup-x64.exe) · [Portable ZIP](https://github.com/X0DYM/Pro-Atmos/releases/download/v0.11.0/ProAtmos-win-x64.zip) |
+| Ubuntu 26.04 x64 | [DEB](https://github.com/X0DYM/Pro-Atmos/releases/download/v0.11.0/pro-atmos_0.11.0_amd64.deb) · [Offline bundle](https://github.com/X0DYM/Pro-Atmos/releases/download/v0.11.0/ProAtmos-0.11.0-ubuntu-26.04-x86_64-offline.tar.gz) |
+| Fedora 45 x64 | [RPM](https://github.com/X0DYM/Pro-Atmos/releases/download/v0.11.0/pro-atmos-0.11.0-1.fc45.x86_64.rpm) · [Offline bundle](https://github.com/X0DYM/Pro-Atmos/releases/download/v0.11.0/ProAtmos-0.11.0-fedora-45-x86_64-offline.tar.gz) |
 
-The offline installers, system effects, headphone catalogue and VST3 work without internet access. The local player needs a one-time download before its first use.
+The offline installers, system effects, headphone catalogue and VST3 work without internet access. The local player needs a one-time download before its first use. When you first attach Equalizer APO, the installer may ask you to restart Windows. Restart before testing the sound. Close all dialogs and the main window before uninstalling.
 
-[Release notes and SHA-256 checksums](https://github.com/666HELPER666/Pro-Atmos/releases/tag/v0.10.0)
+[Release notes and SHA-256 checksums](https://github.com/X0DYM/Pro-Atmos/releases/tag/v0.11.0)
 
-![Pro-Atmos in the New layout, with a test USB output selected and the parametric equalizer and virtual room controls open.](docs/screenshots/equalizer-en.png)
+![Pro-Atmos 0.11.0 home screen](docs/screenshots/sound-en.png)
+
+[Parametric equalizer](docs/screenshots/equalizer-en.png)
 
 ## Get started
 
 On Windows, run `ProAtmos-Setup-x64.exe`, then open **Pro-Atmos** from Start. For a portable installation, extract the entire ZIP and run `ProAtmos.Desktop.exe`. On Linux, install the package for your distribution or extract the offline bundle and run `sudo bash install.sh` from its folder. Open **Pro-Atmos** from the application menu or run `pro-atmos`. [Linux installation and removal](installers/linux/README.md)
 
-At first launch, choose Russian, English or Simplified Chinese and preview the two layouts. Classic puts the band controls to the right of the graph. New gives the graph the full width and puts the controls below it. You can switch language or layout from the app menu.
+### First steps in 0.11.0
 
-1. Choose the output your app is playing through. The list shows playback devices made available by the operating system, including USB, HDMI, Bluetooth and virtual outputs. Choose **Headphones** or **Speakers** for that output.
-2. On Windows, connect Equalizer APO to the selected output using the installer or the in-app processing setup. A system-wide installation asks for administrator permission and consent to change audio-effect signature verification. Windows **Audio enhancements** must be enabled for the output. Pro-Atmos controls room effects in its own window, and the Windows **Spatial sound** list shows separate system formats. On Linux, processing uses PipeWire and WirePlumber in your session. [Windows audio integration](docs/NATIVE-APO.md) · [WirePlumber smart filters](https://pipewire.pages.freedesktop.org/wireplumber/policies/smart_filters.html)
-3. Double-click the graph to add an EQ band. Set its filter type, frequency, gain and Q in the band controls. Output gain applies to the whole chain. Use crossfeed or the natural or wide virtual room with stereo headphones. For speakers, adjust channels individually. [EQ and spatial processing](docs/AUDIO.md)
-4. Search the offline headphone catalogue and choose the matching measurement. Check the connection, pads and tuning position shown in the preset. **Correction strength** adjusts the preset and **Deep bass** adjusts a separate shelf. Use **Before** and **After** with processing active to hear the difference before saving. [Headphone measurements and licences](docs/HEADPHONE-PRESETS.md)
+1. Choose English, Russian or Simplified Chinese. You can change the language in the app menu. The **Sound** and **Equalizer** tabs adjust to the size of the window.
+2. Select the output playing your audio. The list includes USB, HDMI, Bluetooth and virtual outputs exposed by the operating system. Choose **Headphones** or **Speakers**. Pro-Atmos remembers your choice when a DAC disconnects.
+3. On Windows, attach Equalizer APO to the selected output using the installer or the in-app processing setup. A system-wide installation asks for administrator permission and consent to change audio-effect signature verification. Enable **Audio enhancements** for the output. On Linux, processing uses PipeWire and WirePlumber in your session. [Equalizer APO 1.4.2](https://sourceforge.net/projects/equalizerapo/files/1.4.2/) · [WirePlumber smart filters](https://pipewire.pages.freedesktop.org/wireplumber/policies/smart_filters.html)
+4. For stereo headphones, find your model in the offline catalogue. Match the measurement to your pads and the tuning positions on both earcups, where applicable. **Correction strength** adjusts the preset. **Deep bass** adjusts a separate shelf. [Headphone measurements and licences](docs/HEADPHONE-PRESETS.md) · [Manufacturer data](docs/HEADPHONE-CATALOG-SOURCES.md)
+5. Turn processing on. Choose Crossfeed to blend the stereo channels, or select a natural or wide virtual room. **Depth** adjusts early room reflections. At the bottom of the window, choose the room, Crossfeed or the headphone profile with deep bass. **Before** temporarily bypasses just that effect on the selected system output. **After** restores it. Loudness can change during comparison. [Measurements on speech, bass and wide stereo](docs/LOUDNESS-011.md)
 
-Processing can continue when the app window is closed. On Windows, the background monitor refreshes enabled profiles when an output’s sample rate or channel layout changes. ASIO and exclusive WASAPI can bypass the shared system path. The diagnostic display shows the Windows mixer and endpoint PCM formats. Those values do not identify the active Bluetooth codec. [Windows integration and diagnostics](docs/NATIVE-APO.md) · [Bluetooth and LDAC](docs/BLUETOOTH.md)
+### Save a sound variant
 
-Use **Export profile** and **Import profile** to move an EQ, gain, room and headphone setup to another output. The `.proatmos.json` file also works with the Pro-Atmos VST3 plug-in. [VST3 installation and use](ProAtmos.Vst3/README.md)
+Each output has its own variants. When upgrading from 0.10.0, your existing settings become the **Main** variant for that output. To make a second variant for games, click **+**, copy your current settings and name it “Games”. Select a variant by name to switch.
 
-The first time you open a local media file, confirm the player setup. Pro-Atmos downloads mpv-omniphony 0.7.0 and Harletty 0.9.0 from their developers' releases and verifies the checksums. You can play local files offline after setup. The player can render a multichannel PCM WAV, including 7.1.4, to binaural stereo or route the original channels to a speaker layout. [Player and renderer](docs/AUDIO.md) · [Upstream sources and licences](ProAtmos.Core/Media/SOURCE.md)
+- With processing on, you hear edits as you make them. Each variant keeps its own draft across switches and restarts. **Save** updates the saved variant. **Discard changes** restores its saved settings.
+- Each variant stores the headphone model, correction, deep bass, EQ and spatial settings. All variants on the same output share **Output gain**, the headphones or speakers setting and the processing switch. Different EQ curves can still sound louder or quieter at the same gain. Open **Gain details** below the slider to see the static gain applied at each stage.
+- Use the variant menu to rename or delete a variant. Deletion requires confirmation and leaves at least one variant per output.
+
+### Equalizer and profile transfer
+
+With Crossfeed selected or spatial processing off, the home screen shows a frequency response graph and three quick bands. Open **Equalizer** to fine-tune those same bands. Double-click the graph to add a band, then set the filter type, frequency, gain and Q. To correct one speaker, select its channel first. Use Ctrl and the mouse wheel to zoom, drag the grid to pan and press Home to reset the view. Resetting the EQ requires confirmation and leaves the shared output gain unchanged. [EQ settings and REW filter import](docs/AUDIO.md)
+
+Choose **Export profile** to transfer your current settings. Select another output and choose **Import profile**. Check the gain before confirming because it applies to every variant on that output. A `.proatmos.json` file contains one profile with manual EQ, output gain, spatial settings and headphone settings. You can also load it in the [VST3 plug-in](ProAtmos.Vst3/README.md).
+
+## Diagnostics and local playback
+
+Processing can continue when the app window is closed. On Windows, the background monitor refreshes enabled profiles when an output’s sample rate or channel layout changes. On Linux, the filter runs in your user session.
+
+If you hear no change, check which output your game or browser uses. Select **Check output**, review the effect connection and click **Check signal** while audio is playing. Detecting audio alone cannot prove that the filters ran. Use **Support** to review and copy a short report. The detailed local report can contain device names.
+
+On Windows, ASIO and exclusive WASAPI can bypass the shared system path. Pro-Atmos controls room effects in its own window, and the Windows **Spatial sound** list shows separate system formats. PCM sample rate and bit depth alone cannot identify the active Bluetooth codec. [Windows integration and diagnostics](docs/NATIVE-APO.md) · [Bluetooth and LDAC](docs/BLUETOOTH.md)
+
+The first time you open a local media file, confirm the player setup. Pro-Atmos downloads mpv-omniphony 0.7.0 and Harletty 0.9.0 from their developers' releases and verifies the checksums. You can play local files offline after setup. The player can render a multichannel PCM WAV, including 7.1.4, to binaural stereo or route the original channels to a speaker layout. On Windows, the player uses shared WASAPI by default, so the system profile may also affect playback. It has no separate built-in A/B control. [Player and renderer](docs/AUDIO.md) · [Upstream sources and licences](ProAtmos.Core/Media/SOURCE.md)
 
 ## Build and verify
 

@@ -4,19 +4,13 @@ using ProAtmos.Localization;
 
 namespace ProAtmos.Desktop;
 
-internal enum StudioLayout { Classic, New }
-
-internal sealed record PresentationPreferences([property: JsonRequired] string Language,
-    [property: JsonRequired] StudioLayout Layout)
+internal sealed record PresentationPreferences([property: JsonRequired] string Language)
 {
-    private static readonly JsonSerializerOptions Storage = new()
-    {
-        Converters = { new JsonStringEnumConverter<StudioLayout>(allowIntegerValues: false) }
-    };
+    private static readonly JsonSerializerOptions Storage = new() { AllowDuplicateProperties = false };
 
-    internal static PresentationPreferences SystemDefault() => new(UiLanguage.SystemDefault, StudioLayout.Classic);
+    internal static PresentationPreferences SystemDefault() => new(UiLanguage.SystemDefault);
 
-    private bool IsValid => UiLanguage.Options.Any(option => option.Code == Language) && Enum.IsDefined(Layout);
+    private bool IsValid => UiLanguage.Options.Any(option => option.Code == Language);
 
     internal static PresentationPreferences? Load(string? path = null)
     {

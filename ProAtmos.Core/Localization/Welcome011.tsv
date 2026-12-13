@@ -1,0 +1,11 @@
+Presentation.Title	Interface language	Язык интерфейса	界面语言
+Presentation.Settings	Language…	Язык…	语言…
+Presentation.ChooseLanguage	Choose a language	Выберите язык	选择语言
+Presentation.Language	Language	Язык	语言
+Presentation.StartIntro	Next, choose an output and set up your headphones or speakers.	Затем выберите выход и настройте наушники или колонки.	接下来，请选择音频输出并设置耳机或扬声器。
+Presentation.SettingsIntro	The language changes immediately. Cancel restores the previous language.	Язык меняется сразу. Кнопка «Отмена» вернёт прежний язык.	语言会立即切换。点击“取消”可恢复之前的语言。
+Presentation.Cancel	Cancel	Отмена	取消
+Presentation.Start	Open Pro-Atmos	Открыть Pro-Atmos	打开 Pro-Atmos
+Presentation.Save	Save	Сохранить	保存
+Presentation.SaveError	Could not save the language. Check the permissions for the settings folder and try again.	Не удалось сохранить язык. Проверьте права на папку настроек и попробуйте ещё раз.	无法保存语言。请检查设置文件夹的权限后重试。
+Presentation.Arguments	Accepted arguments are --version, --render input.wav output.wav or --output-guid {GUID}.	Допустимые аргументы — --version, --render вход.wav выход.wav или --output-guid {GUID}.	可用参数为 --version、--render input.wav output.wav 或 --output-guid {GUID}。

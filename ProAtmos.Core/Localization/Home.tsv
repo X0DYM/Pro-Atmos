@@ -1,0 +1,34 @@
+Home.Sound	Sound	Звучание	声音
+Home.Process	Processing	Обработка	音频处理
+Home.Check	Check output	Проверить выход	检查输出
+Home.Variant	Variant	Вариант	声音方案
+Home.Profile	Headphone profile	Профиль наушников	耳机配置
+Home.Strength	Correction	Коррекция	校正强度
+Home.Bass	Deep bass	Глубокий бас	深低音
+Home.Shared	Shared across variants · Gain details	Общее для вариантов · Подробнее	所有方案共用 · 增益详情
+Home.Levels	Static gain at {0:N0} Hz\nEQ and profile    {1} dB\nCrossfeed    {2} dB\nOutput    {3} dB\nTotal    {4} dB\n\nExcludes the frequency response, room reflections and channel mixing. Perceived loudness and peaks depend on the recording.	Усиление при {0:N0} Гц\nЭквалайзер и профиль    {1} дБ\nCrossfeed    {2} дБ\nВыход    {3} дБ\nИтого    {4} дБ\n\nВ расчёт не входят частотная характеристика, отражения комнаты и смешивание каналов. Громкость и пики зависят от записи.	在 {0:N0} Hz 时的固定增益\n均衡器和配置    {1} dB\n声道交馈    {2} dB\n输出    {3} dB\n总计    {4} dB\n\n不含频率响应、房间反射或声道混合。实际响度和峰值取决于录音。
+Home.Crossfeed	Gently blends the left and right channels	Мягкое смешивание левого и правого каналов	轻柔混合左右声道
+Home.Room	Drag the arc to adjust early reflections	Потяните дугу, чтобы изменить ранние отражения	拖动弧线调整早期反射
+Home.Flat	EQ and headphone tuning without spatial processing	Эквалайзер и коррекция без пространственных эффектов	均衡和耳机校正，不使用空间效果
+Home.Speakers	Channel EQ	Поканальный эквалайзер	分声道均衡
+Home.Stereo	Headphone effects require stereo. The profile is saved.	Для эффектов наушников нужен стереовыход. Профиль сохранён.	耳机效果需要立体声输出。已保留配置。
+Home.Disabled	Correction off · Select a preset in the catalog	Коррекция выключена · Выберите пресет в каталоге	校正已关闭 · 请在目录中选择预设
+Home.Approximate	Approximate match · Adjust in the catalog after comparing	Приблизительный профиль · Измените в каталоге после сравнения	近似匹配 · 请先试听再在目录中调整
+Home.ChannelEmpty	Add a band	Добавьте полосу	添加频段
+Home.Hertz	{0} Hz	{0} Гц	{0} Hz
+Home.KHz	{0} kHz	{0} кГц	{0} kHz
+Home.Db	{0} dB	{0} дБ	{0} dB
+Home.CompareRoom	Compare room	Сравнить комнату	对比虚拟房间
+Home.ComparePhones	Compare profile and bass	Сравнить профиль и бас	对比耳机校正和低音
+Home.CompareFeed	Compare Crossfeed	Сравнить Crossfeed	对比声道交馈
+Home.DryFeed	A/B · Crossfeed bypassed	Сравнение A/B · без Crossfeed	A/B 对比 · 已绕过声道交馈
+Home.DryProfile	A/B · profile and bass bypassed	Сравнение A/B · без профиля и баса	A/B 对比 · 已绕过耳机校正和低音
+Home.CompareTip	Temporary comparison on the selected output. Loudness may vary. Select After to restore.	Сравнение на выбранном выходе. Громкость может отличаться. «После» возвращает настройки.	在选定的输出上对比。响度可能有差异。选择“校正后”可恢复。
+Home.Verified	Output configured · Check output for signal	Профиль подключён · Сигнал можно проверить	输出已配置 · 可检查信号
+Home.Unverified	Profile found · Processing unverified	Профиль найден · Обработка не подтверждена	已找到配置 · 尚未验证处理
+Home.VolumeWarning	Positive output gain can cause clipping.	Положительное усиление выхода может вызвать перегрузку.	正输出增益可能导致削波。
+Home.Reset	Reset all EQ bands? Output gain and headphone correction will stay unchanged.	Сбросить все полосы эквалайзера? Усиление выхода и коррекция наушников сохранятся.	重置所有均衡频段？输出增益和耳机校正将保留。
+Home.Import	Import this profile for “{0}”? The output gain shared by all variants will be set to {1} dB.	Импортировать профиль для «{0}»? Общее усиление выхода для всех вариантов станет {1} дБ.	导入“{0}”的配置？所有方案共用的输出增益将设为 {1} dB。
+Home.QuickCurve	EQ and active correction · Output gain after processing included	Эквалайзер и активная коррекция с учётом выходного усиления после обработки	均衡器和启用的校正 · 包含处理后输出增益
+Home.NoChannel	No band on this channel yet. Add one to edit it separately.	На этом канале нет полос. Добавьте полосу для раздельной настройки.	此声道还没有频段。添加频段以单独调整。
+Home.Restore	Restore previous output	Восстановить прежний выход	恢复上一输出

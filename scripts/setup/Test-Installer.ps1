@@ -35,6 +35,7 @@ function Get-UserDataSnapshot {
     $paths = @(
         (Join-Path $env:LOCALAPPDATA 'ProAtmos/preferences.json'),
         (Join-Path $env:LOCALAPPDATA 'ProAtmos/user-interface.json'),
+        (Join-Path $env:LOCALAPPDATA 'ProAtmos/variants.json'),
         (Join-Path $env:LOCALAPPDATA 'Pro-Atmos/Media')
     )
     foreach ($path in $paths) {

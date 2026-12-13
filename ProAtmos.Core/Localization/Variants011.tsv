@@ -1,0 +1,23 @@
+Variant.Main	Main	Основной	默认
+Variant.Draft	Draft	Черновик	草稿
+Variant.Save	Save	Сохранить	保存
+Variant.Create	Create variant	Создать вариант	新建方案
+Variant.Manage	Manage this variant	Действия с вариантом	管理此方案
+Variant.Copy	Copy current settings	Скопировать текущие настройки	复制当前设置
+Variant.Name	Variant name	Название варианта	方案名称
+Variant.Number	Variant {0}	Вариант {0}	方案 {0}
+Variant.BadName	Enter a unique name for this output.	Введите уникальное название для этого выхода.	请输入未在此输出上使用的名称。
+Variant.Selected	Selected variant, {0}	Выбран вариант «{0}»	已选择方案“{0}”
+Variant.Rename	Rename	Переименовать	重命名
+Variant.Discard	Discard changes	Отменить изменения	放弃更改
+Variant.DiscardQuestion	Discard the draft of “{0}” and restore its saved settings?	Удалить черновик «{0}» и вернуть сохранённые настройки?	要删除“{0}”的草稿并恢复其已保存的设置吗？
+Variant.Delete	Delete	Удалить	删除
+Variant.DeleteQuestion	Delete “{0}” and its draft? The active variant will change to “{1}”.	Удалить «{0}» вместе с черновиком? Программа переключится на «{1}».	要删除“{0}”及其草稿吗？将切换到“{1}”。
+Variant.Last	Keep at least one variant for this output.	У выхода должен остаться хотя бы один вариант.	请为此输出保留至少一个方案。
+Variant.Switching	Switching sound settings…	Переключение звучания…	正在切换声音设置…
+Variant.OutputChanged	Processing changed on this output. Refresh the outputs and try again.	Изменилась обработка на этом выходе. Обновите список устройств и повторите попытку.	此输出的处理已更改。请刷新输出列表后重试。
+Variant.SwitchFailed	Could not switch variants. {0}	Не удалось переключить вариант. {0}	无法切换方案。{0}
+Variant.RestoreFailed	Could not confirm the previous sound settings. Check the output. {0}	Не удалось подтвердить возврат прежнего звучания. Проверьте выход. {0}	无法确认已恢复先前的声音设置。请检查输出。{0}
+Variant.Invalid	The variants file is damaged or uses an unsupported format.	Файл вариантов повреждён или имеет неподдерживаемый формат.	方案文件已损坏或使用不支持的格式。
+Variant.ReadFailed	Cannot read variants	Ошибка чтения	无法读取方案
+Variant.WriteFailed	Variants not saved	Ошибка записи	方案未保存

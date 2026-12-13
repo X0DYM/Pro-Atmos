@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using ProAtmos.Direct;
 using ProAtmos.Dsp;
 using static ProAtmos.Localization.UiLanguage;
@@ -13,7 +14,8 @@ internal sealed record Preferences(
     Dictionary<string, RenderSettings>? DeviceProfiles = null,
     Dictionary<string, bool>? SpeakerOutputs = null,
     Dictionary<string, HeadphoneProfile?>? HeadphoneProfiles = null,
-    string[]? DraftOutputs = null)
+    string[]? DraftOutputs = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string[]? UnsyncedVariants = null)
 {
     private static readonly string Path = OperatingSystem.IsLinux()
         ? System.IO.Path.Combine(LinuxConfigDirectory(), "pro-atmos", "preferences.json")

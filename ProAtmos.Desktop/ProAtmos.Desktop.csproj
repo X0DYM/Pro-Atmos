@@ -7,7 +7,7 @@
     <WindowsSdkPackageVersion Condition="'$(DesktopHost)'=='Windows'">10.0.19041.57</WindowsSdkPackageVersion>
     <AssemblyName>ProAtmos.Desktop</AssemblyName>
     <RootNamespace>ProAtmos.Desktop</RootNamespace>
-    <Version>0.10.0</Version>
+    <Version>0.11.0</Version>
     <Product>Pro-Atmos</Product>
     <ApplicationIcon>../scripts/setup/ProAtmos.ico</ApplicationIcon>
     <Nullable>enable</Nullable>

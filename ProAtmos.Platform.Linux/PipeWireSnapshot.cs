@@ -12,7 +12,7 @@ internal sealed class PipeWireSnapshot
 {
     internal readonly Dictionary<string, PipeWireOutput> Outputs = new(StringComparer.Ordinal);
     internal readonly List<FilterNode> Filters = [];
-    internal readonly HashSet<(int From, int To)> Links = [];
+    private readonly Dictionary<(int From, int To), string> links = [];
     internal readonly Dictionary<string, int> NodeIds = new(StringComparer.Ordinal);
     internal bool WirePlumber { get; private set; }
     internal int GraphRate { get; private set; }
@@ -35,11 +35,14 @@ internal sealed class PipeWireSnapshot
                         || Value(props, "application.name") == "WirePlumber";
                     break;
                 case "PipeWire:Interface:Device":
-                    devices[Number(item, "id")] = props;
+                    if (Number(item, "id") is >= 0 and var deviceId) devices[deviceId] = info;
                     break;
                 case "PipeWire:Interface:Link":
-                    if (Value(info, "state") is "active" or "paused")
-                        snapshot.Links.Add((Number(info, "output-node-id"), Number(info, "input-node-id")));
+                    int from = Number(info, "output-node-id"), to = Number(info, "input-node-id");
+                    string? state = Value(info, "state");
+                    if (from >= 0 && to >= 0 && state is "active" or "paused" &&
+                        snapshot.links.GetValueOrDefault((from, to)) != "active")
+                        snapshot.links[(from, to)] = state;
                     break;
                 case "PipeWire:Interface:Metadata":
                     string? metadataName = Value(Get(item, "props"), "metadata.name");
@@ -80,7 +83,8 @@ internal sealed class PipeWireSnapshot
             if (positions.Length != channels) positions = [];
             int rate = Number(format, "rate");
             if (rate <= 0) rate = Number(props, "audio.rate");
-            devices.TryGetValue(Number(props, "device.id"), out var device);
+            devices.TryGetValue(Number(props, "device.id"), out var deviceInfo);
+            var device = Get(deviceInfo, "props");
             string display = Value(props, "node.description") ?? Value(props, "node.nick") ?? name;
             string? codec = Value(props, "api.bluez5.codec");
             string? profile = Value(props, "api.bluez5.profile");
@@ -92,6 +96,17 @@ internal sealed class PipeWireSnapshot
             if (bluetooth)
                 detail.Add("Bluetooth · " + (codec ?? Text("Linux.UnknownCodec")) + (profile is null ? "" : $" · {profile}"));
             else if (Value(device, "device.bus") == "usb") detail.Add("USB Audio");
+            int profileDevice = Number(props, "card.profile.device");
+            if (profileDevice >= 0)
+            {
+                var routes = OutputRoutes(deviceInfo).Where(route => Number(route, "device") == profileDevice).Take(2).ToArray();
+                if (routes.Length == 1)
+                {
+                    string? description = Value(routes[0], "description");
+                    string? label = string.IsNullOrWhiteSpace(description) ? Value(routes[0], "name") : description;
+                    if (!string.IsNullOrWhiteSpace(label)) detail.Add(Text("Linux.ActivePort", label));
+                }
+            }
             if (rate <= 0) detail.Add(Text("Linux.UnknownRate"));
             bool available = Value(info, "state") != "error";
             if (!available) detail.Add(Text("Linux.NodeError"));
@@ -144,9 +159,27 @@ internal sealed class PipeWireSnapshot
         Filters.Any(n => n.IsInput && n.Target == target && n.Token == token)
         && Filters.Any(n => !n.IsInput && n.Target == target && n.Token == token);
 
-    internal bool HasLink(string target, string token) =>
-        NodeIds.TryGetValue(target, out int id)
-        && Filters.Any(n => !n.IsInput && n.Target == target && n.Token == token && Links.Contains((n.Id, id)));
+    internal string? LinkState(string target, string token)
+    {
+        if (!NodeIds.TryGetValue(target, out int id)) return null;
+        string? state = null;
+        foreach (var filter in Filters)
+        {
+            if (filter.IsInput || filter.Target != target || filter.Token != token ||
+                !links.TryGetValue((filter.Id, id), out var link)) continue;
+            if (link == "active") return link;
+            state = link;
+        }
+        return state;
+    }
+
+    private static IEnumerable<JsonElement> OutputRoutes(JsonElement info) =>
+        Array(Get(Get(info, "params"), "Route")).Where(route =>
+            Number(route, "device") >= 0 && Value(route, "direction") is "Output" or "output" or "1");
+
+    internal static string RouteSignature(JsonElement info) =>
+        string.Join('\0', OutputRoutes(info).Select(route => string.Join('\0', Value(route, "device"),
+            Value(route, "index"), Value(route, "name"), Value(route, "description"))).Order(StringComparer.Ordinal));
 
     private static int ChannelMask(string[] positions)
     {

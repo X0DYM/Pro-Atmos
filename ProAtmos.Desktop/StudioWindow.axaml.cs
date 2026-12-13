@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
@@ -41,11 +42,14 @@ internal sealed partial class StudioWindow : Window
     private EffectStatus? status;
     private string? comparisonOutput;
     private ComparisonMode comparison;
+    private ComparisonMode CurrentComparison => output?.Id == comparisonOutput ? comparison : ComparisonMode.None;
     private string? preferred;
     private Guid? installerOutput;
     private int refreshVersion;
     private int statusVersion;
     private int revision;
+    private Avalonia.Input.IPointer? gesturePointer;
+    private bool editingGesture;
     private bool ready;
     private bool rendering;
     private bool busy;
@@ -64,11 +68,11 @@ internal sealed partial class StudioWindow : Window
 
     private DirectEffectSettings AudioSettings(DirectEffectSettings settings) => IsHeadphoneRoute
         ? settings
-        : settings with { HeadphoneCorrection = null, HeadphoneBassDb = 0 };
+        : settings with { Spatial = false, Crossfeed = false, HeadphoneCorrection = null, HeadphoneBassDb = 0 };
 
-    public StudioWindow() : this(CreatePlatform(), null, preferences => preferences.Save()) { }
+    public StudioWindow() : this(CreatePlatform(), null, preferences => preferences.Save(), VariantStore.DefaultPath) { }
 
-    internal StudioWindow(IAudioPlatform platform, Preferences? initial, Action<Preferences> save)
+    internal StudioWindow(IAudioPlatform platform, Preferences? initial, Action<Preferences> save, string? variantsPath = null)
     {
         this.platform = platform;
         persist = save;
@@ -85,7 +89,9 @@ internal sealed partial class StudioWindow : Window
         speakers = saved.SpeakerOutputs ?? [];
         drafts = (saved.DraftOutputs ?? []).ToHashSet(StringComparer.Ordinal);
         preferred = saved.Output;
+        SetupVariants(variantsPath);
         SetupEditor();
+        SetupHome();
         ProcessButton.Click += async (_, _) => await ChangeProcessingAsync(disable: status?.Applied is not null);
         ApplyButton.Click += async (_, _) => await ChangeProcessingAsync(disable: false);
         SetupButton.Click += async (_, _) => await ConfigureOutputAsync();
@@ -122,6 +128,18 @@ internal sealed partial class StudioWindow : Window
             platform.Dispose();
             lifetime.Dispose();
         };
+        AddHandler(PointerPressedEvent, (_, e) =>
+        {
+            if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            {
+                gesturePointer = e.Pointer;
+                editingGesture = false;
+            }
+        }, RoutingStrategies.Tunnel);
+        AddHandler(PointerReleasedEvent, (_, e) =>
+        {
+            if (e.Pointer == gesturePointer) { gesturePointer = null; editingGesture = false; }
+        }, RoutingStrategies.Bubble, handledEventsToo: true);
         KeyDown += StudioKeyDown;
         PaintEditor();
         PaintState();
@@ -222,6 +240,17 @@ internal sealed partial class StudioWindow : Window
     {
         var old = output;
         bool switched = old?.Id != next?.Id;
+        bool routeChanged = next?.IsAvailable != true || old?.SampleRate != next.SampleRate ||
+            old?.Channels != next.Channels || old?.ChannelMask != next.ChannelMask;
+        if (!switched && routeChanged)
+        {
+            StopSpectrum();
+            if (old is not null && pendingEdits.Remove(old.Id))
+            {
+                settling.Stop();
+                SaveChangedPreferences();
+            }
+        }
         if (switched)
         {
             if (settling.IsEnabled || old is not null && pendingEdits.Contains(old.Id))
@@ -241,6 +270,14 @@ internal sealed partial class StudioWindow : Window
             StopSpectrum();
         }
         output = next;
+        if (next is not null && !profiles.ContainsKey(next.Id))
+        {
+            profiles[next.Id] = saved.DeviceProfiles?.GetValueOrDefault(next.Id) is { } legacy ?
+                new(legacy.Mode is RenderMode.Game or RenderMode.MusicSpeakers, legacy.GainDb,
+                    legacy.BassDb, legacy.MidDb, legacy.TrebleDb, legacy.Mode == RenderMode.MusicCrossfeed) :
+                new(Spatial: false);
+        }
+        if (next is not null) LoadOutputVariants(next);
         if (persistSelection)
         {
             installerOutput = null;
@@ -249,18 +286,12 @@ internal sealed partial class StudioWindow : Window
             preferencesDirty = true;
             SaveChangedPreferences();
         }
-        if (next is not null && !profiles.ContainsKey(next.Id))
-        {
-            profiles[next.Id] = saved.DeviceProfiles?.GetValueOrDefault(next.Id) is { } legacy ?
-                new(legacy.Mode is RenderMode.Game or RenderMode.MusicSpeakers, legacy.GainDb,
-                    legacy.BassDb, legacy.MidDb, legacy.TrebleDb, legacy.Mode == RenderMode.MusicCrossfeed) :
-                new(Spatial: false);
-        }
         int generation = ++statusVersion;
         ToolTip.SetTip(Outputs, next?.Name);
-        if (switched || next?.IsAvailable != true) PaintEditor();
+        if (switched || next?.IsAvailable != true || old != next) PaintEditor();
         PaintState();
-        if ((switched || next?.IsAvailable != true) && comparisonOutput is not null) await EndComparisonAsync();
+        if ((switched || routeChanged) && comparisonOutput is not null)
+            await EndComparisonAsync();
         if (next?.IsAvailable != true)
         {
             status = null;
@@ -272,15 +303,28 @@ internal sealed partial class StudioWindow : Window
             var observed = await platform.GetStatusAsync(next.Id, lifetime.Token);
             if (generation != statusVersion || closing || output?.Id != next.Id) return;
             status = observed;
+            if (!observed.Available || observed.Applied is null) pendingEdits.Remove(next.Id);
             bool appliedChanged = observed.Applied is { } applied && !drafts.Contains(next.Id) &&
                 !SameSettings(AudioSettings(profiles[next.Id]), applied);
+            if (appliedChanged && IsHeadphoneRoute && !switched &&
+                (old?.Channels != next.Channels || old?.ChannelMask != next.ChannelMask || old?.IsAvailable != true) &&
+                profiles[next.Id] is { } stored && (stored.HasHeadphoneTuning || stored.Spatial || stored.Crossfeed) &&
+                observed.Applied is { Spatial: false, Crossfeed: false, HasHeadphoneTuning: false })
+            {
+                appliedChanged = false;
+                drafts.Add(next.Id);
+                preferencesDirty = true;
+            }
             if (appliedChanged)
                 profiles[next.Id] = IsHeadphoneRoute ? observed.Applied! : observed.Applied! with
                 {
-                    HeadphoneCorrection = null,
+                    Spatial = profiles[next.Id].Spatial,
+                    Crossfeed = profiles[next.Id].Crossfeed,
+                    HeadphoneCorrection = profiles[next.Id].HeadphoneCorrection,
                     HeadphoneBassDb = profiles[next.Id].HeadphoneBassDb
                 };
-            if (appliedChanged || old != next) PaintEditor();
+            if (appliedChanged) ObserveVariantAudio(next.Id);
+            if (appliedChanged) PaintEditor();
             PaintState();
             UpdateSpectrum();
         }
@@ -288,6 +332,7 @@ internal sealed partial class StudioWindow : Window
         catch (Exception error)
         {
             if (generation != statusVersion || closing) return;
+            pendingEdits.Remove(next.Id);
             status = new(false, null, error.Message);
             PaintState();
         }
@@ -339,13 +384,14 @@ internal sealed partial class StudioWindow : Window
             operations.Release();
             disabling = null;
             FinishOperation();
-            if (pendingEdits.Contains(device.Id) && status?.Applied is not null && !closing) Schedule();
         }
     }
 
     private void FinishOperation()
     {
         busy = false;
+        if (!closing && output is { IsAvailable: true } target && pendingEdits.Contains(target.Id) &&
+            status is { Available: true, Applied: not null }) Schedule();
         PaintState();
         if (refreshPending && !closing)
         {
@@ -379,10 +425,6 @@ internal sealed partial class StudioWindow : Window
 #endif
     }
 
-    private async void CompareNormal(object? sender, RoutedEventArgs args) => await CompareAsync(ComparisonMode.None);
-    private async void CompareRoom(object? sender, RoutedEventArgs args) => await CompareAsync(ComparisonMode.WithoutRoom);
-    private async void ComparePhones(object? sender, RoutedEventArgs args) => await CompareAsync(ComparisonMode.WithoutHeadphones);
-
     private async Task CompareAsync(ComparisonMode mode)
     {
         if (busy || output is not { } target || platform is not IAudioComparison preview || closing) return;
@@ -391,10 +433,17 @@ internal sealed partial class StudioWindow : Window
         await operations.WaitAsync();
         try
         {
-            await preview.CompareAsync(target.Id, mode, lifetime.Token);
-            comparison = mode;
-            comparisonOutput = mode == ComparisonMode.None ? null : target.Id;
+            if (comparisonOutput is not null)
+                await RestoreComparisonCoreAsync();
+            if (mode != ComparisonMode.None)
+            {
+                if (output?.Id != target.Id || closing) return;
+                await preview.CompareAsync(target.Id, mode, lifetime.Token);
+                comparison = mode;
+                comparisonOutput = target.Id;
+            }
             notice = null;
+            PaintEditor();
         }
         catch (Exception error) { notice = error.Message; }
         finally { operations.Release(); FinishOperation(); }
@@ -406,6 +455,7 @@ internal sealed partial class StudioWindow : Window
         await preview.CompareAsync(id, ComparisonMode.None);
         comparisonOutput = null;
         comparison = ComparisonMode.None;
+        if (!closing) PaintEditor();
     }
 
     private async Task EndComparisonAsync()
@@ -413,16 +463,18 @@ internal sealed partial class StudioWindow : Window
         await operations.WaitAsync();
         try { await RestoreComparisonCoreAsync(); }
         catch (Exception error) { notice = Text("Studio.ComparisonError", error.Message); }
-        finally { operations.Release(); }
+        finally { operations.Release(); if (!closing) PaintState(); }
     }
 
     private void SaveChangedPreferences()
     {
+        FlushVariants();
         if (!preferencesDirty || !prefsWritable) return;
         try
         {
             saved = saved with { Output = preferred, EffectProfiles = profiles, HeadphoneProfiles = headphones,
-                SpeakerOutputs = speakers, DraftOutputs = drafts.Count == 0 ? null : drafts.ToArray() };
+                SpeakerOutputs = speakers, DraftOutputs = drafts.Count == 0 ? null : drafts.ToArray(),
+                UnsyncedVariants = unsyncedVariants.Count == 0 ? null : unsyncedVariants.ToArray() };
             persist(saved);
             preferencesDirty = false;
             persistenceError = null;
@@ -445,6 +497,7 @@ internal sealed partial class StudioWindow : Window
         settling.Stop();
         hotplug.Stop();
         closing = true;
+        await variantOperation;
         await EndComparisonAsync();
         if (output is { IsAvailable: true } device && status?.Applied is not null && pendingEdits.Contains(device.Id))
             await ChangeProcessingAsync(disable: false, finalWrite: true);
@@ -502,15 +555,19 @@ internal sealed partial class StudioWindow : Window
         bool connected = output?.IsAvailable == true;
         bool active = status?.Applied is not null;
         bool changed = output is not null && drafts.Contains(output.Id);
-        ProcessButton.Content = Text(active ? "Studio.DisableProcessing" : "Studio.EnableProcessing");
+        AutomationProperties.SetName(ProcessButton, Text(active ? "Studio.DisableProcessing" : "Studio.EnableProcessing"));
+        ProcessTrack.Background = active ? ActiveBrush : InactiveBrush;
+        ProcessKnob.HorizontalAlignment = active ? Avalonia.Layout.HorizontalAlignment.Right : Avalonia.Layout.HorizontalAlignment.Left;
         ProcessButton.IsEnabled = connected && status?.Available == true && !busy;
-        Outputs.IsEnabled = !busy;
+        Workspace.IsEnabled = !switchingVariant;
+        Outputs.IsEnabled = !busy && !switchingVariant;
+        Destination.IsEnabled = output is not null && !switchingVariant;
         ImportAction.IsEnabled = output is not null && !busy;
         ExportAction.IsEnabled = output is not null;
-        ApplyButton.IsVisible = active && changed;
+        ApplyButton.IsVisible = active && changed && !busy && !pendingEdits.Contains(output!.Id);
         ApplyButton.IsEnabled = ProcessButton.IsEnabled;
 #if WINDOWS
-        SetupButton.IsVisible = connected && status is { Available: false };
+        SetupButton.IsVisible = connected && status is { Available: false, Connection: EffectConnection.Disconnected };
 #else
         SetupButton.IsVisible = false;
 #endif
@@ -520,9 +577,13 @@ internal sealed partial class StudioWindow : Window
             !connected ? Text("Studio.OutputDisconnected") :
             busy ? Text("Studio.PleaseWait") : status is null ? Text("Studio.CheckingOutput") :
             !status.Available ? status.Detail :
-            comparison == ComparisonMode.WithoutRoom ? Text("Studio.DryRoom") :
-            comparison == ComparisonMode.WithoutHeadphones ? Text("Studio.DryHeadphones") :
-            active && changed ? Text("Studio.Unapplied") : active ? Text("Studio.ProcessingOn") :
+            CurrentComparison == ComparisonMode.WithoutRoom ? Text("Studio.DryRoom") :
+            CurrentComparison == ComparisonMode.WithoutHeadphones ? Text("Home.DryProfile") :
+            CurrentComparison == ComparisonMode.WithoutCrossfeed ? Text("Home.DryFeed") :
+            active && changed ? Text("Studio.Unapplied") :
+            active && status.Connection == EffectConnection.Pending ? status.Detail :
+            active && status.Connection != EffectConnection.Configured ? Text("Home.Unverified") :
+            active ? Text("Home.Verified") :
             changed ? Text("Studio.DraftSaved") : Text("Studio.ProcessingOff");
         StatusLine.Text = persistenceError is { } problem ? Text(problem.Key, problem.Detail) :
             notice ?? selectionNotice ?? state;
@@ -536,14 +597,14 @@ internal sealed partial class StudioWindow : Window
             RouteDetails.Text = string.Join(" · ", new[] {
                 includeFormat && output.SampleRate > 0 ? Text("Studio.SampleRate", output.SampleRate) : null,
                 includeFormat && output.Channels > 0 ? Text("Studio.ChannelCount", output.Channels) : null,
-                output.Detail, connected && status is { Available: true, Applied: not null } ? status.Detail : null
+                output.Detail
             }.Where(value => !string.IsNullOrWhiteSpace(value)));
         }
-        CompareDryRoom.IsEnabled = status?.Applied?.Spatial == true;
-        CompareDryPhones.IsEnabled = status?.Applied?.HasHeadphoneTuning == true;
-        CompareOriginal.IsEnabled = comparison != ComparisonMode.None;
-        CompareButton.IsEnabled = platform is IAudioComparison && !busy && active && !changed &&
-            (CompareDryRoom.IsEnabled || CompareDryPhones.IsEnabled || CompareOriginal.IsEnabled);
-        CompareButton.IsVisible = platform is IAudioComparison;
+        if (active && !changed && !busy && output is not null && Effects.GainDb > 0 && comparison == ComparisonMode.None &&
+            status?.Connection == EffectConnection.Configured && persistenceError is null && notice is null && selectionNotice is null)
+            StatusLine.Text = Text("Home.VolumeWarning");
+        if (!Equals(ToolTip.GetTip(StatusLine), StatusLine.Text)) ToolTip.SetTip(StatusLine, StatusLine.Text);
+        PaintComparison(connected && active && !changed);
+        PaintVariants();
     }
 }

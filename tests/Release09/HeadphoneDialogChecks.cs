@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Polyline = Avalonia.Controls.Shapes.Polyline;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -20,10 +21,12 @@ internal static class HeadphoneDialogChecks
             CheckVariantSelection(owner);
             CheckApproximation(owner);
             CheckExistingCorrection(owner);
+            CheckInactiveCorrection(owner);
+            CheckUnavailableApproximation(owner);
             CheckCompactLocalized(owner, args);
         }
         finally { owner.Close(); }
-        Console.WriteLine("PASS headphone variant selection, explicit 4/4 approximation, A/B save and legacy strength.");
+        Console.WriteLine("PASS headphone variant selection, approximation, inactive EQ, preview, A/B, save and legacy strength.");
     }
 
     private static void CheckVariantSelection(Window owner)
@@ -99,6 +102,74 @@ internal static class HeadphoneDialogChecks
         Wait(() => result.IsCompleted);
     }
 
+    private static void CheckInactiveCorrection(Window owner)
+    {
+        var correction = HeadphonePresets.OfflinePresets()[4] with { StrengthPercent = 30 };
+        var profile = MakeProfile(HeadphonePads.Stock, correction);
+        var calls = new List<(HeadphoneCorrection? Correction, double Bass, bool? Before)>();
+        Task Listen(HeadphoneCorrection? next, double bass, bool? before)
+        {
+            calls.Add((next, bass, before));
+            return Task.CompletedTask;
+        }
+
+        var result = HeadphoneDialog.EditAsync(owner, profile, 96000, 2, Listen);
+        var dialog = OpenDialog(owner);
+        var preview = Get<Canvas>(dialog, "Preview");
+        var use = Get<CheckBox>(dialog, "UsePreset");
+        dialog.UpdateLayout();
+        Require(preview.Children.OfType<Polyline>().Count() == 3, "Measured model shows source, estimate and correction.");
+        use.IsChecked = false;
+        dialog.UpdateLayout();
+        var bassCurve = preview.Children.OfType<Polyline>().ToArray();
+        Require(bassCurve.Length == 1 && bassCurve[0].Points[0].Y < bassCurve[0].Points[^1].Y &&
+            !Get<Button>(dialog, "MeasurementSource").IsVisible, "With correction off, the curve shows only the active bass shelf.");
+        Click(dialog, "ListenAfter");
+        Require(calls.Single() is (null, 2, false), "The audition must match the bass-only graph.");
+        Click(dialog, "Save");
+        Wait(() => result.IsCompleted);
+        Require(result.Result is { BassDb: 2, Profile.Correction: null, Profile.RememberedCorrection.StrengthPercent: 30 },
+            "The disabled correction keeps its preset and strength without applying it.");
+
+        result = HeadphoneDialog.EditAsync(owner, result.Result!.Profile, 96000, 2, Listen);
+        dialog = OpenDialog(owner);
+        use = Get<CheckBox>(dialog, "UsePreset");
+        var strength = Get<Slider>(dialog, "Strength");
+        Require(use.IsChecked == false && strength.Value == 30, "Reopening keeps the stored preset off.");
+        use.IsChecked = true;
+        strength.Value = 0;
+        Get<Slider>(dialog, "Bass").Value = 0;
+        Require(!Get<Button>(dialog, "ListenBefore").IsEnabled && !Get<Button>(dialog, "ListenAfter").IsEnabled &&
+            !Get<Canvas>(dialog, "Preview").IsVisible, "With neither bass nor active correction, the two sides are identical.");
+        Click(dialog, "Save");
+        Wait(() => result.IsCompleted);
+        Require(result.Result is { BassDb: 0, Profile.Correction.StrengthPercent: 0, Profile.RememberedCorrection: null },
+            "An explicit zero remains adjustable, distinct from an unchecked preset.");
+    }
+
+    private static void CheckUnavailableApproximation(Window owner)
+    {
+        var profile = MakeProfile(HeadphonePads.Unknown, null);
+        var result = HeadphoneDialog.EditAsync(owner, profile, 96000, 0, null);
+        var dialog = OpenDialog(owner);
+        Get<CheckBox>(dialog, "TrySimilar").IsChecked = true;
+        Get<ComboBox>(dialog, "Presets").SelectedIndex = 0;
+        Require(Get<Button>(dialog, "Save").IsEnabled && Get<CheckBox>(dialog, "UsePreset").IsChecked == false &&
+            !Get<CheckBox>(dialog, "UsePreset").IsEnabled, "An unavailable comparison still allows storing an inactive model.");
+        Click(dialog, "Save");
+        Wait(() => result.IsCompleted);
+        Require(result.Result?.Profile is { Correction: null, RememberedCorrection: { ApproximateMatch: true, StrengthPercent: 25 } },
+            "Unverified approximation must remain disabled.");
+        result = HeadphoneDialog.EditAsync(owner, result.Result!.Profile, 96000, 0, (_, _, _) => Task.CompletedTask);
+        dialog = OpenDialog(owner);
+        var use = Get<CheckBox>(dialog, "UsePreset");
+        Require(use.IsChecked == false && use.IsEnabled, "Reopening on a connected output does not silently enable approximation.");
+        use.IsChecked = true;
+        Require(!Get<Button>(dialog, "Save").IsEnabled, "A remembered approximate preset still needs a fresh A/B.");
+        Click(dialog, "Cancel");
+        Wait(() => result.IsCompleted);
+    }
+
     private static void CheckCompactLocalized(Window owner, string[] args)
     {
         string originalLanguage = UiLanguage.Language;
@@ -116,6 +187,23 @@ internal static class HeadphoneDialogChecks
                 var before = Get<Button>(dialog, "ListenBefore");
                 var after = Get<Button>(dialog, "ListenAfter");
                 var save = Get<Button>(dialog, "Save");
+                var left = Get<ComboBox>(dialog, "LeftPosition");
+                var right = Get<ComboBox>(dialog, "RightPosition");
+                foreach (var box in new[] { left, right })
+                {
+                    var text = new TextBlock { FontFamily = box.FontFamily, FontSize = box.FontSize };
+                    foreach (var label in box.Items.Cast<string>())
+                    {
+                        text.Text = label;
+                        text.Measure(Size.Infinity);
+                        Require(box.Bounds.Width >= text.DesiredSize.Width + 48,
+                            $"The complete {language} label '{label}' must fit the earcup selector.");
+                    }
+                    var p = box.TranslatePoint(default, dialog);
+                    var start = before.TranslatePoint(default, dialog);
+                    Require(p.HasValue && start.HasValue && p.Value.Y + box.Bounds.Height <= start.Value.Y,
+                        "Earcup selectors stay above the pinned comparison row at minimum size.");
+                }
                 Require(dialog.Title == UiLanguage.Text("Phones.Title") &&
                     Equals(before.Content, UiLanguage.Text("Phones.Before")) &&
                     Equals(after.Content, UiLanguage.Text("Phones.After")) &&
@@ -132,6 +220,11 @@ internal static class HeadphoneDialogChecks
                     using var bitmap = dialog.CaptureRenderedFrame() ?? throw new InvalidOperationException("No headphone dialog rendered.");
                     Directory.CreateDirectory(args[0]);
                     bitmap.Save(Path.Combine(args[0], $"headphones-compact-{language}.png"), new PngBitmapEncoderOptions());
+                    dialog.Width = 940;
+                    dialog.Height = 660;
+                    dialog.UpdateLayout();
+                    using var expanded = dialog.CaptureRenderedFrame() ?? throw new InvalidOperationException("No headphone dialog rendered.");
+                    expanded.Save(Path.Combine(args[0], $"headphones-default-{language}.png"), new PngBitmapEncoderOptions());
                 }
                 Click(dialog, "Cancel");
                 Wait(() => result.IsCompleted);

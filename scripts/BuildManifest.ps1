@@ -52,8 +52,23 @@ function Get-BuildSources([string]$Root) {
 
 function Get-PayloadHashes([string]$Directory) {
     $manifestPath = Join-Path $Directory 'BUILD.txt'
-    $files = Get-ChildItem -LiteralPath $Directory -File -Recurse -Force | Where-Object FullName -ne $manifestPath
+    $files = Get-ChildItem -LiteralPath $Directory -File -Recurse -Force | Where-Object FullName -cne $manifestPath
     Get-HashRecords $Directory $files
+}
+
+function Assert-WindowsFileList([string[]]$Records, [bool]$SourceArchive) {
+    $paths = [IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'windows/win-x64.files'))
+    $missing = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($path in $paths) {
+        if ($SourceArchive -and $path -cmatch '^ProAtmos(\.(Core|Desktop))?\.pdb$') { continue }
+        if (!$missing.Add($path)) { throw "Duplicate Windows package entry: $path" }
+    }
+    foreach ($record in $Records) {
+        if ($record -cnotmatch '^[A-F0-9]{64}  (.+)$') { throw 'Malformed Windows package record.' }
+        $path = $Matches[1]
+        if (!$missing.Remove($path)) { throw "Unexpected Windows package file: $path" }
+    }
+    if ($missing.Count) { throw "Missing Windows package files: $($missing -join ', ')" }
 }
 
 function Assert-Payload([string]$Directory, [string[]]$Manifest) {
@@ -61,6 +76,7 @@ function Assert-Payload([string]$Directory, [string[]]$Manifest) {
     if ($header -lt 0 -or $header + 1 -ge $Manifest.Length) { throw 'The package has no payload manifest.' }
     $expected = $Manifest[($header + 1)..($Manifest.Length - 1)]
     $actual = @(Get-PayloadHashes $Directory)
+    Assert-WindowsFileList $actual ($Manifest -ccontains 'Git revision: unavailable (source archive)')
     if ($actual.Count -ne $expected.Count -or (Compare-Object $actual $expected -CaseSensitive)) {
         throw 'Package contents differ from the SHA-256 manifest. Publish again before building Setup.'
     }

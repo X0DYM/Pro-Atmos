@@ -32,30 +32,38 @@ public sealed class WindowsAudioPlatform : IAudioPlatform, IAudioComparison, IAu
         Task.Run(() =>
         {
             if (!PlaybackDevices.IsActive(outputId))
-                return new EffectStatus(false, null, Text("Windows.OutputUnavailable"));
+                return new EffectStatus(false, null, Text("Windows.OutputUnavailable")) { Connection = EffectConnection.Disconnected };
             if (DirectWindowsEffect.InstallDirectory() is not { } install)
-                return new EffectStatus(false, null, Text("Windows.InstallApo"));
-            var attachment = DirectEffectProbe.ReadAttachment(outputId);
-            if (attachment.DeviceGuid is not { } guid)
-                return new EffectStatus(false, null, Text("Windows.OutputUnavailable"));
-            if (attachment.EqualizerPostMixAttached is null)
-                return new EffectStatus(false, null, Text("Windows.OutputRegistrationUnreadable"));
-            if (attachment.EqualizerPostMixAttached is false)
-                return new EffectStatus(false, null, Text("Windows.AttachSystemEffect"));
-            if (attachment.EnhancementsDisabled == true)
-                return new EffectStatus(false, null, Text("Windows.EnableEnhancements"));
-
-            try
-            {
-                var applied = DirectWindowsEffect.ReadSettingsStrict(DirectWindowsEffect.ConfigDirectory(install), guid);
-                return new EffectStatus(true, applied,
-                    applied is null ? Text("Windows.ProcessingOff") : Text("Windows.SharedPathAttached"));
-            }
-            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or SecurityException)
-            {
-                return new EffectStatus(false, null, Text("Windows.ReadApoFailed", error.Message));
-            }
+                return new EffectStatus(false, null, Text("Windows.InstallApo")) { Connection = EffectConnection.Disconnected };
+            return ReadStatus(DirectEffectProbe.ReadAttachment(outputId),
+                guid => DirectWindowsEffect.ReadSettingsStrict(DirectWindowsEffect.ConfigDirectory(install), guid));
         }, cancellation);
+
+    internal static EffectStatus ReadStatus(DirectEffectAttachment attachment, Func<Guid, DirectEffectSettings?> read)
+    {
+        if (attachment.DeviceGuid is not { } guid)
+            return new(false, null, Text("Windows.OutputUnavailable"));
+        if (attachment.EqualizerPostMixAttached is null)
+            return new(false, null, Text("Windows.OutputRegistrationUnreadable"));
+        if (attachment.EqualizerPostMixAttached is false)
+            return new(false, null, Text("Windows.AttachSystemEffect")) { Connection = EffectConnection.Disconnected };
+        if (attachment.EnhancementsDisabled == true)
+            return new(false, null, Text("Windows.EnableEnhancements")) { Connection = EffectConnection.Disabled };
+
+        try
+        {
+            var applied = read(guid);
+            if (applied is null)
+                return new(true, null, Text("Windows.ProcessingOff")) { Connection = EffectConnection.Disabled };
+            if (attachment.EnhancementsDisabled is null)
+                return new(true, applied, Text("Windows.EnhancementsUnknown"));
+            return new(true, applied, Text("Windows.SharedPathAttached")) { Connection = EffectConnection.Configured };
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or SecurityException)
+        {
+            return new(false, null, Text("Windows.ReadApoFailed", error.Message)) { Connection = EffectConnection.Invalid };
+        }
+    }
 
     public Task ApplyAsync(string outputId, DirectEffectSettings? settings, CancellationToken cancellation = default) =>
         Task.Run(() =>
@@ -76,16 +84,18 @@ public sealed class WindowsAudioPlatform : IAudioPlatform, IAudioComparison, IAu
                 DirectWindowsEffect.RestorePreview(outputId);
                 return;
             }
-            if (mode is not (ComparisonMode.WithoutHeadphones or ComparisonMode.WithoutRoom))
+            if (mode is not (ComparisonMode.WithoutHeadphones or ComparisonMode.WithoutRoom or ComparisonMode.WithoutCrossfeed))
                 throw new ArgumentOutOfRangeException(nameof(mode), Text("Windows.UnknownComparison"));
             var settings = DirectWindowsEffect.ReadSettings(outputId) ??
                 throw new InvalidOperationException(Text("Windows.ApplyBeforeComparison"));
             if (mode == ComparisonMode.WithoutHeadphones && !settings.HasHeadphoneTuning ||
-                mode == ComparisonMode.WithoutRoom && !settings.Spatial)
+                mode == ComparisonMode.WithoutRoom && !settings.Spatial ||
+                mode == ComparisonMode.WithoutCrossfeed && !settings.Crossfeed)
                 throw new InvalidOperationException(Text("Windows.EffectInactive"));
             if (!DirectWindowsEffect.Apply(outputId, settings,
                 compareWithoutCorrection: mode == ComparisonMode.WithoutHeadphones,
-                compareWithoutRoom: mode == ComparisonMode.WithoutRoom, requireEnabled: true))
+                compareWithoutRoom: mode == ComparisonMode.WithoutRoom, requireEnabled: true,
+                compareWithoutCrossfeed: mode == ComparisonMode.WithoutCrossfeed))
                 throw new InvalidOperationException(Text("Windows.ProfileDisabledBeforeComparison"));
         }, cancellation);
 

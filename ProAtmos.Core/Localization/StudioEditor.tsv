@@ -32,12 +32,11 @@ Editor.Crossfeed	Crossfeed	Crossfeed	声道交馈
 Editor.Headphones	Headphones	Наушники	耳机
 Editor.Speakers	Speakers	Колонки	扬声器
 Editor.ResetTitle	Reset equalizer	Сброс эквалайзера	重置均衡器
-Editor.ResetPrompt	Restore the default bands and output gain?	Сбросить полосы и усиление выхода до исходных значений?	将频段和输出增益恢复为默认值？
 Editor.Reset	Reset	Сбросить	重置
 Editor.NumberedBand	{0} · {1} Hz	{0} · {1} Гц	{0} · {1} Hz
 Editor.Percent	{0}%	{0}%	{0}%
 Editor.ChooseHeadphones	Choose headphones…	Выбрать наушники…	选择耳机…
-Editor.CorrectedCurve	Headphone correction · gray shows the user EQ	С коррекцией наушников · серая линия — пользовательский EQ	含耳机校正 · 灰线为自定义均衡
+Editor.CorrectedCurve	Headphone tuning · gray shows the user EQ	Настройка наушников · серая линия показывает ручной EQ	含耳机校正 · 灰线为自定义均衡
 Editor.ResponseCurve	Frequency response	Амплитудно-частотная характеристика	频率响应
 Editor.UnknownRate	Output sample rate is unknown	Частота выхода неизвестна	输出采样率未知
 Editor.BandLimit	The selected channel has reached its band limit.	Достигнут предел полос для выбранного канала.	所选声道已达到频段数量上限。

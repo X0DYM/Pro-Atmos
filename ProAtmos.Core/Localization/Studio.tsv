@@ -2,7 +2,6 @@ Studio.Output	Playback output	Выход воспроизведения	播放�
 Studio.DisableProcessing	Turn processing off	Отключить обработку	关闭音频处理
 Studio.EnableProcessing	Turn processing on	Включить обработку	启用音频处理
 Studio.Menu	App menu	Меню программы	应用菜单
-Studio.OutputDiagnostics	Output details and diagnostics…	Сведения о выходе и диагностика…	输出详情与诊断…
 Studio.OpenPlayer	Open player…	Открыть плеер…	打开播放器…
 Studio.ImportProfile	Import profile…	Импортировать профиль…	导入配置…
 Studio.ExportProfile	Export profile…	Экспортировать профиль…	导出配置…
@@ -43,9 +42,6 @@ Studio.Destination	Equipment type	Тип акустики	设备类型
 Studio.ProfileTip	Open headphone profile	Открыть профиль наушников	打开耳机配置
 Studio.HeadphoneProfile	Headphone profile…	Профиль наушников…	耳机配置…
 Studio.Compare	Compare A/B	Сравнить A/B	A/B 对比
-Studio.CompareOriginal	With applied processing	С применённой обработкой	使用当前处理效果
-Studio.CompareDryRoom	Without virtual room	Без виртуальной комнаты	不使用虚拟房间
-Studio.CompareDryPhones	Without headphone correction	Без коррекции наушников	不使用耳机校正
 Studio.ConfigureAction	Set up processing…	Настроить обработку…	设置音频处理…
 Studio.Apply	Apply	Применить	应用
 Studio.DisconnectedSuffix	disconnected	отключён	已断开
@@ -70,10 +66,8 @@ Studio.OutputDisconnected	The output is disconnected. Its settings are saved for
 Studio.PleaseWait	Please wait…	Подождите…	请稍候…
 Studio.CheckingOutput	Checking output…	Проверка выхода…	正在检查输出…
 Studio.DryRoom	A/B comparison · without virtual room	Сравнение A/B · без виртуальной комнаты	A/B 对比 · 不使用虚拟房间
-Studio.DryHeadphones	A/B comparison · without headphone correction	Сравнение A/B · без коррекции наушников	A/B 对比 · 不使用耳机校正
 Studio.Unapplied	Unapplied changes	Есть неприменённые изменения	有未应用的更改
-Studio.ProcessingOn	Processing is on	Обработка включена	音频处理已启用
-Studio.DraftSaved	Processing is off · profile saved as a draft	Обработка выключена · профиль сохранён как черновик	音频处理已关闭 · 配置已保存为草稿
+Studio.DraftSaved	Processing off · settings not applied yet	Обработка выключена · настройки ещё не применены	处理已关闭 · 设置尚未应用
 Studio.ProcessingOff	Processing is off	Обработка выключена	音频处理已关闭
 Studio.SampleRate	{0:N0} Hz	{0:N0} Гц	{0:N0} Hz
 Studio.ChannelCount	{0} ch.	{0} кан.	{0} 声道

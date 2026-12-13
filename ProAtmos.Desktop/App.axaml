@@ -1,11 +1,30 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="ProAtmos.Desktop.App" RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <StreamGeometry x:Key="BrandMark">M11,1 H13 V10 A5,5 0 0 0 23,10 V1 H25 V10 A7,7 0 0 1 19,17 V26 H17 V17 A7,7 0 0 1 11,10 Z M7,6 L8.6,7.3 Q5,11 8.6,15 L7,16.3 Q2,11 7,6 Z M3,3 L4.5,4.4 Q-1,11 4.5,18 L3,19.5 Q-4,11 3,3 Z M29,6 L27.4,7.3 Q31,11 27.4,15 L29,16.3 Q34,11 29,6 Z M33,3 L31.5,4.4 Q37,11 31.5,18 L33,19.5 Q40,11 33,3 Z</StreamGeometry>
+    <Color x:Key="SystemAccentColor">#53E2CF</Color>
+    <Color x:Key="SystemAccentColorLight1">#53E2CF</Color>
+    <Color x:Key="SystemAccentColorLight2">#70EDDD</Color>
+    <Color x:Key="SystemAccentColorLight3">#A5F5EA</Color>
+    <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#53E2CF" />
+    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#53E2CF" />
+    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#72F0DD" />
+    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#071D25" />
+    <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#14273A" />
+    <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#20384C" />
+    <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#31495E" />
+    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#081523" />
+    <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#0E2031" />
+    <SolidColorBrush x:Key="Inlay" Color="#0D1D2D"/>
+    <SolidColorBrush x:Key="Mint" Color="#53E2CF"/>
+    <SolidColorBrush x:Key="Hairline" Color="#2C4256"/>
+  </Application.Resources>
   <Application.Styles>
     <FluentTheme />
     <Style Selector="Window">
-      <Setter Property="Background" Value="#17191B" />
-      <Setter Property="Foreground" Value="#F2F1EE" />
+      <Setter Property="Background" Value="#081523" />
+      <Setter Property="Foreground" Value="#EEF6FF" />
       <Setter Property="FontSize" Value="14" />
     </Style>
     <Style Selector="TextBlock.section">
@@ -13,7 +32,7 @@
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="TextBlock.label">
-      <Setter Property="Foreground" Value="#AEB3B6" />
+      <Setter Property="Foreground" Value="#A9BFD4" />
       <Setter Property="FontSize" Value="13" />
     </Style>
     <Style Selector="Button, ComboBox, NumericUpDown, TextBox">
@@ -27,9 +46,45 @@
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
     <Style Selector="Button.apply">
-      <Setter Property="Background" Value="#FFD182" />
-      <Setter Property="Foreground" Value="#242018" />
+      <Setter Property="Background" Value="#53E2CF" />
+      <Setter Property="Foreground" Value="#081523" />
       <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.flat, Button.tool, Button.nav">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="#D8E9FA" />
+    </Style>
+    <Style Selector="Button.nav">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="Padding" Value="4,7" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Foreground" Value="#A7BDD3" />
+      <Setter Property="BorderThickness" Value="0,0,0,3" />
+    </Style>
+    <Style Selector="Button.nav.chosen">
+      <Setter Property="BorderBrush" Value="{StaticResource Mint}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.pair">
+      <Setter Property="MinWidth" Value="80" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="Button.pair.chosen">
+      <Setter Property="Background" Value="{StaticResource Mint}" />
+      <Setter Property="Foreground" Value="#061925" />
+    </Style>
+    <Style Selector="ComboBox.flat">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Padding" Value="2,4,27,4" />
+    </Style>
+    <Style Selector="TextBlock.readout">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="Foreground" Value="{StaticResource Mint}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
   </Application.Styles>
 </Application>

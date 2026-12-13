@@ -1,23 +1,35 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="using:ProAtmos.Desktop" x:Class="ProAtmos.Desktop.StudioWindow"
-        Title="Pro-Atmos" Icon="/Assets/ProAtmos.ico" Width="1080" Height="715" MinWidth="780" MinHeight="570">
-  <Grid RowDefinitions="Auto,*,Auto">
-    <Border BorderBrush="#414549" BorderThickness="0,0,0,1" Padding="20,12">
-      <Grid x:Name="HeaderGrid" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
-        <TextBlock x:Name="StudioTitle" Text="Pro-Atmos" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0" />
-        <StackPanel x:Name="OutputSelector" Grid.Column="1" Spacing="3">
-          <TextBlock Classes="label" Text="{local:Localize Studio.Output}" />
-          <ComboBox x:Name="Outputs" HorizontalAlignment="Stretch" AutomationProperties.Name="{local:Localize Studio.Output}" />
+        Title="Pro-Atmos" Icon="/Assets/ProAtmos.ico" WindowStartupLocation="CenterScreen"
+        Width="1080" Height="715" MinWidth="780" MinHeight="570">
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+    <Border BorderBrush="{StaticResource Hairline}" BorderThickness="0,0,0,1" Padding="20,9">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,20,0" VerticalAlignment="Center">
+          <PathIcon Width="35" Height="30" Foreground="{StaticResource Mint}"
+                    Data="{StaticResource BrandMark}" />
+          <TextBlock x:Name="StudioTitle" Text="Pro-Atmos" FontSize="23" FontWeight="SemiBold" VerticalAlignment="Center" />
         </StackPanel>
-        <Button Grid.Column="2" x:Name="ProcessButton" Content="{local:Localize Studio.EnableProcessing}" VerticalAlignment="Bottom" Margin="5,0,0,0" />
-        <Button Grid.Column="3" x:Name="MenuButton" Classes="tool" VerticalAlignment="Bottom"
+        <Grid Grid.Column="1" RowDefinitions="Auto,Auto">
+          <ComboBox x:Name="Outputs" Classes="flat" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Stretch" AutomationProperties.Name="{local:Localize Studio.Output}" />
+          <TextBlock Grid.Row="1" x:Name="RouteDetails" Classes="label" Margin="3,0,0,0" TextTrimming="CharacterEllipsis" />
+        </Grid>
+        <ComboBox Grid.Column="2" x:Name="Destination" Classes="flat" Width="155" HorizontalAlignment="Stretch" VerticalAlignment="Center" AutomationProperties.Name="{local:Localize Studio.Destination}" />
+        <Button Grid.Column="3" x:Name="ProcessButton" Classes="flat" VerticalAlignment="Center" Padding="8,7">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="{local:Localize Home.Process}" FontSize="15" VerticalAlignment="Center" />
+            <Border x:Name="ProcessTrack" Width="42" Height="22" CornerRadius="11" Background="#3A5065">
+              <Border x:Name="ProcessKnob" Width="16" Height="16" CornerRadius="8" Background="White" Margin="3" HorizontalAlignment="Left" />
+            </Border>
+          </StackPanel>
+        </Button>
+        <Button Grid.Column="4" x:Name="MenuButton" Classes="tool" VerticalAlignment="Center"
                 AutomationProperties.Name="{local:Localize Studio.Menu}" ToolTip.Tip="{local:Localize Studio.Menu}">
             <Button.Flyout>
               <MenuFlyout>
                 <MenuItem x:Name="PresentationAction" Header="{local:Localize Presentation.Settings}" Click="ShowPresentationSettings" />
                 <Separator />
-                <MenuItem Header="{local:Localize Studio.OutputDiagnostics}" Click="ShowDiagnostics" />
                 <MenuItem Header="{local:Localize Studio.OpenPlayer}" Click="ShowMedia" />
                 <Separator />
                 <MenuItem x:Name="ImportAction" Header="{local:Localize Studio.ImportProfile}" Click="ImportProfile" />
@@ -26,24 +38,98 @@
                 <MenuItem Header="{local:Localize Studio.RefreshOutputs}" Click="RefreshOutputs" />
               </MenuFlyout>
             </Button.Flyout>
-            <PathIcon Width="19" Height="19" Data="M2,9 A1.5,1.5 0 1 1 2,12 A1.5,1.5 0 1 1 2,9 Z M9,9 A1.5,1.5 0 1 1 9,12 A1.5,1.5 0 1 1 9,9 Z M16,9 A1.5,1.5 0 1 1 16,12 A1.5,1.5 0 1 1 16,9 Z" />
+          <PathIcon Width="22" Height="22" Data="M10,1 H14 L15,4 L17,5 L20,4 L22,8 L20,10 V14 L22,16 L20,20 L17,19 L15,20 L14,23 H10 L9,20 L7,19 L4,20 L2,16 L4,14 V10 L2,8 L4,4 L7,5 L9,4 Z M11,3 L10.5,5.5 L7,7 L5,6.4 L4.3,7.8 L6,9.5 V14.5 L4.3,16.2 L5,17.6 L7,17 L10.5,18.5 L11,21 H13 L13.5,18.5 L17,17 L19,17.6 L19.7,16.2 L18,14.5 V9.5 L19.7,7.8 L19,6.4 L17,7 L13.5,5.5 L13,3 Z M12,7.8 A4.2,4.2 0 1 1 11.99,7.8 Z M12,9.6 A2.4,2.4 0 1 0 12.01,9.6 Z" />
         </Button>
       </Grid>
     </Border>
-    <Grid Grid.Row="1" x:Name="Workspace" ColumnDefinitions="*,245" RowDefinitions="Auto,*,Auto">
-      <StackPanel x:Name="NewProfileSlot" Grid.ColumnSpan="2" IsVisible="False" Margin="20,12,20,0" />
-      <Grid Grid.Row="1" x:Name="EqualizerSurface" RowDefinitions="Auto,*,Auto" Margin="20,16,16,14">
-        <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,10">
-          <TextBlock x:Name="EqualizerTitle" Classes="section" Text="{local:Localize Studio.Equalizer}" VerticalAlignment="Center" />
-          <CheckBox x:Name="SpectrumSwitch" Grid.Column="1" Content="{local:Localize Studio.Spectrum}" Margin="6,0,10,0" ToolTip.Tip="{local:Localize Studio.SpectrumHelp}" />
-          <ComboBox x:Name="ChannelBox" Grid.Column="2" AutomationProperties.Name="{local:Localize Studio.EqChannel}" MinWidth="130" />
+    <Border Grid.Row="1" BorderBrush="{StaticResource Hairline}" BorderThickness="0,0,0,1" Padding="20,0">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="24">
+        <Button x:Name="HomeTab" Classes="nav chosen" Content="{local:Localize Home.Sound}" />
+        <Button Grid.Column="1" x:Name="EqTab" Classes="nav"><TextBlock x:Name="EqualizerTitle" Text="{local:Localize Studio.Equalizer}" /></Button>
+        <Button Grid.Column="3" x:Name="CheckOutput" Classes="flat" Click="ShowDiagnostics" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <PathIcon Width="21" Height="17" Foreground="{StaticResource Mint}" Data="M0,11 H5 L8,4 L12,17 L16,0 L20,11 H26 V13 H19 L16,7 L12,24 L8,10 L6,13 H0 Z" />
+            <TextBlock Text="{local:Localize Home.Check}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+    <Border Grid.Row="2" Background="{StaticResource Inlay}" BorderBrush="{StaticResource Hairline}" BorderThickness="0,0,0,1" Padding="22,6">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="14">
+        <TextBlock Classes="label" VerticalAlignment="Center" Text="{local:Localize Home.Variant}" />
+        <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+          <StackPanel x:Name="VariantChoices" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" />
+        </ScrollViewer>
+        <TextBlock Grid.Column="2" x:Name="VariantState" Foreground="#F6C276" VerticalAlignment="Center" MaxWidth="166" TextTrimming="CharacterEllipsis" />
+        <Button Grid.Column="3" x:Name="SaveVariantButton" BorderBrush="{StaticResource Mint}" Foreground="{StaticResource Mint}" Padding="15,5" />
+      </Grid>
+    </Border>
+    <Grid Grid.Row="3" x:Name="Workspace">
+      <Grid x:Name="SoundPage" ColumnDefinitions="1.55*,*">
+        <Grid x:Name="Scene" RowDefinitions="Auto,*,Auto" Margin="24,16,24,17">
+          <StackPanel>
+            <ComboBox x:Name="RoomBox" Classes="flat" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Left" AutomationProperties.Name="{local:Localize Studio.SpatialProcessing}" />
+            <TextBlock x:Name="SceneHint" Classes="label" Margin="3,0,0,6" TextWrapping="Wrap" />
+          </StackPanel>
+          <local:RoomScene Grid.Row="1" x:Name="RoomView" />
+          <local:EqualizerGraph Grid.Row="1" x:Name="QuickGraph" />
+          <Grid Grid.Row="2" x:Name="QuickPanel" ColumnDefinitions="*,*,*" ColumnSpacing="20" Margin="0,6,0,0" />
+              <Grid Grid.Row="2" x:Name="DepthControls" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                <TextBlock Classes="label" Text="{local:Localize Studio.Depth}" />
+                <TextBlock x:Name="DepthValue" Classes="label" Grid.Column="1" />
+                <Slider x:Name="DepthSlider" Grid.Row="1" Grid.ColumnSpan="2" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="{local:Localize Studio.DepthA11y}" />
+              </Grid>
         </Grid>
-        <Border Grid.Row="1" BorderBrush="#414549" BorderThickness="1" Background="#111416">
-          <local:EqualizerGraph x:Name="Graph" />
+        <Border Grid.Column="1" BorderBrush="{StaticResource Hairline}" BorderThickness="1,0,0,0">
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="ProfileEditor" Margin="24,23" Spacing="16">
+              <StackPanel x:Name="ProfileSection" Spacing="4">
+                <TextBlock Classes="label" Text="{local:Localize Home.Profile}" />
+                <Button x:Name="ProfileButton" Classes="flat" Click="EditHeadphones" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0,4" ToolTip.Tip="{local:Localize Studio.ProfileTip}">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBlock x:Name="HeadphoneName" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <PathIcon Grid.Column="1" Width="12" Height="7" Data="M1,1 L8,8 L15,1 L16,2 L8,10 L0,2 Z"/>
+                  </Grid>
+                </Button>
+                <TextBlock x:Name="ProfileHint" Classes="label" TextWrapping="Wrap" />
+              </StackPanel>
+              <Grid x:Name="CorrectionRow" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{local:Localize Home.Strength}" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" x:Name="StrengthText" Classes="readout" />
+                <Slider Grid.Row="1" Grid.ColumnSpan="2" x:Name="Strength" Minimum="0" Maximum="100" TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True" AutomationProperties.Name="{local:Localize Home.Strength}" />
+              </Grid>
+              <Grid x:Name="BassRow" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{local:Localize Home.Bass}" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" x:Name="BassText" Classes="readout" />
+                <Slider Grid.Row="1" Grid.ColumnSpan="2" x:Name="DeepBass" Minimum="-6" Maximum="6" TickFrequency="0.5" SmallChange="0.5" IsSnapToTickEnabled="True" AutomationProperties.Name="{local:Localize Home.Bass}" />
+              </Grid>
+              <Border Height="1" Background="{StaticResource Hairline}" />
+              <Grid x:Name="OutputGainEditor" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                <TextBlock x:Name="OutputGainLabel" FontSize="16" Text="{local:Localize Studio.OutputGain}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                  <TextBox x:Name="GainValue" Width="59" TextAlignment="Right" AutomationProperties.Name="{local:Localize Studio.ExactGainA11y}" />
+                  <TextBlock VerticalAlignment="Center" Classes="label" Text="{local:Localize Studio.Decibels}" />
+                </StackPanel>
+                <Slider x:Name="OutputGain" Grid.Row="1" Grid.ColumnSpan="2" Minimum="-12" Maximum="12" TickFrequency="0.5" SmallChange="0.5" IsSnapToTickEnabled="True" AutomationProperties.Name="{local:Localize Studio.OutputGainA11y}" />
+                <Button Grid.Row="2" Grid.ColumnSpan="2" x:Name="LevelDetails" Padding="0,2" Classes="flat" HorizontalContentAlignment="Left" HorizontalAlignment="Stretch">
+                  <Button.Flyout><Flyout><TextBlock x:Name="LevelBreakdown" TextWrapping="Wrap" MaxWidth="310" /></Flyout></Button.Flyout>
+                  <TextBlock Classes="label" Text="{local:Localize Home.Shared}" TextWrapping="Wrap" />
+                </Button>
+              </Grid>
+            </StackPanel>
+          </ScrollViewer>
         </Border>
-        <Grid Grid.Row="2" x:Name="EqualizerFooter" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="0,10,0,0">
-          <TextBlock x:Name="PlotInfo" Classes="label" VerticalAlignment="Center" TextWrapping="Wrap" />
-          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" Margin="6,0,0,0">
+      </Grid>
+      <Grid x:Name="EqualizerSurface" IsVisible="False" RowDefinitions="Auto,*,Auto,Auto" Margin="20,9,20,13">
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="12" Margin="0,0,0,6">
+          <ComboBox x:Name="ChannelBox" AutomationProperties.Name="{local:Localize Studio.EqChannel}" MinWidth="145" />
+          <CheckBox x:Name="SpectrumSwitch" Grid.Column="1" Content="{local:Localize Studio.Spectrum}" ToolTip.Tip="{local:Localize Studio.SpectrumHelp}" />
+          <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4">
+            <Button x:Name="ZoomOut" Classes="tool" ToolTip.Tip="{local:Localize Graph.ZoomOut}" AutomationProperties.Name="{local:Localize Graph.ZoomOut}"><PathIcon Width="13" Height="2" Data="M0,0 H13 V2 H0 Z"/></Button>
+            <Button x:Name="ZoomReset" Classes="flat" MinWidth="63" HorizontalContentAlignment="Center" Content="100%" ToolTip.Tip="{local:Localize Graph.ResetZoom}" AutomationProperties.Name="{local:Localize Graph.ResetZoom}" />
+            <Button x:Name="ZoomIn" Classes="tool" ToolTip.Tip="{local:Localize Graph.ZoomIn}" AutomationProperties.Name="{local:Localize Graph.ZoomIn}"><PathIcon Width="13" Height="13" Data="M0,6 H6 V0 H8 V6 H14 V8 H8 V14 H6 V8 H0 Z"/></Button>
+          </StackPanel>
+          <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="4">
             <Button x:Name="UndoButton" Classes="tool" AutomationProperties.Name="{local:Localize Studio.Undo}" ToolTip.Tip="{local:Localize Studio.UndoTip}">
               <PathIcon Width="17" Height="17" Data="M8,3 L1,10 L8,17 L9.5,15.5 L5,11 H13 A5,5 0 0 1 13,21 H11 V23 H13 A7,7 0 0 0 13,9 H5 L9.5,4.5 Z" />
             </Button>
@@ -51,22 +137,15 @@
               <PathIcon Width="17" Height="17" Data="M3,2 H5 V6.2 A9,9 0 1 1 2.4,15 H4.5 A7,7 0 1 0 6.3,7 H10 V9 H3 Z" />
             </Button>
           </StackPanel>
-          <Grid Grid.Row="1" Grid.ColumnSpan="2" x:Name="OutputGainEditor" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto" Margin="0,12,0,0">
-            <TextBlock x:Name="OutputGainLabel" Text="{local:Localize Studio.OutputGain}" VerticalAlignment="Center" Margin="0,0,12,0" />
-            <Slider x:Name="OutputGain" Grid.Column="1" Minimum="-12" Maximum="12" TickFrequency="0.5" SmallChange="0.5" IsSnapToTickEnabled="True" AutomationProperties.Name="{local:Localize Studio.OutputGainA11y}" />
-            <StackPanel Grid.Column="2" x:Name="OutputGainEntry" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-              <TextBox x:Name="GainValue" Width="59" TextAlignment="Right" AutomationProperties.Name="{local:Localize Studio.ExactGainA11y}" />
-              <TextBlock VerticalAlignment="Center" Classes="label" Text="{local:Localize Studio.Decibels}" />
-            </StackPanel>
-          </Grid>
         </Grid>
-      </Grid>
-      <Border x:Name="Inspector" Grid.Column="1" Grid.RowSpan="3" Background="#202326" BorderBrush="#414549" BorderThickness="1,0,0,0">
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-          <StackPanel x:Name="InspectorSections" Margin="16" Spacing="7">
-           <Grid x:Name="BandEditor" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="7" ColumnDefinitions="*,*" ColumnSpacing="6">
-            <TextBlock x:Name="BandTitle" Classes="section" Text="{local:Localize Studio.Band}" />
-            <Grid x:Name="BandPicker" Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
+        <Border Grid.Row="1" BorderBrush="{StaticResource Hairline}" BorderThickness="1" Background="#091928">
+          <local:EqualizerGraph x:Name="Graph" />
+        </Border>
+        <TextBlock Grid.Row="2" x:Name="PlotInfo" Classes="label" Margin="0,5,0,8" TextWrapping="Wrap"/>
+        <Panel Grid.Row="3">
+           <Grid x:Name="BandEditor" RowDefinitions="Auto,Auto" RowSpacing="4" ColumnDefinitions="2.1*,1.6*,*,*,1.55*" ColumnSpacing="10">
+            <TextBlock x:Name="BandTitle" Classes="label" Text="{local:Localize Studio.Band}" />
+            <Grid x:Name="BandPicker" Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
               <ComboBox x:Name="BandBox" HorizontalAlignment="Stretch" AutomationProperties.Name="{local:Localize Studio.SelectedBand}" />
               <Button Grid.Column="1" Classes="tool" x:Name="AddButton" AutomationProperties.Name="{local:Localize Studio.AddBand}" ToolTip.Tip="{local:Localize Studio.AddBandTip}">
                 <PathIcon Width="19" Height="19" Data="M1,14 L6,14 C9,14 8,6 12,6 C14,6 15,8 16,10 L14,11 C13,9 13,8 12,8 C10,8 11,16 6,16 H1 Z M18,12 H20 V15 H23 V17 H20 V20 H18 V17 H15 V15 H18 Z" />
@@ -75,19 +154,19 @@
                 <PathIcon Width="15" Height="15" Data="M7,2 H15 L16,4 H20 V6 H2 V4 H6 Z M4,8 H18 L17,21 H5 Z M8,10 V18 H10 V10 Z M12,10 V18 H14 V10 Z" />
               </Button>
             </Grid>
-            <StackPanel x:Name="FilterField" Grid.Row="2" Grid.ColumnSpan="2" Spacing="3">
-              <TextBlock x:Name="FilterCaption" Classes="label" Text="{local:Localize Studio.FilterType}" IsVisible="False" />
+            <StackPanel x:Name="FilterField" Grid.RowSpan="2" Grid.Column="1" Spacing="3">
+              <TextBlock x:Name="FilterCaption" Classes="label" Text="{local:Localize Studio.FilterType}" />
               <ComboBox x:Name="FilterBox" AutomationProperties.Name="{local:Localize Studio.FilterType}" HorizontalAlignment="Stretch" />
             </StackPanel>
-            <StackPanel x:Name="FrequencyField" Grid.Row="3" Spacing="3">
+            <StackPanel x:Name="FrequencyField" Grid.RowSpan="2" Grid.Column="2" Spacing="3">
               <TextBlock Classes="label" Text="{local:Localize Studio.Frequency}" />
               <TextBox x:Name="FrequencyInput" AutomationProperties.Name="{local:Localize Studio.FrequencyA11y}" />
             </StackPanel>
-            <StackPanel x:Name="BandGainField" Grid.Row="3" Grid.Column="1" Spacing="3">
+            <StackPanel x:Name="BandGainField" Grid.RowSpan="2" Grid.Column="3" Spacing="3">
               <TextBlock Classes="label" Text="{local:Localize Studio.Gain}" />
               <TextBox x:Name="BandGainInput" AutomationProperties.Name="{local:Localize Studio.BandGainA11y}" />
             </StackPanel>
-            <StackPanel x:Name="QualityField" Grid.Row="4" Grid.ColumnSpan="2" Spacing="3">
+            <StackPanel x:Name="QualityField" Grid.RowSpan="2" Grid.Column="4" Spacing="3">
               <TextBlock Classes="label" Text="{local:Localize Studio.Quality}" />
               <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
                 <TextBox x:Name="QualityInput" AutomationProperties.Name="{local:Localize Studio.BandQuality}" />
@@ -95,48 +174,20 @@
               </Grid>
             </StackPanel>
            </Grid>
-            <Separator Margin="0,5" />
-            <Grid x:Name="RoomEditor" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*" RowSpacing="7" ColumnSpacing="12">
-              <TextBlock x:Name="RoomTitle" Classes="section" Text="{local:Localize Studio.Space}" VerticalAlignment="Center" />
-              <ComboBox Grid.Row="1" x:Name="RoomBox" HorizontalAlignment="Stretch" VerticalAlignment="Center" AutomationProperties.Name="{local:Localize Studio.SpatialProcessing}" />
-              <Grid Grid.Row="2" x:Name="DepthControls" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
-                <TextBlock Classes="label" Text="{local:Localize Studio.Depth}" />
-                <TextBlock x:Name="DepthValue" Classes="label" Grid.Column="1" />
-                <Slider x:Name="DepthSlider" Grid.Row="1" Grid.ColumnSpan="2" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="{local:Localize Studio.DepthA11y}" />
-              </Grid>
-            </Grid>
-            <Separator Margin="0,5" />
-            <Grid x:Name="ProfileEditor" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*" RowSpacing="7" ColumnSpacing="10">
-             <StackPanel x:Name="DestinationField" Spacing="5">
-              <TextBlock x:Name="DestinationCaption" Classes="label" Text="{local:Localize Studio.ConnectedDevice}" />
-              <ComboBox x:Name="Destination" HorizontalAlignment="Stretch" AutomationProperties.Name="{local:Localize Studio.Destination}" />
-             </StackPanel>
-            <Button Grid.Row="1" x:Name="ProfileButton" Click="EditHeadphones" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Bottom" ToolTip.Tip="{local:Localize Studio.ProfileTip}">
-              <TextBlock x:Name="HeadphoneName" Text="{local:Localize Studio.HeadphoneProfile}" TextTrimming="CharacterEllipsis" />
-            </Button>
-            <Button Grid.Row="2" x:Name="CompareButton" Content="{local:Localize Studio.Compare}" HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
-              <Button.Flyout>
-                <MenuFlyout>
-                  <MenuItem x:Name="CompareOriginal" Header="{local:Localize Studio.CompareOriginal}" Click="CompareNormal" />
-                  <MenuItem x:Name="CompareDryRoom" Header="{local:Localize Studio.CompareDryRoom}" Click="CompareRoom" />
-                  <MenuItem x:Name="CompareDryPhones" Header="{local:Localize Studio.CompareDryPhones}" Click="ComparePhones" />
-                </MenuFlyout>
-              </Button.Flyout>
-            </Button>
-            </Grid>
-          </StackPanel>
-        </ScrollViewer>
-      </Border>
-      <StackPanel x:Name="NewEditorSlot" Grid.Row="2" Grid.ColumnSpan="2" IsVisible="False" Margin="20,0,20,12" Spacing="10" />
+        </Panel>
+      </Grid>
     </Grid>
-    <Border Grid.Row="2" Background="#1E2123" BorderBrush="#414549" BorderThickness="0,1,0,0" Padding="20,9">
-      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
-        <StackPanel VerticalAlignment="Center">
-          <TextBlock x:Name="StatusLine" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-          <TextBlock x:Name="RouteDetails" Classes="label" TextWrapping="Wrap" />
-        </StackPanel>
+    <Border Grid.Row="4" Background="{StaticResource Inlay}" BorderBrush="{StaticResource Hairline}" BorderThickness="0,1,0,0" Padding="20,9">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+        <TextBlock x:Name="StatusLine" Classes="label" VerticalAlignment="Center" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite" />
         <Button Grid.Column="1" x:Name="SetupButton" Content="{local:Localize Studio.ConfigureAction}" IsVisible="False" VerticalAlignment="Center" />
-        <Button Grid.Column="2" x:Name="ApplyButton" Classes="apply" Content="{local:Localize Studio.Apply}" VerticalAlignment="Center" />
+        <Button Grid.Column="2" x:Name="ApplyButton" Classes="apply" Content="{local:Localize Studio.Apply}" IsVisible="False" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="3" x:Name="CompareBar" Orientation="Horizontal" Spacing="4">
+          <TextBlock x:Name="FixedTarget" VerticalAlignment="Center" Margin="4,0,9,0" TextWrapping="Wrap" />
+          <ComboBox x:Name="CompareTarget" Classes="flat" MaxWidth="254" VerticalAlignment="Center" AutomationProperties.Name="{local:Localize Studio.Compare}" />
+          <Button x:Name="CompareBefore" Classes="pair" Content="{local:Localize Phones.Before}" />
+          <Button x:Name="CompareAfter" Classes="pair" Content="{local:Localize Phones.After}" />
+        </StackPanel>
       </Grid>
     </Border>
   </Grid>

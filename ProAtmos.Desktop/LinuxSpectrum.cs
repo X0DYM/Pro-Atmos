@@ -32,6 +32,17 @@ internal sealed class LinuxSpectrum : IDisposable
         worker = Task.Run(() => CaptureAsync(outputId));
     }
 
+    internal bool? SignalPresent
+    {
+        get
+        {
+            lock (gate) return HasRecentSamples ? signal : null;
+        }
+    }
+
+    private bool HasRecentSamples => disposed == 0 && measuredAt != 0 &&
+        Stopwatch.GetElapsedTime(measuredAt) <= TimeSpan.FromMilliseconds(500);
+
     internal bool TryRead(out float[] bins, out int rate, out string status)
     {
         lock (gate)
@@ -39,11 +50,9 @@ internal sealed class LinuxSpectrum : IDisposable
             rate = CaptureRate;
             status = failureDetail is { } detail ? Text(stateKey, detail) : Text(stateKey);
             bins = [];
-            if (measuredAt == 0 || disposed != 0)
-                return false;
-            if (Stopwatch.GetElapsedTime(measuredAt) > TimeSpan.FromMilliseconds(500))
+            if (!HasRecentSamples)
             {
-                status = Text("Spectrum.AwaitingSamples");
+                if (measuredAt != 0 && disposed == 0) status = Text("Spectrum.AwaitingSamples");
                 return false;
             }
             if (!signal)

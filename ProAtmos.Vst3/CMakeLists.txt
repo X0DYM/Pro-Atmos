@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(ProAtmosVst3 VERSION 0.10.0 LANGUAGES CXX)
+project(ProAtmosVst3 VERSION 0.11.0 LANGUAGES CXX)
 
 include(CTest)
 set(CMAKE_CXX_STANDARD 20)

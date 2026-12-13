@@ -19,6 +19,11 @@ internal static class ComparisonChecks
     internal static async Task RunServiceAsync(LinuxAudioPlatform platform, string target)
     {
         RequireTestOutput(target);
+        await platform.ApplyAsync(target, new(Spatial: false, Crossfeed: true));
+        await platform.CompareAsync(target, ComparisonMode.WithoutCrossfeed);
+        await platform.CompareAsync(target, ComparisonMode.None);
+        if ((await platform.GetStatusAsync(target)).Applied?.Crossfeed != true)
+            throw new InvalidDataException("Crossfeed was not restored after preview.");
         await platform.ApplyAsync(target, new(HeadphoneCorrection: new("test", "1", -3,
             [new(EqBandType.Peak, 1400, 3, 1)])));
         var configHome = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
@@ -94,6 +99,20 @@ internal static class ComparisonChecks
             var persistent = LinuxAudioPlatform.ReplaceModule(null, Module(selected), target.Id, profiles)!;
             persistent = LinuxAudioPlatform.ReplaceModule(persistent, Module(adjacent), other.Id, profiles)!;
             string previous = persistent.ToJsonString();
+            var crossfeed = selected with { Settings = settings with { Spatial = false, Crossfeed = true } };
+            JsonArray CrossfeedNodes(ComparisonMode preview) =>
+                LinuxAudioPlatform.BuildComparisonGraph(persistent, profiles, crossfeed, preview, "preview-x", directory.FullName)
+                    ["context.modules"]!.AsArray().Single(n =>
+                        (string?)n?["args"]?["capture.props"]?["pro-atmos.profile"] == "preview-x")!["args"]!
+                    ["filter.graph"]!["nodes"]!.AsArray();
+            var wet = CrossfeedNodes(ComparisonMode.None);
+            var dry = CrossfeedNodes(ComparisonMode.WithoutCrossfeed);
+            double[] Gains(JsonArray nodes) => nodes.Where(n => (string?)n?["label"] == "linear")
+                .Select(n => (double)n!["control"]!["Mult"]!).Take(2).ToArray();
+            if (!wet.Any(n => (string?)n?["label"] == "delay") || dry.Any(n => (string?)n?["label"] == "delay") ||
+                dry.Count(n => (string?)n?["label"] == "bq_peaking") != 2 || Gains(dry).Length != 2 ||
+                !Gains(dry).SequenceEqual(Gains(wet)) || Math.Abs(20 * Math.Log10(Gains(dry)[0]) + 5.7) > 0.011)
+                throw new InvalidDataException("Crossfeed bypass must preserve EQ and -3 dB correction plus -2.7 dB trim.");
             foreach (var mode in new[] { ComparisonMode.WithoutHeadphones, ComparisonMode.WithoutRoom })
             {
                 var preview = LinuxAudioPlatform.BuildComparisonGraph(persistent, profiles, selected,

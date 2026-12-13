@@ -5,9 +5,14 @@ namespace ProAtmos.Core;
 public sealed record OutputDevice(string Id, string Name, int SampleRate, int Channels, int ChannelMask,
     bool IsDefault = false, bool IsAvailable = true, string? Detail = null, Guid? PersistentGuid = null);
 
-public sealed record EffectStatus(bool Available, DirectEffectSettings? Applied, string Detail);
+public enum EffectConnection { Unknown, Disconnected, Disabled, Configured, Pending, Invalid }
 
-public enum ComparisonMode { None, WithoutHeadphones, WithoutRoom, HeadphoneCandidate, WithoutHeadphoneCandidate }
+public sealed record EffectStatus(bool Available, DirectEffectSettings? Applied, string Detail)
+{
+    public EffectConnection Connection { get; init; }
+}
+
+public enum ComparisonMode { None, WithoutHeadphones, WithoutRoom, HeadphoneCandidate, WithoutHeadphoneCandidate, WithoutCrossfeed }
 
 public interface IAudioComparison
 {

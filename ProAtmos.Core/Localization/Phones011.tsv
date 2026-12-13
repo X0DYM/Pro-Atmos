@@ -1,0 +1,4 @@
+Phones.InactivePreset	The selected preset is inactive. Deep bass is independent.	Коррекция модели выключена. Глубокий бас регулируется отдельно.	型号校正已关闭。深低音可单独调节。
+Phones.StoreWithoutAudition	Save the model with correction off. Enable processing on the headphone output to compare this approximate preset.	Можно сохранить модель без коррекции. Чтобы сравнить близкий пресет, включите обработку на выходе наушников.	可先保存型号并关闭校正。请在耳机输出上启用处理后试听近似预设。
+Phones.NothingToCompare	Choose a correction or adjust deep bass to compare.	Для сравнения включите коррекцию или измените глубокий бас.	启用校正或调节深低音后即可对比。
+Phones.CompareOnOutput	Compare correction and bass on the selected output.	Сравните коррекцию и бас на выбранном выходе.	在所选输出上对比校正和低音效果。

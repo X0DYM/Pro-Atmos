@@ -28,7 +28,7 @@ public sealed partial class App : Application
                 OpenStudio(saved, show: false);
             else
             {
-                var starter = new PresentationDialog(new(Program.StartupLanguage, StudioLayout.Classic),
+                var starter = new PresentationDialog(new(Program.StartupLanguage),
                     preferences => OpenStudio(preferences, show: true));
                 desktop.MainWindow = starter;
                 Program.OnWelcomeCreated(starter);

@@ -25,11 +25,12 @@ if (args is ["--voicing-fixture", var path, var sink, var percent] &&
 if (args.Length is 4 or 5 && args[0] == "--fixture")
 {
     string mode = args.Length == 5 ? args[4] : "gain";
-    if (mode is not ("gain" or "room" or "crossfeed")) throw new ArgumentException("Unknown test mode.");
+    if (mode is not ("gain" or "room" or "crossfeed" or "crossfeed-bypass")) throw new ArgumentException("Unknown test mode.");
     var config = FilterChain.Build(new(args[2], args[2], 48000, 2, 3),
-        new(Spatial: mode == "room", Crossfeed: mode == "crossfeed",
+        new(Spatial: mode == "room", Crossfeed: mode is "crossfeed" or "crossfeed-bypass",
             GainDb: double.Parse(args[3], CultureInfo.InvariantCulture), UsePostProcessingGain: true),
-        "test-profile", Path.Combine(Path.GetDirectoryName(Path.GetFullPath(args[1]))!, "test-impulse"));
+        "test-profile", Path.Combine(Path.GetDirectoryName(Path.GetFullPath(args[1]))!, "test-impulse"),
+        preview: mode == "crossfeed-bypass" ? ComparisonMode.WithoutCrossfeed : ComparisonMode.None);
     File.WriteAllText(args[1], config);
     return;
 }
@@ -162,7 +163,25 @@ try
         return Task.FromResult("");
     }
     using var platform = new LinuxAudioPlatform(directory.FullName, Run);
+    Check((await platform.GetStatusAsync("usb-a")).Connection == EffectConnection.Disabled, "Absent filter not marked off");
     await platform.ApplyAsync("usb-a", new(Spatial: false, GainDb: -6));
+    Check((await platform.GetStatusAsync("usb-a")).Connection == EffectConnection.Pending, "Unlinked filter marked connected");
+    var linked = JsonNode.Parse(dump)!.AsArray();
+    linked.Add(JsonNode.Parse("""
+        {"id":125,"type":"PipeWire:Interface:Link","info":{"output-node-id":100,"input-node-id":10,"state":"paused"}}
+        """));
+    string noLink = dump;
+    dump = linked.ToJsonString();
+    var paused = await platform.GetStatusAsync("usb-a");
+    Check(paused.Connection == EffectConnection.Configured, "Paused link not detected");
+    dump = dump.Replace("paused", "active");
+    var active = await platform.GetStatusAsync("usb-a");
+    Check(active.Connection == EffectConnection.Configured && active.Detail != paused.Detail, "Active and paused links conflated");
+    dump = dump.Replace("\"input-node-id\":10", "\"input-node-id\":11");
+    Check((await platform.GetStatusAsync("usb-a")).Connection == EffectConnection.Pending, "Wrong target treated as connected");
+    dump = noLink;
+    try { await platform.CompareAsync("usb-a", ComparisonMode.WithoutCrossfeed); throw new Exception("Inactive Crossfeed compared"); }
+    catch (InvalidOperationException) { }
     await platform.ApplyAsync("usb-b", new(Spatial: false, GainDb: -2));
     Check((await platform.GetOutputsAsync()).Count == 3, "Own sinks exposed");
     Check((await platform.GetStatusAsync("usb-a")).Applied?.GainDb == -6, "Second apply lost first");
@@ -177,7 +196,8 @@ try
     dump = missing.ToJsonString();
     Check((await platform.GetOutputsAsync()).Single(x => x.Id == "usb-a") is { IsAvailable: false },
         "Unplugged selection lost");
-    Check((await platform.GetStatusAsync("usb-a")) is { Available: false, Applied: null }, "Unplugged falsely active");
+    Check((await platform.GetStatusAsync("usb-a")) is { Available: false, Applied: null, Connection: EffectConnection.Disconnected },
+        "Unplugged falsely active");
     dump = previous;
     await platform.ApplyAsync("usb-a", null);
     Check((await platform.GetStatusAsync("usb-b")).Applied?.GainDb == -2, "Disable crossed outputs");

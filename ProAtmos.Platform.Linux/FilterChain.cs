@@ -43,7 +43,7 @@ internal static class FilterChain
             throw new NotSupportedException(Text("Linux.ChannelMissing"));
         var plan = EffectPlan.Create(settings, output.SampleRate, output.Channels, mask, preview);
         var graph = new Graph(output.Channels);
-        graph.AddStage(plan.InputBands, plan.InputGainDb - (plan.Crossfeed ? 2.7 : 0), layout, output.SampleRate);
+        graph.AddStage(plan.InputBands, plan.InputGainDb + plan.CrossfeedGainDb, layout, output.SampleRate);
         if (plan.Room is { } room)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(assetDirectory);

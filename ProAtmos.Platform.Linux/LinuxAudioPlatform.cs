@@ -71,29 +71,37 @@ public sealed partial class LinuxAudioPlatform : IAudioPlatform, IAudioCompariso
         var snapshot = await SnapshotAsync(cancellation).ConfigureAwait(false);
         var saved = ReadProfiles(ReadConfig()).GetValueOrDefault(outputId);
         if (!snapshot.Outputs.TryGetValue(outputId, out var output))
-            return new(false, null, saved is null ? Text("Linux.Unavailable") : Text("Linux.DisconnectedSaved"));
+            return new(false, null, saved is null ? Text("Linux.Unavailable") : Text("Linux.DisconnectedSaved"))
+                { Connection = EffectConnection.Disconnected };
         if (!output.Device.IsAvailable)
-            return new(false, null, output.Device.Detail ?? Text("Linux.Unavailable"));
+            return new(false, null, output.Device.Detail ?? Text("Linux.Unavailable")) { Connection = EffectConnection.Disconnected };
         if (!snapshot.WirePlumber)
-            return new(false, null, Text("Linux.WirePlumberInactive"));
+            return new(false, null, Text("Linux.WirePlumberInactive")) { Connection = EffectConnection.Disconnected };
         if (saved is not null && output.Device.Channels > 0 && (saved.Output.Channels != output.Device.Channels ||
             output.Positions.Length > 0 && !output.Positions.SequenceEqual(saved.Positions)))
-            return new(true, null, Text("Linux.LayoutChanged"));
-        if (saved is not null && ActiveComparisonToken(outputId) is { } preview && snapshot.HasFilter(outputId, preview))
-            return new(true, saved.Settings, Text("Linux.Comparison"));
-        if (saved is not null && snapshot.HasFilter(outputId, saved.Token))
+            return new(true, null, Text("Linux.LayoutChanged")) { Connection = EffectConnection.Invalid };
+        string? preview = ActiveComparisonToken(outputId);
+        if (saved is not null && snapshot.HasFilter(outputId, preview ?? saved.Token))
         {
             string rate = Text("Linux.ProcessingRate", saved.ProcessingRate);
             if (output.Device.SampleRate > 0 && output.Device.SampleRate != saved.ProcessingRate)
                 rate = Text("Linux.ProcessingOutputRates", saved.ProcessingRate, output.Device.SampleRate);
-            return new(true, saved.Settings, snapshot.HasLink(outputId, saved.Token)
-                ? Text("Linux.FilterConnected", rate)
-                : Text("Linux.FilterPending", rate));
+            string? link = snapshot.LinkState(outputId, preview ?? saved.Token);
+            string detail = Text(link switch
+            {
+                "active" => "Linux.FilterConnected",
+                "paused" => "Linux.FilterPaused",
+                _ => "Linux.FilterPending"
+            }, rate);
+            if (preview is not null) detail = Text("Linux.Comparison") + " " + detail;
+            return new(true, saved.Settings, detail)
+                { Connection = link is null ? EffectConnection.Pending : EffectConnection.Configured };
         }
         if (!(await UnitLoadedAsync(cancellation).ConfigureAwait(false)))
-            return new(false, null, Text("Linux.ServiceUnavailable"));
-        return new(true, null, saved is null ? Text("Linux.Off")
-            : Text("Linux.FilterMissing"));
+            return new(false, null, Text("Linux.ServiceUnavailable")) { Connection = EffectConnection.Disconnected };
+        return saved is null
+            ? new(true, null, Text("Linux.Off")) { Connection = EffectConnection.Disabled }
+            : new(true, null, Text("Linux.FilterMissing")) { Connection = EffectConnection.Invalid };
     }
 
     public async Task ApplyAsync(string outputId, DirectEffectSettings? settings, CancellationToken cancellation = default)

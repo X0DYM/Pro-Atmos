@@ -16,6 +16,7 @@
     <InternalsVisibleTo Include="ProAtmos.Desktop" />
     <InternalsVisibleTo Include="ProAtmos.Platform.Linux" />
     <InternalsVisibleTo Include="EffectsChecks" />
+    <InternalsVisibleTo Include="Loudness" />
     <InternalsVisibleTo Include="WindowsEffects" />
     <InternalsVisibleTo Include="Release09" />
     <InternalsVisibleTo Include="LinuxAudio" />

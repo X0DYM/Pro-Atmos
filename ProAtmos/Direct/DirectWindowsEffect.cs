@@ -14,7 +14,7 @@ using static ProAtmos.Localization.UiLanguage;
 
 namespace ProAtmos.Direct;
 
-internal enum EffectPreview { None, WithoutHeadphones, WithoutRoom, HeadphoneCandidate }
+internal enum EffectPreview { None, WithoutHeadphones, WithoutRoom, HeadphoneCandidate, WithoutCrossfeed }
 
 internal static partial class DirectWindowsEffect
 {
@@ -27,12 +27,14 @@ internal static partial class DirectWindowsEffect
         int ChannelMask = 0, int PreviewProcessId = 0, long PreviewStartedUtcTicks = 0,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool PreviewWithoutRoom = false,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? OwnerSid = null,
-        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] HeadphoneAudition? Audition = null)
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] HeadphoneAudition? Audition = null,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool PreviewWithoutCrossfeed = false)
     {
         [JsonIgnore]
         public EffectPreview Preview => PreviewProcessId <= 0 ? EffectPreview.None :
             Audition is not null ? EffectPreview.HeadphoneCandidate :
-            PreviewWithoutRoom ? EffectPreview.WithoutRoom : EffectPreview.WithoutHeadphones;
+            PreviewWithoutRoom ? EffectPreview.WithoutRoom :
+            PreviewWithoutCrossfeed ? EffectPreview.WithoutCrossfeed : EffectPreview.WithoutHeadphones;
     }
 
     public static string? InstallDirectory()
@@ -50,16 +52,52 @@ internal static partial class DirectWindowsEffect
 
     public static (DirectEffectSettings Settings, EffectPreview Preview)? ReadApplied(string endpointId)
     {
-        if (EndpointIdentity.TryGetGuid(endpointId, out var guid) &&
-            ReadManagedProfiles().FirstOrDefault(profile => profile.Guid == guid) is { } profile)
-            return (profile.Settings, profile.Preview);
-        return null;
+        if (!EndpointIdentity.TryGetGuid(endpointId, out var guid) || InstallDirectory() is not { } install)
+            return null;
+        try
+        {
+            var profile = ReadProfileStrict(ConfigDirectory(install), guid);
+            return profile is null ? null : (profile.Settings, profile.Preview);
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     public static DirectEffectSettings? ReadSettings(string endpointId) => ReadApplied(endpointId)?.Settings;
 
     internal static DirectEffectSettings? ReadSettingsStrict(string configDirectory, Guid outputGuid) =>
-        ReadManagedProfiles(configDirectory).FirstOrDefault(profile => profile.Guid == outputGuid)?.Settings;
+        ReadProfileStrict(configDirectory, outputGuid)?.Settings;
+
+    private static EndpointProfile? ReadProfileStrict(string configDirectory, Guid outputGuid)
+    {
+        int includes = File.ReadLines(Path.Combine(configDirectory, RootConfigFile)).Count(IsManagedInclude);
+        if (includes == 0) return null;
+        if (includes != 1) throw new InvalidDataException(Text("Apo.DuplicateInclude"));
+
+        var lines = File.ReadAllLines(Path.Combine(configDirectory, ManagedFile));
+        var profiles = ParseProfiles(lines);
+        if (lines.Length >= 2 && lines[1].StartsWith(ProfileMetadata, StringComparison.Ordinal))
+        {
+            var commands = new StringBuilder();
+            AppendCommands(commands, profiles.OrderBy(profile => profile.Guid));
+            static IEnumerable<string> Active(IEnumerable<string> source) =>
+                source.Select(line => line.Trim()).Where(line => line.Length != 0 && !line.StartsWith('#'));
+            if (!Active(lines.Skip(2)).SequenceEqual(Active(commands.ToString().Split('\n')), StringComparer.Ordinal))
+                throw new InvalidDataException(Text("Apo.CommandMismatch"));
+        }
+
+        var profile = profiles.FirstOrDefault(item => item.Guid == outputGuid);
+        if (profile is { Version: >= 2, Settings.Spatial: true, Preview: not EffectPreview.WithoutRoom })
+        {
+            bool adjustable = IsAdjustable(profile.Settings);
+            string assets = HeadphoneApoProfile.AssetDirectory(profile.SampleRate, profile.Settings.RoomStyle, adjustable);
+            if (!HeadphoneApoProfile.HasCompleteAssets(Path.Combine(configDirectory, assets), profile.SampleRate, adjustable))
+                throw new InvalidDataException(Text("Apo.IncompleteProfile"));
+        }
+        return profile;
+    }
 
     public static bool IsAnyConfigured() => ReadManagedProfiles().Length != 0;
 
@@ -120,11 +158,13 @@ internal static partial class DirectWindowsEffect
     }
 
     public static bool Apply(string endpointId, DirectEffectSettings settings, bool compareWithoutCorrection = false,
-        bool compareWithoutRoom = false, bool requireEnabled = false, HeadphoneAudition? audition = null)
+        bool compareWithoutRoom = false, bool requireEnabled = false, HeadphoneAudition? audition = null,
+        bool compareWithoutCrossfeed = false)
     {
         settings.Validate();
-        if (compareWithoutCorrection && compareWithoutRoom ||
-            audition is not null && (compareWithoutCorrection || compareWithoutRoom))
+        if (compareWithoutCorrection && (compareWithoutRoom || compareWithoutCrossfeed) ||
+            compareWithoutRoom && compareWithoutCrossfeed ||
+            audition is not null && (compareWithoutCorrection || compareWithoutRoom || compareWithoutCrossfeed))
             throw new ArgumentException(Text("Apo.OneEffect"));
         var directory = InstallDirectory() ?? throw new InvalidOperationException(Text("Apo.InstallFirst"));
         var attachment = DirectEffectProbe.ReadAttachment(endpointId);
@@ -148,12 +188,15 @@ internal static partial class DirectWindowsEffect
 
         var config = ConfigDirectory(directory);
         bool roomPreview = compareWithoutRoom && settings.Spatial;
-        using var owner = roomPreview || audition is not null || compareWithoutCorrection && settings.HasHeadphoneTuning
+        if (compareWithoutCrossfeed && (!settings.Crossfeed || format.SampleRate <= 1400 || channelMask != 3))
+            throw new InvalidOperationException(Text("Windows.EffectInactive"));
+        using var owner = roomPreview || compareWithoutCrossfeed || audition is not null ||
+            compareWithoutCorrection && settings.HasHeadphoneTuning
             ? Process.GetCurrentProcess() : null;
         using var identity = owner is null && !requireEnabled ? WindowsIdentity.GetCurrent() : null;
         return UpdateConfig(config, guid, format.SampleRate, settings, channelMask,
             owner?.Id ?? 0, owner?.StartTime.ToUniversalTime().Ticks ?? 0, roomPreview,
-            requireEnabled || owner is not null, identity?.User?.Value, audition);
+            requireEnabled || owner is not null, identity?.User?.Value, audition, compareWithoutCrossfeed);
     }
 
     private static int KnownChannelMask(PcmFormat format)
@@ -195,7 +238,8 @@ internal static partial class DirectWindowsEffect
         bool rateChange = sampleRate != profile.SampleRate &&
             (profile.Settings.Spatial || profile.Audition is not null || profile.Settings.HasHeadphoneTuning ||
              profile.Settings.GetBands().Any(b => b.IsActive));
-        bool clearPreview = IsPreviewOrphaned(profile) || channelMask != 3 && profile.Audition is not null;
+        bool clearPreview = IsPreviewOrphaned(profile) || channelMask != 3 && profile.Preview != EffectPreview.None ||
+            profile.PreviewWithoutCrossfeed && sampleRate <= 1400;
         bool rebuiltAssets = profile.Settings.Spatial && EnsureSpatialAssets(directory, sampleRate, profile.Settings);
         if (!channelChange && !rateChange && !clearPreview && !rebuiltAssets)
             return false;
@@ -203,6 +247,7 @@ internal static partial class DirectWindowsEffect
             PreviewProcessId = clearPreview ? 0 : profile.PreviewProcessId,
             PreviewStartedUtcTicks = clearPreview ? 0 : profile.PreviewStartedUtcTicks,
             PreviewWithoutRoom = !clearPreview && profile.PreviewWithoutRoom,
+            PreviewWithoutCrossfeed = !clearPreview && profile.PreviewWithoutCrossfeed,
             Audition = clearPreview ? null : profile.Audition };
         WriteAtomic(managed, Encoding.UTF8.GetBytes(FormatProfiles(profiles)));
         return true;
@@ -227,7 +272,8 @@ internal static partial class DirectWindowsEffect
             return false;
         profiles[index] = profiles[index] with
         {
-            PreviewProcessId = 0, PreviewStartedUtcTicks = 0, PreviewWithoutRoom = false, Audition = null
+            PreviewProcessId = 0, PreviewStartedUtcTicks = 0,
+            PreviewWithoutRoom = false, PreviewWithoutCrossfeed = false, Audition = null
         };
         WriteAtomic(managed, Encoding.UTF8.GetBytes(FormatProfiles(profiles)));
         return true;
@@ -259,9 +305,11 @@ internal static partial class DirectWindowsEffect
     internal static bool UpdateConfig(string directory, Guid endpointGuid, int sampleRate, DirectEffectSettings? settings,
         int channelMask = 0, int previewProcessId = 0, long previewStartedUtcTicks = 0,
         bool previewWithoutRoom = false, bool requireEnabled = false, string? ownerSid = null,
-        HeadphoneAudition? audition = null)
+        HeadphoneAudition? audition = null, bool previewWithoutCrossfeed = false)
     {
         settings?.Validate();
+        if (previewWithoutCrossfeed && (settings is null || previewProcessId <= 0 || previewWithoutRoom || audition is not null))
+            throw new ArgumentException(Text("Apo.OneEffect"));
         using var transaction = LockProfile(directory);
         var main = Path.Combine(directory, "config.txt");
         var managed = Path.Combine(directory, ManagedFile);
@@ -286,13 +334,18 @@ internal static partial class DirectWindowsEffect
         if (requireEnabled && !containsInclude)
             return false;
         var previous = profiles.FirstOrDefault(profile => profile.Guid == endpointGuid);
-        if (audition is not null)
+        if (audition is not null || requireEnabled && previewProcessId > 0)
         {
             if (previous is null || previewProcessId <= 0 || !containsInclude || channelMask != 3)
                 return false;
             settings = previous.Settings;
-            audition.Overlay(settings).Validate();
+            audition?.Overlay(settings).Validate();
+            if (audition is null && !previewWithoutCrossfeed &&
+                !(previewWithoutRoom ? settings.Spatial : settings.HasHeadphoneTuning))
+                return false;
         }
+        if (previewWithoutCrossfeed && (!settings.Crossfeed || sampleRate <= 1400 || channelMask != 3))
+            return false;
         if (containsInclude)
             profiles.RemoveAll(profile => profile.Guid == endpointGuid);
         else
@@ -306,7 +359,8 @@ internal static partial class DirectWindowsEffect
             EnsureSpatialAssets(directory, sampleRate, settings);
         profiles.Add(new(endpointGuid, sampleRate, settings, Version: 3, ChannelMask: channelMask,
             PreviewProcessId: previewProcessId, PreviewStartedUtcTicks: previewStartedUtcTicks,
-            PreviewWithoutRoom: previewWithoutRoom, OwnerSid: ownerSid ?? previous?.OwnerSid, Audition: audition));
+            PreviewWithoutRoom: previewWithoutRoom, OwnerSid: ownerSid ?? previous?.OwnerSid, Audition: audition,
+            PreviewWithoutCrossfeed: previewWithoutCrossfeed));
 
         WriteAtomic(managed, Encoding.UTF8.GetBytes(FormatProfiles(profiles)));
         if (!containsInclude)
@@ -388,9 +442,10 @@ internal static partial class DirectWindowsEffect
         }
     }
 
-    private static EndpointProfile[] ParseProfiles(string path)
+    private static EndpointProfile[] ParseProfiles(string path) => ParseProfiles(File.ReadLines(path).Take(4).ToArray());
+
+    private static EndpointProfile[] ParseProfiles(string[] lines)
     {
-        var lines = File.ReadLines(path).Take(4).ToArray();
         if (lines.FirstOrDefault() != Marker)
             throw new IOException(Text("Apo.ConfigExists"));
         if (lines.Length == 1)
@@ -407,6 +462,9 @@ internal static partial class DirectWindowsEffect
                         profile.Version is not (1 or 2 or 3) || profile.Guid == Guid.Empty || profile.ChannelMask < 0)
                         throw new JsonException();
                     profile.Settings.Validate();
+                    if (profile.PreviewWithoutCrossfeed && (profile.PreviewProcessId <= 0 || profile.PreviewWithoutRoom ||
+                        profile.Audition is not null || !profile.Settings.Crossfeed || profile.ChannelMask != 3 || profile.SampleRate <= 1400))
+                        throw new JsonException();
                     if (profile.Audition is { } audition)
                     {
                         if (profile.PreviewProcessId <= 0 || profile.PreviewWithoutRoom)
@@ -448,6 +506,12 @@ internal static partial class DirectWindowsEffect
 
         profiles.Sort((first, second) => first.Guid.CompareTo(second.Guid));
         output.Append(ProfileMetadata).AppendLine(JsonSerializer.Serialize(profiles));
+        AppendCommands(output, profiles);
+        return output.ToString();
+    }
+
+    private static void AppendCommands(StringBuilder output, IEnumerable<EndpointProfile> profiles)
+    {
         foreach (var profile in profiles)
         {
             var settings = profile.Audition?.Overlay(profile.Settings) ?? profile.Settings;
@@ -477,7 +541,7 @@ internal static partial class DirectWindowsEffect
             if (settings.UsePostProcessingGain && settings.GainDb != 0)
                 output.AppendLine("Channel: all").AppendLine(Invariant($"Preamp: {settings.GainDb} dB"));
         }
-        return output.AppendLine("Device: all").ToString();
+        output.AppendLine("Device: all");
     }
 
     private static void AppendSpatial(StringBuilder output, EndpointProfile profile, DirectEffectSettings settings, double inputGainDb)
@@ -506,7 +570,7 @@ internal static partial class DirectWindowsEffect
                 output.AppendLine(Invariant($"Include: pro-atmos-v{Math.Min(profile.Version, 2)}-{profile.SampleRate}\\{HeadphoneApoProfile.FileName}"));
         }
         if (settings.Crossfeed)
-            AppendCrossfeed(output);
+            AppendCrossfeed(output, profile.PreviewWithoutCrossfeed);
     }
 
     private static double WideHeadroomDb(double gainDb) => Math.Max(0, gainDb - 1);
@@ -531,17 +595,18 @@ internal static partial class DirectWindowsEffect
         output.AppendLine("EndIf:");
     }
 
-    private static void AppendCrossfeed(StringBuilder output)
+    private static void AppendCrossfeed(StringBuilder output, bool bypass)
     {
         output.AppendLine("If: inputChannelCount == 2 and outputChannelCount == 2 and sampleRate > 1400")
-            .AppendLine("Preamp: -2.7 dB")
-            .AppendLine("Copy: PROATMOSDIFF=R+-1*L")
-            .AppendLine("Channel: PROATMOSDIFF")
-            .AppendLine("Filter: ON LPQ Fc 700 Hz Q 0.5")
-            .AppendLine("Delay: 0.25 ms")
-            .AppendLine("Copy: L=L+0.18*PROATMOSDIFF R=R+-0.18*PROATMOSDIFF")
-            .AppendLine("Channel: all")
-            .AppendLine("EndIf:");
+            .AppendLine("Preamp: -2.7 dB");
+        if (!bypass)
+            output.AppendLine("Copy: PROATMOSDIFF=R+-1*L")
+                .AppendLine("Channel: PROATMOSDIFF")
+                .AppendLine("Filter: ON LPQ Fc 700 Hz Q 0.5")
+                .AppendLine("Delay: 0.25 ms")
+                .AppendLine("Copy: L=L+0.18*PROATMOSDIFF R=R+-0.18*PROATMOSDIFF")
+                .AppendLine("Channel: all");
+        output.AppendLine("EndIf:");
     }
 
     private static string Invariant(FormattableString value) => value.ToString(CultureInfo.InvariantCulture);

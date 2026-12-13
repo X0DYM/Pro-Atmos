@@ -2,24 +2,75 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="using:ProAtmos.Desktop"
         x:Class="ProAtmos.Desktop.OutputTools" x:ClassModifier="internal" x:CompileBindings="False"
-        Width="680" Height="490" MinWidth="490" MinHeight="360"
+        Width="680" Height="480" MinWidth="490" MinHeight="360"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
-  <Grid RowDefinitions="Auto,*,Auto" Margin="20" RowSpacing="14">
-    <TextBlock Name="OutputName" Classes="section" TextWrapping="Wrap" />
-    <Grid Grid.Row="1" Name="DiagnosticsPage" RowDefinitions="*,Auto,Auto" RowSpacing="10">
-      <TextBox Name="ReportText" AutomationProperties.Name="{local:Localize Tools.Report.AccessibleName}"
-               IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"
-               ScrollViewer.VerticalScrollBarVisibility="Auto" />
-      <Expander Grid.Row="1" Header="{local:Localize Tools.Endpoint.Id}" HorizontalAlignment="Stretch">
-        <SelectableTextBlock Name="EndpointId" TextWrapping="Wrap" />
-      </Expander>
-      <WrapPanel Grid.Row="2" Orientation="Horizontal">
-        <Button Name="Refresh" Margin="0,0,6,6" Content="{local:Localize Tools.Refresh}" />
-        <Button Name="Observe" Margin="0,0,6,6" Content="{local:Localize Tools.ObserveCodec}" />
-        <Button Name="Copy" Margin="0,0,6,6" Content="{local:Localize Tools.CopyReport}" />
-        <Button Name="Export" Margin="0,0,6,6" Content="{local:Localize Tools.Save}" />
-      </WrapPanel>
+  <Window.Styles>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Padding" Value="10,8" />
+    </Style>
+    <Style Selector="TextBlock.observation">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto" Margin="20" RowSpacing="12">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <TextBlock Name="OutputName" Classes="section" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Name="MeasureSignal" Classes="apply" Content="{local:Localize Check.Listen}" IsVisible="False" />
     </Grid>
+    <TabControl Grid.Row="1" Name="DiagnosticTabs">
+      <TabItem Name="SummaryTab" Header="{local:Localize Check.Summary}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="12" Margin="0,10,8,0">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+              <TextBlock Classes="label" Text="{local:Localize Check.Output}" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Name="OutputState" Classes="observation" />
+              <TextBlock Grid.Row="1" Classes="label" Text="{local:Localize Check.Effect}" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="1" Grid.Column="1" Name="EffectState" Classes="observation" />
+              <TextBlock Grid.Row="2" Classes="label" Text="{local:Localize Check.Signal}" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="2" Grid.Column="1" Name="SignalState" Classes="observation"
+                         AutomationProperties.LiveSetting="Polite" />
+            </Grid>
+            <Border BorderBrush="#294354" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+              <TextBlock Text="{local:Localize Check.Unverified}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            </Border>
+            <TextBlock Name="NextStep" TextWrapping="Wrap" />
+            <TextBlock Classes="label" TextWrapping="Wrap" Text="{local:Localize Check.Limit}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Name="SupportTab" Header="{local:Localize Check.Support}">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="0,6,0,0" RowSpacing="8">
+          <TextBlock Classes="label" TextWrapping="Wrap" Text="{local:Localize Check.Privacy}" />
+          <TextBox Grid.Row="1" Name="SupportPreview" AutomationProperties.Name="{local:Localize Check.Preview}"
+                   IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto" />
+          <Button Name="Copy" Grid.Row="2" Classes="apply" Content="{local:Localize Tools.CopyReport}" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="{local:Localize Check.Local}">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="0,6,0,0" RowSpacing="8">
+          <TextBlock Classes="label" TextWrapping="Wrap" Text="{local:Localize Check.Private}" />
+          <TextBox Grid.Row="1" Name="ReportText" AutomationProperties.Name="{local:Localize Tools.Report.AccessibleName}"
+                   IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto" />
+          <StackPanel Grid.Row="2" Spacing="6">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+              <TextBlock Classes="label" Text="{local:Localize Tools.Endpoint.Id}" />
+              <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <SelectableTextBlock Name="EndpointId" FontSize="13" />
+              </ScrollViewer>
+            </Grid>
+            <WrapPanel Orientation="Horizontal">
+              <Button Name="Observe" Margin="0,0,6,0" Content="{local:Localize Tools.ObserveCodec}" />
+              <Button Name="Export" Content="{local:Localize Tools.Save}" />
+            </WrapPanel>
+          </StackPanel>
+        </Grid>
+      </TabItem>
+    </TabControl>
     <Grid Grid.Row="1" Name="MediaPage" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="8" IsVisible="False">
       <TextBlock Classes="label" Text="{local:Localize Tools.Player.Processing}" />
       <ComboBox Grid.Row="1" Name="PlayerMode" AutomationProperties.Name="{local:Localize Tools.Player.Mode}" HorizontalAlignment="Stretch" />
@@ -33,10 +84,11 @@
         <Button Name="Stop" Content="{local:Localize Tools.Player.Stop}" />
       </StackPanel>
     </Grid>
-    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
       <TextBlock Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" Classes="label"
                  AutomationProperties.LiveSetting="Polite" />
-      <Button Name="CloseTools" Grid.Column="1" Content="{local:Localize Tools.Close}" />
+      <Button Name="Refresh" Grid.Column="1" Content="{local:Localize Tools.Refresh}" />
+      <Button Name="CloseTools" Grid.Column="2" Content="{local:Localize Tools.Close}" />
     </Grid>
   </Grid>
 </Window>

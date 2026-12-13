@@ -144,12 +144,14 @@ internal sealed class OutputMonitor : IDisposable
 internal sealed class OutputChanges
 {
     private readonly Dictionary<uint, string> observed = [];
+    private readonly HashSet<uint> playbackNodes = [];
+    private readonly Dictionary<uint, (uint From, uint To, string State)> links = [];
     private uint? defaultMetadata;
     private string? defaultName;
 
     private static readonly string[] OutputProperties =
     [
-        "media.class", "node.name", "node.description", "node.nick", "device.id", "device.api",
+        "media.class", "node.name", "node.description", "node.nick", "device.id", "device.api", "card.profile.device",
         "audio.channels", "audio.position", "audio.rate", "audio.format", "api.bluez5.codec",
         "api.bluez5.profile", "pro-atmos.owned", "pro-atmos.profile", "pro-atmos.target"
     ];
@@ -167,6 +169,8 @@ internal sealed class OutputChanges
             if (!item.TryGetProperty("type", out var type))
             {
                 changed |= observed.Remove(id);
+                playbackNodes.Remove(id);
+                if (links.Remove(id, out var removed)) changed |= playbackNodes.Contains(removed.From);
                 if (defaultMetadata == id)
                 {
                     defaultMetadata = null;
@@ -175,16 +179,28 @@ internal sealed class OutputChanges
                 }
             }
             else if (type.ValueKind != JsonValueKind.String) continue;
+            else if (type.ValueEquals("PipeWire:Interface:Link"))
+            {
+                if (!item.TryGetProperty("info", out var info) ||
+                    !uint.TryParse(Value(info, "output-node-id"), out uint from) ||
+                    !uint.TryParse(Value(info, "input-node-id"), out uint to)) continue;
+                var next = (from, to, Value(info, "state"));
+                bool known = links.TryGetValue(id, out var previous);
+                if (known && previous == next) continue;
+                links[id] = next;
+                changed |= playbackNodes.Contains(from) || known && playbackNodes.Contains(previous.From);
+            }
             else if (type.ValueEquals("PipeWire:Interface:Node") || type.ValueEquals("PipeWire:Interface:Device")
                 || type.ValueEquals("PipeWire:Interface:Client"))
             {
                 if (!item.TryGetProperty("info", out var info) || info.ValueKind != JsonValueKind.Object ||
                     !info.TryGetProperty("props", out var props)) continue;
                 string? signature = null;
+                playbackNodes.Remove(id);
                 if (type.ValueEquals("PipeWire:Interface:Device") && Value(props, "media.class") == "Audio/Device")
                 {
                     signature = string.Join('\0', Value(props, "device.api"), Value(props, "device.bus"),
-                        Value(props, "device.description"));
+                        Value(props, "device.description"), PipeWireSnapshot.RouteSignature(info));
                 }
                 else if (type.ValueEquals("PipeWire:Interface:Client") &&
                     (Value(props, "application.process.binary") == "wireplumber" || Value(props, "application.name") == "WirePlumber"))
@@ -194,6 +210,7 @@ internal sealed class OutputChanges
                 else if (type.ValueEquals("PipeWire:Interface:Node") && (Value(props, "media.class") == "Audio/Sink" ||
                     string.Equals(Value(props, "pro-atmos.owned"), "true", StringComparison.OrdinalIgnoreCase)))
                 {
+                    if (Value(props, "media.class") != "Audio/Sink") playbackNodes.Add(id);
                     var format = info.TryGetProperty("params", out var parameters) ? Value(parameters, "Format") : "";
                     signature = string.Join('\0', OutputProperties.Select(key => Value(props, key))
                         .Append(format).Append(Value(info, "state") == "error" ? "error" : ""));

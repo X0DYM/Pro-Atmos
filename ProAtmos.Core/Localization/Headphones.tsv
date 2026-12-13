@@ -86,7 +86,6 @@ Phones.ListenSwitching	Switching comparison…	Переключаем сравн
 Phones.EnableForListen	Enable processing on the headphone output to compare the sound.	Для сравнения включите обработку на выходе наушников.	请在耳机输出上启用音频处理后试听。
 Phones.PlayingBefore	Playing without this correction and bass adjustment.	Звучание без этой коррекции и настройки баса.	正在播放未使用此校正和低音调节的声音。
 Phones.PlayingAfter	Playing with this correction and bass adjustment.	Звучание с этой коррекцией и настройкой баса.	正在播放应用此校正和低音调节后的声音。
-Phones.ListenHint	Compare at matched digital levels. Save to use these settings on the selected output.	Сравните при согласованном цифровом уровне. Сохраните настройки для выбранного выхода.	可在匹配的数字音量下对比。保存后设置将用于当前输出。
 Phones.CompareFirst	Listen to Before and After before applying an approximate preset.	Перед применением близкого пресета прослушайте «До» и «После».	应用近似预设前，请试听校正前后的声音。
 Phones.ListenFailed	Could not switch the comparison. {0}	Не удалось переключить сравнение. {0}	无法切换试听。{0}
 Phones.AuditionUnavailable	The selected headphone output is unavailable or processing is off.	Выход наушников недоступен или обработка выключена.	所选耳机输出不可用，或音频处理已关闭。

@@ -10,7 +10,7 @@ using ProAtmos.Media;
 using ProAtmos.Verification;
 using static ProAtmos.Localization.UiLanguage;
 #if WINDOWS
-using ProAtmos.Diagnostics;
+using ProAtmos.Audio;
 #endif
 
 namespace ProAtmos.Desktop;
@@ -23,15 +23,12 @@ internal sealed partial class OutputTools : Window
     private Task pending = Task.CompletedTask;
     private Task playbackEnded = Task.CompletedTask;
     private Process? playback;
-#if WINDOWS
-    private string? codecObservation;
-#endif
     private bool busy;
 
     public static async Task ShowAsync(Window owner, IAudioPlatform platform, OutputDevice? output,
-        bool mediaPage = false)
+        bool mediaPage = false, Func<string, CancellationToken, Task<OutputSignal>>? readSignal = null)
     {
-        var dialog = new OutputTools(platform, output, mediaPage);
+        var dialog = new OutputTools(platform, output, mediaPage, readSignal ?? ReadSignalAsync);
         try { await dialog.ShowDialog(owner); }
         finally
         {
@@ -44,26 +41,31 @@ internal sealed partial class OutputTools : Window
 
     public OutputTools() => InitializeComponent();
 
-    private OutputTools(IAudioPlatform platform, OutputDevice? output, bool mediaPage) : this()
+    private OutputTools(IAudioPlatform platform, OutputDevice? output, bool mediaPage,
+        Func<string, CancellationToken, Task<OutputSignal>> readSignal) : this()
     {
         this.platform = platform;
+        this.readSignal = readSignal;
         this.output = output;
         Title = Text(mediaPage ? "Tools.Player.Title" : "Tools.Diagnostics.Title");
-        OutputName.Text = output?.Name ?? Text("Tools.Endpoint.NoSelection");
         EndpointId.Text = output?.Id ?? Text("Tools.Unavailable");
-        DiagnosticsPage.IsVisible = !mediaPage;
+        DiagnosticTabs.IsVisible = Refresh.IsVisible = !mediaPage;
         MediaPage.IsVisible = mediaPage;
         PlayerMode.ItemsSource = new[] { Text("Tools.Player.System"), Text("Tools.Player.Headphones"),
             Text("Tools.Player.Speakers") };
         PlayerMode.SelectedIndex = 0;
-        Observe.IsVisible = OperatingSystem.IsWindows();
+        Observe.IsVisible = false;
         Exclusive.IsVisible = OperatingSystem.IsWindows();
         Play.Click += (_, _) => Run(OpenFileAsync);
         Stop.Click += (_, _) => Run(StopPlaybackAsync);
         Refresh.Click += (_, _) => Run(ReadReportAsync);
+        MeasureSignal.Click += (_, _) => Run(() => ReadReportAsync(measure: true));
 #if WINDOWS
-        Observe.Click += (_, _) => Run(ObserveCodecAsync);
+        Observe.IsVisible = platform is WindowsAudioPlatform;
+        Observe.Click += (_, _) => Run(() => ReadReportAsync(observeCodec: true));
 #endif
+        DiagnosticTabs.SelectionChanged += (_, _) => ShowOutputTitle();
+        ShowOutputTitle();
         Copy.Click += (_, _) => Run(CopyReportAsync);
         Export.Click += (_, _) => Run(ExportReportAsync);
         CloseTools.Click += (_, _) => Close();
@@ -80,9 +82,16 @@ internal sealed partial class OutputTools : Window
             if (mediaPage)
                 Status.Text = Text(output?.IsAvailable == true ? "Tools.Player.ChooseFile" : "Tools.Player.ConnectOutput");
             else
+            {
+                if (output is not null) platform.OutputsChanged += OutputsChanged;
                 Run(ReadReportAsync);
+            }
         };
-        Closed += (_, _) => lifetime.Cancel();
+        Closed += (_, _) =>
+        {
+            if (!mediaPage && output is not null) platform.OutputsChanged -= OutputsChanged;
+            lifetime.Cancel();
+        };
         UpdateButtons();
     }
 
@@ -97,72 +106,35 @@ internal sealed partial class OutputTools : Window
         busy = true;
         UpdateButtons();
         try { await action(); }
-        catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
-        catch (Exception error) { Status.Text = error.Message; }
+        catch (OperationCanceledException) when (lifetime.IsCancellationRequested || refreshPending) { }
+        catch (Exception error) { Status.Text = MediaPage.IsVisible ? error.Message : Text("Check.ActionFailed"); }
         finally
         {
             busy = false;
             if (!lifetime.IsCancellationRequested)
+            {
                 UpdateButtons();
+                if (refreshPending)
+                    Dispatcher.UIThread.Post(RefreshIfNeeded);
+            }
         }
     }
 
     private void UpdateButtons()
     {
-        Refresh.IsEnabled = !busy;
-        Play.IsEnabled = Observe.IsEnabled = !busy && output is not null;
+        Refresh.IsEnabled = !busy && output is not null;
+        Play.IsEnabled = !busy && output is not null;
+        MeasureSignal.IsEnabled = Observe.IsEnabled = !busy && canProbe;
         Stop.IsEnabled = !busy && playback is not null;
-        Copy.IsEnabled = Export.IsEnabled = !busy && !string.IsNullOrEmpty(ReportText.Text);
+        Copy.IsEnabled = !busy && !string.IsNullOrEmpty(SupportPreview.Text);
+        Export.IsEnabled = !busy && !string.IsNullOrEmpty(ReportText.Text);
     }
-
-    private async Task ReadReportAsync()
-    {
-        ReportText.Text = "";
-        if (output is null)
-        {
-            Status.Text = Text("Tools.Endpoint.ChooseOutput");
-            return;
-        }
-        Status.Text = Text("Tools.Report.Reading");
-        var token = lifetime.Token;
-        var current = (await platform.GetOutputsAsync(token)).FirstOrDefault(d => d.Id == output.Id);
-        var lines = new StringBuilder().AppendLine(output.Name);
-        if (current?.IsAvailable == true)
-        {
-            lines.AppendLine(Text(current.IsDefault ? "Tools.Endpoint.Default" : "Tools.Endpoint.Ready"));
-            if (current.SampleRate > 0) lines.AppendLine(Text("Tools.Endpoint.MixerRate", current.SampleRate));
-            if (current.Channels > 0) lines.AppendLine(Text("Tools.Endpoint.MixerChannels", current.Channels));
-            if (!string.IsNullOrWhiteSpace(current.Detail)) lines.AppendLine(current.Detail);
-            var status = await platform.GetStatusAsync(current.Id, token);
-            lines.AppendLine(status.Detail);
-#if WINDOWS
-            string windowsReport = await OutputDiagnostics.GetReportAsync(current.Id).WaitAsync(token);
-            lines.AppendLine(windowsReport);
-            if (!string.IsNullOrWhiteSpace(codecObservation) && !windowsReport.Contains(codecObservation, StringComparison.Ordinal))
-                lines.AppendLine(codecObservation);
-#endif
-        }
-        else lines.AppendLine(Text("Tools.Report.Disconnected"));
-        token.ThrowIfCancellationRequested();
-        ReportText.Text = lines.ToString().Replace(output.Id, Text("Tools.Report.RedactedId"), StringComparison.Ordinal).TrimEnd();
-        Status.Text = Text("Tools.Report.Updated", DateTimeOffset.Now);
-    }
-
-#if WINDOWS
-    private async Task ObserveCodecAsync()
-    {
-        if (output is null) return;
-        Status.Text = Text("Tools.Report.ObservePlayback");
-        codecObservation = await OutputDiagnostics.ObserveBluetoothCodecAsync(output.Id, lifetime.Token);
-        await ReadReportAsync();
-        Status.Text = codecObservation;
-    }
-#endif
 
     private async Task CopyReportAsync()
     {
+        if (SupportPreview.Text is not { Length: > 0 } preview) return;
         var clipboard = Clipboard ?? throw new InvalidOperationException(Text("Tools.Report.ClipboardUnavailable"));
-        await clipboard.SetTextAsync(ReportText.Text);
+        await clipboard.SetTextAsync(preview);
         Status.Text = Text("Tools.Report.Copied");
     }
 

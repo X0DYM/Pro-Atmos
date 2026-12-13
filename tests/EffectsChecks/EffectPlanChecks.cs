@@ -28,6 +28,16 @@ internal static class EffectPlanChecks
         var crossfeed = EffectPlan.Create(settings with { Spatial = false, Crossfeed = true }, rate, 2, 3);
         if (!crossfeed.Crossfeed || crossfeed.Room is not null)
             throw new InvalidDataException("Crossfeed и виртуальная комната должны обрабатываться независимо.");
+        var studio = new DirectEffectSettings(Spatial: false, UsePostProcessingGain: true,
+            UseLegacyHeadroom: false, HeadphoneBassDb: 2,
+            HeadphoneCorrection: HeadphonePresets.OfflinePresets()[4] with { StrengthPercent = 10 });
+        foreach (var sampleRate in new[] { 44100, 48000, 96000 })
+        {
+            double Input(ComparisonMode mode) => EffectPlan.Create(studio, sampleRate, 2, 3, mode).InputGainDb;
+            if (Input(ComparisonMode.HeadphoneCandidate) != Input(ComparisonMode.None) ||
+                Input(ComparisonMode.WithoutHeadphoneCandidate) != Input(ComparisonMode.WithoutHeadphones))
+                throw new InvalidDataException($"Предпросмотр повторно изменил уровень сохранённого профиля при {sampleRate} Гц.");
+        }
         var surround = EffectPlan.Create(settings with { Spatial = false }, rate, 6, 63);
         if (surround.InputBands is not [{ Channel: EqChannel.Right }, { Channel: EqChannel.Center }] ||
             surround.OutputBands.Length != 0)

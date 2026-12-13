@@ -1,0 +1,3 @@
+Apo.CommandMismatch	The Equalizer APO commands differ from the saved profile. Check pro-atmos-effect.txt.	Команды Equalizer APO расходятся с сохранённым профилем. Проверьте pro-atmos-effect.txt.	Equalizer APO 命令与保存的配置不一致。请检查 pro-atmos-effect.txt。
+Apo.DuplicateInclude	The Pro-Atmos profile is included more than once. Check config.txt.	Профиль Pro-Atmos подключён несколько раз. Проверьте config.txt.	Pro-Atmos 配置被重复引用。请检查 config.txt。
+Windows.EnhancementsUnknown	The profile is configured. Windows did not report whether audio enhancements are enabled.	Профиль настроен. Windows не сообщила, включены ли улучшения звука.	配置已设置。Windows 未报告是否已启用音频增强。

@@ -37,7 +37,7 @@ try {
     }
     $manifest = [IO.File]::ReadAllLines((Join-Path $published 'BUILD.txt'))
     Assert-Payload $published $manifest
-    foreach ($inputName in 'scripts/setup/ProAtmos.iss','scripts/setup/ProAtmos.ico','scripts/build-installer.ps1','scripts/BuildManifest.ps1') {
+    foreach ($inputName in 'scripts/setup/ProAtmos.iss','scripts/setup/ProAtmos.ico','scripts/build-installer.ps1','scripts/BuildManifest.ps1','scripts/windows/win-x64.files') {
         $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root $inputName)).Hash
         if ($manifest -cnotcontains "$hash  $inputName") { throw "Installer input changed since publication: $inputName" }
     }

@@ -99,9 +99,10 @@ internal sealed partial class StudioWindow
         {
             if (rendering || output is null || Destination.SelectedIndex < 0) return;
             bool useSpeakers = Destination.SelectedIndex == 1;
-            var settings = useSpeakers ? Effects with { Spatial = false, Crossfeed = false, HeadphoneCorrection = null }
-                : Effects with { HeadphoneCorrection = output.Channels == 2 ? headphones.GetValueOrDefault(output.Id)?.Correction : null };
-            Commit(new Edit(settings, headphones.GetValueOrDefault(output.Id), useSpeakers));
+            var model = headphones.GetValueOrDefault(output.Id);
+            var settings = !useSpeakers && Effects.HeadphoneCorrection is null
+                ? Effects with { HeadphoneCorrection = model?.Correction } : Effects;
+            Commit(new Edit(settings, model, useSpeakers));
         };
         Graph.BandSelected += SelectBand;
         Graph.BandAdded += AddBand;
@@ -115,12 +116,12 @@ internal sealed partial class StudioWindow
         ResetButton.Click += async (_, _) =>
         {
             var id = output?.Id;
-            if (id is null || !await ConfirmAsync(UiLanguage.Text("Editor.ResetTitle"), UiLanguage.Text("Editor.ResetPrompt"),
+            if (id is null || !await ConfirmAsync(UiLanguage.Text("Editor.ResetTitle"), UiLanguage.Text("Home.Reset"),
                 UiLanguage.Text("Editor.Reset")) || output?.Id != id)
                 return;
             selectedBand = 0;
-            Commit(Effects with { GainDb = 0, BassDb = 0, MidDb = 0, TrebleDb = 0, Bands = null,
-                QuickBands = null, UseLegacyHeadroom = false, UsePostProcessingGain = true });
+            Commit(Effects with { BassDb = 0, MidDb = 0, TrebleDb = 0, Bands = null,
+                QuickBands = null, UseLegacyHeadroom = false });
         };
         SpectrumSwitch.IsCheckedChanged += (_, _) => UpdateSpectrum();
         PropertyChanged += (_, args) => { if (args.Property == WindowStateProperty) UpdateSpectrum(); };
@@ -154,23 +155,28 @@ internal sealed partial class StudioWindow
                     bands.Any(band => band.Channel == channel))
                 .Select(channel => new Choice<EqChannel>(channel, UiLanguage.Text("Editor.Channel." + channel))).ToArray();
             if (!channelList.Any(option => option.Value == selectedChannel)) selectedChannel = EqChannel.All;
-            ChannelBox.ItemsSource = channelList;
-            ChannelBox.SelectedItem = channelList.First(item => item.Value == selectedChannel);
+            if (ChannelBox.ItemsSource is not Choice<EqChannel>[] channels || !channels.SequenceEqual(channelList))
+                ChannelBox.ItemsSource = channelList;
+            ChannelBox.SelectedIndex = Array.FindIndex(channelList, item => item.Value == selectedChannel);
             var bandList = bands.Select((band, index) => new Choice<int>(index,
                     index < 3 ? UiLanguage.Text(QuickKeys[index]) :
                     UiLanguage.Text("Editor.NumberedBand", index + 1, Number(band.FrequencyHz))))
-                .Where(item => selectedChannel == EqChannel.All || bands[item.Value].Channel == EqChannel.All ||
-                    bands[item.Value].Channel == selectedChannel).ToArray();
-            if (!bandList.Any(item => item.Value == selectedBand)) selectedBand = bandList[0].Value;
-            BandBox.ItemsSource = bandList;
-            BandBox.SelectedItem = bandList.First(item => item.Value == selectedBand);
-            var selected = bands[selectedBand];
-            FrequencyInput.Text = Number(selected.FrequencyHz);
-            BandGainInput.Text = Number(selected.GainDb);
-            QualityInput.Text = Number(selected.Q);
-            BandGainInput.IsEnabled = HasGain(selected.Type) && output is not null;
-            FilterBox.SelectedIndex = (int)selected.Type;
-            BandEnabled.IsChecked = selected.Enabled;
+                .Where(item => bands[item.Value].Channel == selectedChannel).ToArray();
+            if (!bandList.Any(item => item.Value == selectedBand))
+                selectedBand = bandList.FirstOrDefault()?.Value ?? -1;
+            if (BandBox.ItemsSource is not Choice<int>[] choices || !choices.SequenceEqual(bandList))
+                BandBox.ItemsSource = bandList;
+            BandBox.SelectedIndex = Array.FindIndex(bandList, item => item.Value == selectedBand);
+            BandBox.PlaceholderText = UiLanguage.Text("Home.ChannelEmpty");
+            var selected = selectedBand < 0 ? null : bands[selectedBand];
+            FrequencyInput.Text = selected is null ? "" : Number(selected.FrequencyHz);
+            BandGainInput.Text = selected is null || !HasGain(selected.Type) ? "" : Number(selected.GainDb);
+            QualityInput.Text = selected is null ? "" : Number(selected.Q);
+            FilterBox.SelectedIndex = selected is null ? -1 : (int)selected.Type;
+            BandEnabled.IsChecked = selected?.Enabled == true;
+            foreach (var control in new Control[] { FrequencyInput, BandGainInput, QualityInput, FilterBox, BandEnabled })
+                control.IsEnabled = selected is not null && output is not null;
+            BandGainInput.IsEnabled = selected is not null && HasGain(selected.Type) && output is not null;
             RemoveButton.IsEnabled = selectedBand >= 3 && output is not null;
             OutputGain.Value = effects.GainDb;
             GainValue.Text = Number(effects.GainDb);
@@ -180,18 +186,17 @@ internal sealed partial class StudioWindow
             RoomBox.IsEnabled = IsHeadphoneRoute;
             DepthSlider.Value = effects.DepthPercent;
             DepthValue.Text = UiLanguage.Text("Editor.Percent", effects.DepthPercent);
-            DepthControls.IsVisible = IsHeadphoneRoute && (effects.Spatial || effects.Crossfeed);
             ProfileButton.IsVisible = !speaker;
             var profile = output is null ? null : headphones.GetValueOrDefault(output.Id);
             HeadphoneName.Text = profile?.Model ?? UiLanguage.Text("Editor.ChooseHeadphones");
             bool hasOutput = output is not null;
-            foreach (var control in new Control[] { AddButton, ResetButton, Graph, BandBox, FrequencyInput, QualityInput,
-                FilterBox, BandEnabled, OutputGain, GainValue, ProfileButton, Destination, ChannelBox })
+            foreach (var control in new Control[] { AddButton, ResetButton, Graph, BandBox, OutputGain, GainValue, ProfileButton, Destination, ChannelBox })
                 control.IsEnabled = hasOutput;
-            Graph.Update(effects, output?.SampleRate ?? 0, selectedBand, selectedChannel, IsHeadphoneRoute, output?.ChannelMask ?? 0);
-            PlotInfo.Text = UiLanguage.Text(output?.SampleRate > 0
-                ? IsHeadphoneRoute && effects.HeadphoneCorrection is not null ? "Editor.CorrectedCurve" : "Editor.ResponseCurve"
-                : "Editor.UnknownRate");
+            if (EqualizerSurface.IsVisible) Graph.Update(effects, output?.SampleRate ?? 0, selectedBand, selectedChannel, IncludeHeadphoneCurve, output?.ChannelMask ?? 0);
+            PlotInfo.Text = UiLanguage.Text(output?.SampleRate is not > 0 ? "Editor.UnknownRate" :
+                selected is null ? "Home.NoChannel" :
+                IncludeHeadphoneCurve && effects.HasHeadphoneTuning ? "Editor.CorrectedCurve" : "Editor.ResponseCurve");
+            if (SoundPage.IsVisible) PaintHome(profile, speaker);
         }
         finally { rendering = false; }
     }
@@ -228,6 +233,7 @@ internal sealed partial class StudioWindow
         var bands = index < 3 ? Effects.GetQuickBands().ToArray() : (Effects.Bands ?? []).ToArray();
         var at = index < 3 ? index : index - 3;
         if (at < 0 || at >= bands.Length) return;
+        if (bands[at].Channel != selectedChannel && EqualizerSurface.IsVisible) return;
         var next = update(bands[at]);
         if (next == bands[at]) return;
         try { next.Validate(); }
@@ -240,7 +246,7 @@ internal sealed partial class StudioWindow
 
     private void ApplyField(TextBox field)
     {
-        if (output is null) return;
+        if (output is null || selectedBand < 0 || !field.IsEnabled) return;
         if (!TryNumber(field.Text, out double value))
         {
             notice = UiLanguage.Text("Editor.NumberPrompt");
@@ -270,12 +276,14 @@ internal sealed partial class StudioWindow
 
     private void Commit(Edit next, bool recordHistory = true)
     {
-        if (output is not { } target) return;
+        if (switchingVariant || output is not { } target) return;
         try { next.Effects.Validate(); next.Headphones?.Validate(); }
         catch (ArgumentException error) { notice = error.Message; PaintState(); return; }
         var previous = new Edit(Effects, headphones.GetValueOrDefault(target.Id), speakers.GetValueOrDefault(target.Id));
         if (next == previous) return;
-        if (recordHistory) history.Push(previous);
+        if (recordHistory && !editingGesture) history.Push(previous);
+        if (recordHistory && gesturePointer is not null) editingGesture = true;
+        TrackVariantEdit(target.Id, next);
         profiles[target.Id] = next.Effects;
         headphones[target.Id] = next.Headphones;
         speakers[target.Id] = next.Speakers;
@@ -312,7 +320,7 @@ internal sealed partial class StudioWindow
         try
         {
             await EndComparisonAsync();
-            if (closing || output?.Id != target.Id) return;
+            if (closing || comparisonOutput is not null || output?.Id != target.Id) return;
             PaintState();
             Func<HeadphoneCorrection?, double, bool?, Task>? audition =
                 IsHeadphoneRoute && status?.Applied is not null && platform is IAudioHeadphonePreview && platform is IAudioComparison
@@ -331,7 +339,7 @@ internal sealed partial class StudioWindow
             if (result is null || output?.Id != target.Id) return;
             Commit(new Edit(Effects with
             {
-                HeadphoneCorrection = IsHeadphoneRoute ? result.Profile?.Correction : null,
+                HeadphoneCorrection = result.Profile?.Correction,
                 HeadphoneBassDb = result.BassDb
             }, result.Profile, speakers.GetValueOrDefault(target.Id)));
         }
@@ -373,18 +381,19 @@ internal sealed partial class StudioWindow
             if (Path.GetExtension(path).Equals(".txt", StringComparison.OrdinalIgnoreCase))
             {
                 if (new FileInfo(path).Length > 512 * 1024) throw new InvalidDataException(UiLanguage.Text("Editor.RewSize"));
-                var imported = RewFilterImporter.Parse(await File.ReadAllTextAsync(path), selectedChannel);
-                var extra = (Effects.Bands ?? []).Where(band => band.Channel != selectedChannel).Concat(imported).ToArray();
+                var channel = EqualizerSurface.IsVisible ? selectedChannel : EqChannel.All;
+                var imported = RewFilterImporter.Parse(await File.ReadAllTextAsync(path), channel);
+                var extra = (Effects.Bands ?? []).Where(band => band.Channel != channel).Concat(imported).ToArray();
                 transfer = new(Effects with { Bands = extra, UseLegacyHeadroom = false }, headphones.GetValueOrDefault(target.Id), speakers.GetValueOrDefault(target.Id));
             }
             else
             {
                 var imported = PortableOutputProfile.Read(path);
-                transfer = new(imported.Effects with { HeadphoneCorrection = IsHeadphoneRoute ? imported.Headphones?.Correction : null,
-                    Spatial = IsHeadphoneRoute && imported.Effects.Spatial, Crossfeed = IsHeadphoneRoute && imported.Effects.Crossfeed },
+                transfer = new(imported.Effects with { HeadphoneCorrection = imported.Headphones?.Correction },
                     imported.Headphones, speakers.GetValueOrDefault(target.Id));
             }
-            if (await ConfirmAsync(UiLanguage.Text("Editor.ImportTitle"), UiLanguage.Text("Editor.ImportPrompt", target.Name),
+            if (await ConfirmAsync(UiLanguage.Text("Editor.ImportTitle"), !Path.GetExtension(path).Equals(".txt", StringComparison.OrdinalIgnoreCase)
+                ? UiLanguage.Text("Home.Import", target.Name, Number(transfer.Effects.GainDb)) : UiLanguage.Text("Editor.ImportPrompt", target.Name),
                 UiLanguage.Text("Editor.Import")) && output?.Id == target.Id)
                 Commit(transfer);
         }
@@ -423,7 +432,7 @@ internal sealed partial class StudioWindow
 
     private void UpdateSpectrum()
     {
-        string? endpoint = ready && !closing && IsVisible && WindowState != WindowState.Minimized &&
+        string? endpoint = ready && !closing && IsVisible && EqualizerSurface.IsVisible && WindowState != WindowState.Minimized &&
             SpectrumSwitch.IsChecked == true && output is { IsAvailable: true } target ? target.Id : null;
         if (endpoint == spectrumOutput) return;
         StopSpectrum();

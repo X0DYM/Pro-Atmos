@@ -40,11 +40,13 @@ function Invoke-PackageApplication([string] $Name, [string[]] $ArgumentList) {
 
 $verify = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'scripts\BuildManifest.ps1'
 . $verify
-Assert-Payload $package ([IO.File]::ReadAllLines($manifest))
+$build = [IO.File]::ReadAllLines($manifest)
+Assert-Payload $package $build
 
 $statePaths = @(
     (Join-Path $env:LOCALAPPDATA 'ProAtmos\preferences.json'),
-    (Join-Path $env:LOCALAPPDATA 'ProAtmos\user-interface.json')
+    (Join-Path $env:LOCALAPPDATA 'ProAtmos\user-interface.json'),
+    (Join-Path $env:LOCALAPPDATA 'ProAtmos\variants.json')
 )
 $apo = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\EqualizerAPO' -ErrorAction SilentlyContinue
 if ($apo) {
@@ -64,11 +66,27 @@ $version = Invoke-PackageApplication $products[0] @('--version')
 $actualVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $package $products[0])).ProductVersion
 $expected = ($actualVersion -split '\+', 2)[0]
 if ($version -ne $expected) { throw "Desktop executable returned '$version'. Expected '$expected'." }
+$helperVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $package $products[1])).ProductVersion
+if ($helperVersion -cne $actualVersion) { throw 'Desktop and audio helper versions differ.' }
+$module = Join-Path $package 'VST3/ProAtmos.vst3/Contents/Resources/moduleinfo.json'
+$versions = [regex]::Matches([IO.File]::ReadAllText($module), '"Version"\s*:\s*"([^"]+)"')
+if ($versions.Count -lt 3 -or ($versions | Where-Object { $_.Groups[1].Value -cne $expected })) {
+    throw 'VST3 module or plugin versions differ from the desktop version.'
+}
 $report = Join-Path $reportRoot 'windows-endpoints.txt'
 $null = Invoke-PackageApplication $products[1] @('--diagnostics', $report)
 if (!(Test-Path -LiteralPath $report -PathType Leaf)) { throw 'Packaged diagnostic report is missing.' }
 $text = [IO.File]::ReadAllText($report, [Text.UTF8Encoding]::new($false, $true))
 if (!$text.Contains($expected) -or $text.Length -lt 50) { throw 'Packaged diagnostic report is incomplete.' }
+$startOfPayload = [Array]::IndexOf($build, 'Packaged files excluding BUILD.txt (SHA-256):') + 1
+$extra = (Get-FileHash -LiteralPath $report -Algorithm SHA256).Hash + '  windows-endpoints.txt'
+try {
+    Assert-WindowsFileList ($build[$startOfPayload..($build.Length - 1)] + $extra) ($build -ccontains 'Git revision: unavailable (source archive)')
+    throw 'Rehashed diagnostic report was incorrectly accepted as a release file.'
+} catch {
+    if ($_.Exception.Message -cne 'Unexpected Windows package file: windows-endpoints.txt') { throw }
+}
+Write-Output 'PASS Windows release inventory rejects an extra diagnostic report even with its correct SHA-256.'
 if ($CheckWindow) {
     . (Join-Path $PSScriptRoot 'NativeDesktop.ps1')
     Test-NativeDesktop (Join-Path $package $products[0])

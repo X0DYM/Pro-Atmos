@@ -51,6 +51,8 @@ internal sealed partial class HeadphoneDialog : Window
         InitializeComponent();
         Products.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<ProductRow>((row, _) =>
             new TextBlock { Text = row?.Text, TextWrapping = TextWrapping.Wrap, FontSize = 13 });
+        Presets.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<PresetRow>((row, _) =>
+            new TextBlock { Text = row?.ToString(), TextWrapping = TextWrapping.Wrap });
         Driver.ItemsSource = Enum.GetNames<HeadphoneDriverType>().Select(name => T("Driver." + name)).ToArray();
         Pads.ItemsSource = Enum.GetNames<HeadphonePads>().Select(name => T("Pads." + name)).ToArray();
         LeftPosition.ItemsSource = RightPosition.ItemsSource = Enumerable.Range(0, 5).Select(index => T("Position." + index)).ToArray();
@@ -77,17 +79,12 @@ internal sealed partial class HeadphoneDialog : Window
                 LoadPresets(approximation: SavedApproximation(ModelName == original?.Model ? original : null));
                 CandidateChanged();
             }
-            UpdateActions();
+            else UpdateActions(ProposedTuning);
         };
         Pads.SelectionChanged += (_, _) => PhysicalChanged();
         LeftPosition.SelectionChanged += (_, _) => PhysicalChanged();
         RightPosition.SelectionChanged += (_, _) => PhysicalChanged();
-        TrySimilar.IsCheckedChanged += (_, _) =>
-        {
-            if (syncing) return;
-            LoadPresets(BuildCorrection(), UsePreset.IsChecked == true);
-            CandidateChanged();
-        };
+        TrySimilar.IsCheckedChanged += (_, _) => PhysicalChanged();
         Presets.SelectionChanged += (_, _) =>
         {
             if (syncing) return;
@@ -100,7 +97,7 @@ internal sealed partial class HeadphoneDialog : Window
         UsePreset.IsCheckedChanged += (_, _) => CandidateChanged();
         Strength.ValueChanged += (_, _) => CandidateChanged();
         Bass.ValueChanged += (_, _) => CandidateChanged();
-        Preview.SizeChanged += (_, _) => DrawPreview();
+        Preview.SizeChanged += (_, _) => DrawPreview(ProposedTuning);
         OpraLink.Click += (_, _) => OpenSource("https://github.com/opra-project/OPRA");
         Source.Click += (_, _) => OpenSource(Candidate?.SourceUrl);
         MeasurementSource.Click += (_, _) => OpenSource(Candidate is { } candidate ? HeadphoneReference.SourceUrl(candidate.Id) : null);
@@ -134,6 +131,7 @@ internal sealed partial class HeadphoneDialog : Window
         dialog.Unlink.IsVisible = current is not null;
         dialog.LoadFields(current?.Model ?? "", current);
         dialog.LoadPresets(approximation: SavedApproximation(current));
+        dialog.ShowPreset();
         return dialog.ShowDialog<HeadphoneDialogResult?>(owner);
     }
 
@@ -173,6 +171,7 @@ internal sealed partial class HeadphoneDialog : Window
             ToolTip.SetTip(OpraLink, T("OpraVersion", catalog.Revision));
             RunSearch();
             LoadPresets(selected, enabled);
+            ShowPreset();
             SetMessage("");
         }
         catch (OperationCanceledException) when (closed) { }
@@ -229,6 +228,7 @@ internal sealed partial class HeadphoneDialog : Window
         LoadFields(choice.DisplayName, existing);
         LoadPresets(approximation: SavedApproximation(existing));
         CandidateChanged();
+        ModelView.ScrollToHome();
         SetMessage("");
     }
 
@@ -256,6 +256,7 @@ internal sealed partial class HeadphoneDialog : Window
         syncing = true;
         Model.Text = name;
         Model.IsReadOnly = !manuallyNamed;
+        ToolTip.SetTip(Model, manuallyNamed ? null : name);
         Impedance.Text = (existing is null ? product?.ImpedanceOhms : existing.ImpedanceOhms)?.ToString(CultureInfo.CurrentCulture);
         Diameter.Text = (existing is null ? product?.DriverDiameterMm : existing.DriverDiameterMm)?.ToString(CultureInfo.CurrentCulture);
         Driver.SelectedIndex = (int)(existing?.DriverType ?? product?.DriverType ?? HeadphoneDriverType.Unknown);
@@ -312,7 +313,6 @@ internal sealed partial class HeadphoneDialog : Window
         EmptyHint.IsVisible = !editing;
         SliderPositions.IsVisible = PhysicalRequired;
         Manufacturer.IsVisible = product?.ManufacturerUrl is not null;
-        ShowPreset();
     }
 
     private static bool SameFilters(HeadphoneCorrection? a, HeadphoneCorrection? b) =>
@@ -335,23 +335,40 @@ internal sealed partial class HeadphoneDialog : Window
         ApproximateMatch = row.Approximate
     } : null;
 
+    private DirectEffectSettings ProposedTuning => new(Spatial: false,
+        HeadphoneCorrection: UsePreset.IsChecked == true ? BuildCorrection() : null, HeadphoneBassDb: Bass.Value);
+
+    private bool NeedsComparison(HeadphoneCorrection? candidate) =>
+        candidate is { ApproximateMatch: true, EffectiveStrengthPercent: > 0 } &&
+        !(original?.Correction is { ApproximateMatch: true } old && SameFilters(candidate, old) &&
+            candidate.EffectiveStrengthPercent == old.EffectiveStrengthPercent);
+
     private void ShowPreset()
     {
         var selected = BuildCorrection();
         Presets.IsVisible = Presets.ItemCount != 0;
         UsePreset.IsVisible = StrengthControls.IsVisible = selected is not null;
-        Strength.IsEnabled = UsePreset.IsChecked == true;
+        UsePreset.IsEnabled = audition is not null || !NeedsComparison(selected);
+        if (!UsePreset.IsEnabled && UsePreset.IsChecked == true)
+        {
+            syncing = true;
+            UsePreset.IsChecked = false;
+            syncing = false;
+        }
+        Strength.IsEnabled = UsePreset.IsChecked == true && (audition is not null || selected?.ApproximateMatch != true);
         StrengthValue.Text = T("Percent", StrengthPercent);
         BassValue.Text = T("ValueDb", Bass.Value);
         Source.IsVisible = selected?.SourceUrl is not null;
-        Preview.IsVisible = PreviewLegend.IsVisible = selected is not null || Bass.Value != 0;
-        PresetDescription.Text = selected is not null ? DescribePreset(selected) :
+        var tuning = ProposedTuning;
+        Preview.IsVisible = PreviewLegend.IsVisible = tuning.HasHeadphoneTuning;
+        PresetDescription.Text = tuning.HeadphoneCorrection is { EffectiveStrengthPercent: > 0 } active ? DescribePreset(active) :
+            selected is not null ? T("InactivePreset") :
             Presets.ItemCount > 0 ? T("PickMatching") :
             PhysicalRequired ? T("NoVariant") : T("NoCorrection");
         if (selected is not null)
             ToolTip.SetTip(Source, selected.SourceUrl);
-        DrawPreview();
-        UpdateActions();
+        DrawPreview(tuning);
+        UpdateActions(tuning);
     }
 
     private string DescribePreset(HeadphoneCorrection selected)
@@ -373,37 +390,37 @@ internal sealed partial class HeadphoneDialog : Window
         if (playingBefore.HasValue && !auditionRunning) _ = ListenAsync(null);
     }
 
-    private bool ComparisonRequired => UsePreset.IsChecked == true && BuildCorrection() is { ApproximateMatch: true } next &&
-        !(original?.Correction is { ApproximateMatch: true } old && SameFilters(next, old) &&
-            next.EffectiveStrengthPercent == old.EffectiveStrengthPercent);
-
-    private void UpdateActions()
+    private void UpdateActions(DirectEffectSettings tuning)
     {
-        bool hasCandidate = Candidate is not null && UsePreset.IsChecked == true || Bass.Value != 0;
+        bool mustCompare = NeedsComparison(tuning.HeadphoneCorrection) && !(auditionedA && auditionedB);
         ListenControls.IsVisible = editing;
-        ListenBefore.IsEnabled = ListenAfter.IsEnabled = hasCandidate && audition is not null && !auditionRunning;
+        ListenBefore.IsEnabled = ListenAfter.IsEnabled = tuning.HasHeadphoneTuning && audition is not null && !auditionRunning;
+        ListenBefore.Classes.Set("chosen", playingBefore is true);
+        ListenAfter.Classes.Set("chosen", playingBefore is false);
+        CompareActions.IsVisible = audition is not null && (tuning.HasHeadphoneTuning || playingBefore.HasValue || auditionRunning);
         RestoreAudio.IsVisible = playingBefore.HasValue;
         RestoreAudio.IsEnabled = !auditionRunning;
         Cancel.IsEnabled = Unlink.IsEnabled = !auditionRunning;
-        Save.IsEnabled = editing && ModelName.Length > 0 && !auditionRunning &&
-            (!ComparisonRequired || auditionedA && auditionedB);
+        Save.IsEnabled = editing && ModelName.Length > 0 && !auditionRunning && !mustCompare;
         ListenStatus.Text = auditionRunning ? T("ListenSwitching") :
+            !UsePreset.IsEnabled ? T("StoreWithoutAudition") :
+            !tuning.HasHeadphoneTuning ? T("NothingToCompare") :
             audition is null ? T("EnableForListen") :
             playingBefore is bool before ? T(before ? "PlayingBefore" : "PlayingAfter") :
-            T("ListenHint");
-        if (ComparisonRequired && !(auditionedA && auditionedB))
-            ListenStatus.Text += Environment.NewLine + T("CompareFirst");
+            mustCompare ? T("CompareFirst") : T("CompareOnOutput");
     }
 
     private async Task ListenAsync(bool? before)
     {
         if (audition is null || auditionRunning) return;
+        var tuning = ProposedTuning;
+        if (before.HasValue && !tuning.HasHeadphoneTuning) return;
         int started = auditionRevision;
         auditionRunning = true;
-        UpdateActions();
+        UpdateActions(tuning);
         try
         {
-            await audition(UsePreset.IsChecked == true ? BuildCorrection() : null, Bass.Value, before);
+            await audition(tuning.HeadphoneCorrection, tuning.HeadphoneBassDb, before);
             playingBefore = before;
             if (started == auditionRevision && before is bool bypass)
             {
@@ -421,22 +438,22 @@ internal sealed partial class HeadphoneDialog : Window
             auditionRunning = false;
             if (!closed)
             {
-                UpdateActions();
+                UpdateActions(ProposedTuning);
                 if (started != auditionRevision && playingBefore.HasValue) await ListenAsync(null);
             }
         }
     }
-    private void DrawPreview()
+
+    private void DrawPreview(DirectEffectSettings tuning)
     {
         Preview.Children.Clear();
-        var correction = BuildCorrection();
-        var reference = correction is not null ? HeadphoneReference.Find(correction.Id, correction.Bands) : null;
+        var reference = tuning.HeadphoneCorrection is { EffectiveStrengthPercent: > 0 } correction ?
+            HeadphoneReference.Find(correction.Id, correction.Bands) : null;
         MeasurementSource.IsVisible = reference is not null;
         PreviewLegend.Text = reference is null ? T("CurveLegend") : T("MeasurementLegend");
         if (!Preview.IsVisible || Preview.Bounds.Width < 80 || Preview.Bounds.Height < 40) return;
         int rate = sampleRate > 1000 ? sampleRate : 48000;
-        var settings = new DirectEffectSettings(Spatial: false, HeadphoneCorrection: correction, HeadphoneBassDb: Bass.Value);
-        var response = new EqResponse(settings.GetHeadphoneBands(), rate);
+        var response = new EqResponse(tuning.GetHeadphoneBands(), rate);
         const double left = 32, top = 11, minHz = 20;
         double width = Preview.Bounds.Width - left - 24, height = Preview.Bounds.Height - top - 18;
         double maxHz = Math.Min(20000, rate * .499);
@@ -464,9 +481,9 @@ internal sealed partial class HeadphoneDialog : Window
         }
         AddLabel(T("Db"), 16, 0);
         AddLabel(T("Hz"), Preview.Bounds.Width - 22, top + height);
-        AddCurve(measured, "#B8C2C5", false);
-        AddCurve(predicted, "#E4BC77", false);
-        AddCurve(filter, "#A7E5CB", measured.Length != 0);
+        AddCurve(measured, "#B1C3D7", false);
+        AddCurve(predicted, "#FFC66A", false);
+        AddCurve(filter, "#53E2CF", measured.Length != 0);
 
         void AddCurve((double Hz, double Db)[] points, string color, bool dashed)
         {
@@ -479,11 +496,11 @@ internal sealed partial class HeadphoneDialog : Window
     }
 
     private void AddLine(Point start, Point end) => Preview.Children.Add(new Line
-        { StartPoint = start, EndPoint = end, Stroke = Brush.Parse("#36433D"), StrokeThickness = 1 });
+        { StartPoint = start, EndPoint = end, Stroke = Brush.Parse("#26435D"), StrokeThickness = 1 });
 
     private void AddLabel(string text, double x, double y)
     {
-        var label = new TextBlock { Text = text, FontSize = 9, Foreground = Brush.Parse("#CBD6D0") };
+        var label = new TextBlock { Text = text, FontSize = 10, Foreground = Brush.Parse("#BDCEE0") };
         Canvas.SetLeft(label, x);
         Canvas.SetTop(label, y);
         Preview.Children.Add(label);
@@ -494,8 +511,8 @@ internal sealed partial class HeadphoneDialog : Window
         if (!Save.IsEnabled) return;
         try
         {
-            var candidate = BuildCorrection();
-            bool enabled = candidate is not null && UsePreset.IsChecked == true;
+            var tuning = ProposedTuning;
+            var candidate = tuning.HeadphoneCorrection ?? BuildCorrection();
             string? selectedId = candidate?.Id;
             if (selectedId is null && !SavedApproximation(original) &&
                 original?.SelectedPresetId is { } storedId && catalogId == OriginalId &&
@@ -507,9 +524,9 @@ internal sealed partial class HeadphoneDialog : Window
                 (HeadphoneDriverType)Math.Max(0, Driver.SelectedIndex), PadType,
                 PhysicalRequired ? SliderPosition(LeftPosition) : existing?.LeftSlider,
                 PhysicalRequired ? SliderPosition(RightPosition) : existing?.RightSlider,
-                enabled ? candidate : null, catalogId, selectedId, enabled ? null : candidate);
+                tuning.HeadphoneCorrection, catalogId, selectedId, tuning.HeadphoneCorrection is null ? candidate : null);
             profile.Validate();
-            Close(new HeadphoneDialogResult(profile, Bass.Value));
+            Close(new HeadphoneDialogResult(profile, tuning.HeadphoneBassDb));
         }
         catch (ArgumentException error)
         {
